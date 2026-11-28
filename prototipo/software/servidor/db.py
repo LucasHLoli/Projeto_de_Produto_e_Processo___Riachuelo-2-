@@ -12,6 +12,7 @@ Seções do plano usadas aqui: 4.2 (objetos), 4.3 (erros), 4.5 (estados) e 6 (ta
 """
 
 import sqlite3
+import time
 from contextlib import contextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -135,6 +136,18 @@ def criar_tabelas():
                 criado_em TEXT NOT NULL
             )
         """)
+
+        # Os ids de comando nunca voltam a 1, nem depois do --reset (plano, pendência 13.2).
+        # A contagem do AUTOINCREMENT fica na tabela interna sqlite_sequence. Num banco novo,
+        # ela ainda não tem a linha 'comandos': escrevemos o horário atual em segundos como
+        # ponto de partida. O primeiro comando fica com algo como 1795897001, e um ESP32 que
+        # lembre um id de antes do reset nunca recebe um id igual ao que já executou.
+        conexao.execute(
+            "INSERT INTO sqlite_sequence (name, seq) "
+            "SELECT 'comandos', ? "
+            "WHERE NOT EXISTS (SELECT 1 FROM sqlite_sequence WHERE name = 'comandos')",
+            (int(time.time()),),
+        )
 
 
 PRODUTOS_EXEMPLO = [

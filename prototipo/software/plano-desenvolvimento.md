@@ -436,6 +436,12 @@ Invoke-RestMethod -Method Post -Uri http://localhost:5000/api/etiquetas/TAG-01/r
 - Ter um QR reserva aberto na tela do notebook, em `/qr/TAG-01`.
 - O QR impresso na tampa precisa ter de 25 a 30 mm com margem branca.
 
+**Atenção ao navegador do celular (testado em 28/11/2026).** No **Microsoft Edge para celular**, a página não abriu (erro `ERR_TOO_MANY_RETRIES`, sem nenhum pedido chegando ao servidor). No **Chrome**, no mesmo celular e na mesma rede, abriu normalmente. Causa provável, não confirmada: o Edge troca `http://` por `https://` sozinho (HTTPS automático) ou manda o tráfego pela própria VPN (Rede Segura), e o servidor do protótipo só tem `http` e só existe na rede local. Por isso:
+
+- Usar **Chrome (Android)** ou **Safari (iPhone)** na demonstração.
+- O QR abre no **navegador padrão** do celular. Antes de chamar alguém da plateia, conferir qual é o navegador padrão do celular que vai ler o QR, ou usar o celular de alguém do grupo, já testado.
+- Se a página ficar carregando ou der erro, antes de suspeitar do servidor, abrir o mesmo endereço no Chrome digitando `http://` no começo.
+
 ## 10. Marcos e testes de integração
 
 | Marco                     | Data        | Pronto quando                                                                                                                                                                                               |
@@ -534,19 +540,36 @@ Como a demonstração começa sem histórico, carregar no banco de exemplo umas 
 
 Problemas encontrados na leitura da versão 0.1. Nada foi testado. As pendências 1 e 2 mudam o contrato (seção 4): a correção escolhida entra primeiro neste arquivo, com aviso à outra pessoa e nova versão. A pendência 3 só muda o firmware (seção 7).
 
-### 13.1 Comando pendente sobrevive à retirada da peça (pode liberar sem pagamento)
+### 13.1 Comando pendente sobrevive à retirada da peça (IMPLEMENTADA no servidor em 28/11/2026, falta o acordo da Pessoa A)
 
 **Problema.** Na seção 4.5, se o pino sai com o estado `paga` (antes do servo agir), o servidor vai para `livre`, mas nada manda cancelar o comando `liberar` pendente. Como o servidor reenvia o comando pendente em toda consulta, ele pode chegar ao ESP32 depois que **outra peça** já foi presa, e a etiqueta libera sem pagamento.
 
 **Correção proposta.** Na transição `paga` → `livre`, cancelar os comandos pendentes (status `cancelado`), como já acontece no `resetar`. Atualizar a tabela da seção 4.5 e a última regra de robustez.
 
-### 13.2 IDs de comando repetidos depois do `--reset`
+**Implementação.** No `db.py`, a função única de mudança de estado (`mudar_estado`) cancela os comandos pendentes sempre que a etiqueta vai para `livre`, qualquer que seja o estado de origem, e também no `resetar`. Assim a regra fica num lugar só e vale para `paga` → `livre`, `travada` → `livre` e `liberada` → `livre`.
+
+**O que muda para cada parte.**
+- **Pessoa A (páginas):** nada no formato das respostas. Na prática, se a peça for retirada antes de a etiqueta abrir, a página que está esperando a liberação deixa de receber `liberada`: o estado vai para `livre`, e depois de 15 s aparece a tela "Demorou" (seção 5.1).
+- **ESP32:** nada. Ele só deixa de receber um comando que não faria mais sentido.
+
+**Falta.** Combinar com a Pessoa A no M0 e, com o acordo, atualizar a tabela da seção 4.5 (linha `paga` → `livre`: "cancela os comandos pendentes") e a última regra de robustez, subindo a versão do plano.
+
+### 13.2 IDs de comando repetidos depois do `--reset` (RESOLVIDA em 28/11/2026)
 
 **Problema.** `python app.py --reset` apaga o banco, e os ids dos comandos recomeçam do 1. Se o ESP32 continuar ligado, ele ainda guarda o `ultimo_comando_executado` antigo (por exemplo, 1). O primeiro comando novo também tem id 1: o ESP32 acha que já o executou e **não move o servo**, mas envia esse id como confirmação. O servidor então marca `liberada` **sem a etiqueta ter aberto**.
 
 **Correções possíveis (escolher uma).**
 - Id baseado no horário: `int(time.time())`, em segundos. Nunca se repete entre execuções e cabe num inteiro de 32 bits. Dois comandos no mesmo segundo não acontecem, porque cada pagamento exige o estado `travada`.
 - Regra de operação: sempre reiniciar o ESP32 (e o simulador) depois de um `--reset`. É mais simples, mas depende de alguém lembrar no dia.
+
+**Reprodução.** Confirmado com o `simular_esp32.py`: depois de executar o comando 1, o servidor foi reiniciado com `--reset` e um novo pagamento criou outro comando 1. O simulador não moveu o servo, e o servidor marcou `liberada`.
+
+**Decisão.** Uma terceira opção, parecida com a primeira: a numeração automática (`AUTOINCREMENT`) da tabela `comandos` **começa no horário atual em segundos** quando o banco é criado. Os ids continuam sequenciais (ex.: `1795897001`, `1795897002`...) e não se repetem entre um `--reset` e outro. Implementado no `criar_tabelas()` do `db.py`, escrevendo o ponto de partida na tabela interna `sqlite_sequence`.
+
+- O formato do contrato não muda: o `id` continua um número inteiro. A página não usa esse id, então nada muda para a Pessoa A.
+- **Firmware:** guardar `ultimo_comando_executado` num inteiro de 32 bits (`long` ou `int32_t`, que no ESP32 é o mesmo que `int`). Cabe até 2038.
+- Só vale para bancos criados depois da mudança: um banco antigo precisa de um `--reset` para passar a usar a nova numeração.
+- Limite teórico: haveria repetição se, entre dois resets, fossem criados mais comandos do que os segundos passados. Na prática, cada comando exige um ciclo completo de prender e pagar.
 
 ### 13.3 O servo volta a travar antes de o cliente retirar a peça
 

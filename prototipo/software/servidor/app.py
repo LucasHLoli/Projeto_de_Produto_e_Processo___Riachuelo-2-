@@ -8,9 +8,11 @@ Rodar:          python app.py
 Banco do zero:  python app.py --reset
 """
 
+import io
 import sys
 
-from flask import Flask, redirect, render_template, request, url_for
+import qrcode
+from flask import Flask, redirect, render_template, request, send_file, url_for
 
 import config
 import db
@@ -70,9 +72,21 @@ def pagar(tag_id):
 
 @app.route("/qr/<tag_id>")
 def qr(tag_id):
-    # TODO: gerar a imagem PNG do QR com a biblioteca qrcode,
-    # com o endereço config.URL_BASE + "/pagar/" + tag_id
-    return f"QR da etiqueta {tag_id} (em construção)"
+    # 1. Só gera QR para etiqueta que existe
+    if db.buscar_etiqueta(tag_id) is None:
+        return erro(404, "etiqueta_nao_encontrada", "Etiqueta não encontrada.")
+
+    # 2. O endereço que o celular vai abrir ao ler o QR
+    endereco = config.URL_BASE + "/pagar/" + tag_id
+
+    # 3. Gera a imagem. border=4 é a margem branca que os leitores precisam (plano, seção 9)
+    imagem = qrcode.make(endereco, box_size=10, border=4)
+
+    # 4. Salva a imagem num "arquivo" na memória e devolve como PNG
+    memoria = io.BytesIO()
+    imagem.save(memoria, format="PNG")
+    memoria.seek(0)  # volta para o começo, senão o Flask lê a partir do fim e envia nada
+    return send_file(memoria, mimetype="image/png")
 
 
 # ---------------------------------------------------------------------------
