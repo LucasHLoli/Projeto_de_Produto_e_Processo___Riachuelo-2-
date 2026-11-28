@@ -10,6 +10,7 @@ Banco do zero:  python app.py --reset
 
 import io
 import sys
+from pathlib import Path
 
 import qrcode
 from flask import Flask, redirect, render_template, request, send_file, url_for
@@ -58,16 +59,26 @@ def inicio():
     return redirect(url_for("painel"))
 
 
+def template_existe(nome):
+    return (Path(app.root_path) / "templates" / nome).exists()
+
+
 @app.route("/painel")
 def painel():
-    # Provisório: trocar por render_template("painel.html") quando o Matheus entregar
-    return render_template("painel_teste.html")
+    # Usa o painel.html da Pessoa A assim que ele existir, sem precisar mudar este arquivo.
+    # Até lá, usa o painel de teste (que só existe no computador do Pedro, fora do git).
+    for nome in ("painel.html", "painel_teste.html"):
+        if template_existe(nome):
+            return render_template(nome)
+    return "Painel em construção (falta templates/painel.html)"
 
 
 @app.route("/pagar/<tag_id>")
 def pagar(tag_id):
-    # Provisório: trocar por render_template("pagar.html", tag_id=tag_id) quando o Matheus entregar
-    return f"Página de pagamento da etiqueta {tag_id} (em construção)"
+    # Usa o pagar.html da Pessoa A assim que ele existir, sem precisar mudar este arquivo
+    if template_existe("pagar.html"):
+        return render_template("pagar.html", tag_id=tag_id)
+    return f"Página de pagamento da etiqueta {tag_id} (em construção: falta templates/pagar.html)"
 
 
 @app.route("/qr/<tag_id>")
