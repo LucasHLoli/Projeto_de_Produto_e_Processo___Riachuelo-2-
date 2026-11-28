@@ -20,7 +20,14 @@ desktop.ini
 # Python
 __pycache__/
 *.pyc
+.venv/
+
+# banco SQLite do servidor (recriado pelo app.py)
+*.db
 desenhos/para-overleaf.zip
 
 # notebook pessoal de aprendizado
 prototipo/software/notebook-aprendizado.ipynb
+
+# painel de teste (estudo), não é o painel do Matheus
+prototipo/software/servidor/templates/painel_teste.html
