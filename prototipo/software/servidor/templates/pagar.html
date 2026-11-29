@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f3d2e">
+  <title>Tag&amp;Go · Pagamento</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pagar.css') }}">
+</head>
+<!-- O tag_id vem do servidor (rota /pagar/<tag_id>) e o JavaScript lê daqui -->
+<body data-tag-id="{{ tag_id }}">
+
+  <div class="faixa-demo" role="note">Demonstração — nenhum pagamento real é processado</div>
+
+  <header class="topo">
+    <div class="logo">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <path d="M4 6h13l11 11-11 11L4 17z" fill="#3ddc97"/>
+        <circle cx="10" cy="12" r="2.5" fill="#0f3d2e"/>
+      </svg>
+      <span>Tag<b>&amp;</b>Go</span>
+    </div>
+    <span class="topo-tag" id="topo-tag"></span>
+  </header>
+
+  <main class="conteudo" aria-live="polite">
+
+    <!-- Carregando -->
+    <section class="tela" id="tela-carregando">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="texto-centro">Carregando…</p>
+    </section>
+
+    <!-- Produto -->
+    <section class="tela" id="tela-produto" hidden>
+      <div class="cartao-produto">
+        <div class="foto-produto">
+          <img id="produto-foto" alt="">
+          <div class="foto-reserva" id="produto-foto-reserva" hidden></div>
+        </div>
+        <h1 class="produto-nome" id="produto-nome"></h1>
+        <div class="produto-detalhes">
+          <span class="pilula">Tamanho <b id="produto-tamanho"></b></span>
+          <span class="pilula">Cor <b id="produto-cor"></b></span>
+        </div>
+        <p class="produto-preco" id="produto-preco"></p>
+      </div>
+      <button class="botao botao-principal" id="botao-pagar" type="button">Pagar</button>
+      <p class="nota">Ao pagar, a etiqueta se solta sozinha em poucos segundos.</p>
+    </section>
+
+    <!-- Avisos (offline, sem peça, sem produto, já paga) -->
+    <section class="tela" id="tela-aviso" hidden>
+      <div class="icone-grande" id="aviso-icone" aria-hidden="true"></div>
+      <h1 class="titulo-centro" id="aviso-titulo"></h1>
+      <p class="texto-centro" id="aviso-texto"></p>
+      <button class="botao botao-principal" id="botao-pagar-desabilitado" type="button" disabled hidden>Pagar</button>
+    </section>
+
+    <!-- Escolher método -->
+    <section class="tela" id="tela-metodo" hidden>
+      <div class="resumo">
+        <span id="resumo-nome"></span>
+        <b id="resumo-preco"></b>
+      </div>
+
+      <div class="abas" role="tablist">
+        <button class="aba ativa" id="aba-pix" type="button" role="tab" aria-selected="true">Pix</button>
+        <button class="aba" id="aba-cartao" type="button" role="tab" aria-selected="false">Cartão</button>
+      </div>
+
+      <div id="painel-pix" role="tabpanel">
+        <div class="caixa-pix">
+          <div id="pix-qr" class="pix-qr" aria-label="QR Code ilustrativo"></div>
+          <p class="nota">QR ilustrativo. Não leia com o app do banco.</p>
+          <div class="copia-cola">
+            <span id="pix-codigo"></span>
+          </div>
+        </div>
+        <button class="botao botao-principal" id="botao-confirmar-pix" type="button">Simular confirmação do Pix</button>
+      </div>
+
+      <div id="painel-cartao" role="tabpanel" hidden>
+        <form class="form-cartao" id="form-cartao" autocomplete="off">
+          <label>Número do cartão (teste)
+            <input type="text" value="4111 1111 1111 1111" readonly inputmode="numeric">
+          </label>
+          <label>Nome no cartão
+            <input type="text" value="CLIENTE TESTE" readonly>
+          </label>
+          <div class="linha-dupla">
+            <label>Validade
+              <input type="text" value="12/30" readonly>
+            </label>
+            <label>CVV
+              <input type="text" value="123" readonly>
+            </label>
+          </div>
+        </form>
+        <button class="botao botao-principal" id="botao-confirmar-cartao" type="button">Confirmar</button>
+      </div>
+
+      <button class="botao botao-secundario" id="botao-voltar" type="button">Voltar</button>
+    </section>
+
+    <!-- Processando / aguardando liberação -->
+    <section class="tela" id="tela-espera" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <h1 class="titulo-centro" id="espera-titulo"></h1>
+      <p class="texto-centro" id="espera-texto"></p>
+    </section>
+
+    <!-- Sucesso -->
+    <section class="tela" id="tela-sucesso" hidden>
+      <div class="icone-grande icone-ok" aria-hidden="true">✓</div>
+      <h1 class="titulo-centro">Pode retirar a peça</h1>
+      <p class="texto-centro">A etiqueta foi liberada. Obrigado pela compra!</p>
+      <div class="comprovante">
+        <h2>Comprovante</h2>
+        <dl>
+          <dt>Produto</dt><dd id="comp-produto"></dd>
+          <dt>Valor</dt><dd id="comp-valor"></dd>
+          <dt>Método</dt><dd id="comp-metodo"></dd>
+          <dt>Hora</dt><dd id="comp-hora"></dd>
+          <dt>Pagamento nº</dt><dd id="comp-id"></dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Demorou -->
+    <section class="tela" id="tela-demorou" hidden>
+      <div class="icone-grande icone-alerta" aria-hidden="true">!</div>
+      <h1 class="titulo-centro">Etiqueta não respondeu</h1>
+      <p class="texto-centro">O pagamento foi aprovado, mas a etiqueta não respondeu. Procure um atendente.</p>
+      <p class="nota" id="demorou-pagamento"></p>
+    </section>
+
+    <!-- Erro -->
+    <section class="tela" id="tela-erro" hidden>
+      <div class="icone-grande icone-erro" aria-hidden="true">×</div>
+      <h1 class="titulo-centro">Algo deu errado</h1>
+      <p class="texto-centro" id="erro-texto"></p>
+      <button class="botao botao-principal" id="botao-tentar" type="button">Tentar de novo</button>
+    </section>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='js/pagar.js') }}"></script>
+</body>
+</html>
