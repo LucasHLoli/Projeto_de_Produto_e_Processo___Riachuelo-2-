@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tag&amp;Go · Painel do vendedor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/painel.css') }}">
+</head>
+<body>
+
+  <div class="faixa-demo" role="note">Demonstração — nenhum pagamento real é processado</div>
+
+  <header class="topo">
+    <div class="logo">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <path d="M4 6h13l11 11-11 11L4 17z" fill="#3ddc97"/>
+        <circle cx="10" cy="12" r="2.5" fill="#0f3d2e"/>
+      </svg>
+      <span>Tag<b>&amp;</b>Go</span>
+      <span class="logo-sub">Painel do vendedor</span>
+    </div>
+    <div class="status-servidor" id="status-servidor">
+      <span class="ponto" id="status-ponto"></span>
+      <span id="status-texto">Conectando…</span>
+    </div>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- Etiquetas -->
+    <section class="bloco">
+      <div class="bloco-topo">
+        <h2>Etiquetas</h2>
+        <span class="legenda">
+          <span class="led led-livre"></span>livre
+          <span class="led led-travada"></span>travada
+          <span class="led led-paga"></span>paga
+          <span class="led led-liberada"></span>liberada
+          <span class="led led-offline"></span>offline
+        </span>
+      </div>
+      <div class="tabela-rolagem">
+        <table class="tabela" id="tabela-etiquetas">
+          <thead>
+            <tr>
+              <th>Etiqueta</th>
+              <th>Estado</th>
+              <th>Conexão</th>
+              <th>Produto</th>
+              <th class="direita">Preço</th>
+              <th>Último contato</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-etiquetas">
+            <tr class="linha-vazia"><td colspan="7">Carregando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Histórico -->
+    <section class="bloco">
+      <div class="bloco-topo">
+        <h2>Histórico de eventos</h2>
+        <label class="filtro">Etiqueta
+          <select id="filtro-tag">
+            <option value="">Todas</option>
+          </select>
+        </label>
+      </div>
+      <div class="tabela-rolagem historico">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Etiqueta</th>
+              <th>Evento</th>
+              <th>Detalhe</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-eventos">
+            <tr class="linha-vazia"><td colspan="4">Carregando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mensagens rápidas (erros e confirmações) -->
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/painel.js') }}"></script>
+</body>
+</html>
