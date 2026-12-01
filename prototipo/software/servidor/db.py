@@ -273,11 +273,13 @@ TRANSICOES = {
 }
 
 
-def mudar_estado(conexao, tag_id, novo_estado, detalhe="", reset=False):
+def mudar_estado(conexao, tag_id, novo_estado, detalhe="", reset=False, evento=None):
     """
     Aplica a tabela da seção 4.5 e grava o evento.
 
     - reset=True: permitido a partir de qualquer estado, e o evento é "reset".
+    - evento: troca o nome do evento de uma transição permitida
+      (ex.: travada -> paga pela liberação manual grava "liberacao_manual").
     - Quando a etiqueta vai para "livre" (ou é resetada), os comandos pendentes
       são cancelados. Sem isso, um "liberar" antigo poderia abrir a etiqueta
       depois que outra peça fosse presa (plano, pendência 13.1).
@@ -293,6 +295,10 @@ def mudar_estado(conexao, tag_id, novo_estado, detalhe="", reset=False):
     else:
         # Erro de programação: nenhuma rota deveria pedir esta mudança
         raise ValueError(f"Transição não permitida: {atual} -> {novo_estado}")
+
+    # Mesma transição, outro motivo (ex.: travada -> paga pela liberação manual)
+    if evento and not reset:
+        tipo_evento = evento
 
     if reset or novo_estado == "livre":
         cancelar_comandos_pendentes(conexao, tag_id)
@@ -400,6 +406,32 @@ def resetar_etiqueta(tag_id):
         etiqueta = ler_etiqueta(conexao, tag_id)
         novo_estado = "travada" if etiqueta["pino_presente"] else "livre"
         mudar_estado(conexao, tag_id, novo_estado, reset=True)
+        return montar_etiqueta(conexao, ler_etiqueta(conexao, tag_id))
+
+
+def liberar_manual(tag_id):
+    """
+    Liberação manual pelo painel: cria o comando "liberar" SEM registrar pagamento.
+    Usa a mesma transição travada -> paga, então o ESP32 e a confirmação
+    (paga -> liberada) funcionam exatamente como num pagamento.
+    """
+    with transacao() as conexao:
+        etiqueta = ler_etiqueta(conexao, tag_id)
+
+        if not esta_online(etiqueta["ultimo_contato"]):
+            raise ErroRegra("etiqueta_offline", "Etiqueta sem conexão. Não dá para destravar agora.")
+        if etiqueta["estado"] == "livre":
+            raise ErroRegra("sem_peca", "Esta etiqueta não está presa a nenhuma peça.")
+        if etiqueta["estado"] in ("paga", "liberada"):
+            raise ErroRegra("ja_liberando", "A etiqueta já está liberando ou já foi liberada.")
+
+        mudar_estado(conexao, tag_id, "paga", "pelo painel, sem pagamento", evento="liberacao_manual")
+
+        cursor = conexao.execute(
+            "INSERT INTO comandos (tag_id, acao, criado_em) VALUES (?, 'liberar', ?)",
+            (tag_id, agora()),
+        )
+        registrar_evento(conexao, tag_id, "comando_enviado", f"comando {cursor.lastrowid}")
         return montar_etiqueta(conexao, ler_etiqueta(conexao, tag_id))
 
 
