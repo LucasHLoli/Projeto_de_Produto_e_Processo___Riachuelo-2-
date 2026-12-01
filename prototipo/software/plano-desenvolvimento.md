@@ -178,6 +178,7 @@ Rotas de página (HTML), que ficam no `app.py`:
 | `POST /api/etiquetas/<tag_id>/pagamentos`  | `{"metodo": "pix"}` ou `{"metodo": "cartao"}` | `201` + Pagamento (abaixo)                           | `400 metodo_invalido`, `404 etiqueta_nao_encontrada`, `409 etiqueta_offline`, `409 sem_peca`, `409 sem_produto`, `409 ja_paga` |
 | `GET /api/etiquetas`                       | —                                                | `200` + lista de Etiquetas                           | —                                                                                                                                         |
 | `POST /api/etiquetas/<tag_id>/resetar`     | `{}`                                            | `200` + Etiqueta                                     | `404 etiqueta_nao_encontrada`                                                                                                            |
+| `POST /api/etiquetas/<tag_id>/liberar`     | `{}`                                            | `200` + Etiqueta                                     | `404 etiqueta_nao_encontrada`, `409 etiqueta_offline`, `409 sem_peca`, `409 ja_liberando`                                          |
 | `PUT /api/etiquetas/<tag_id>/produto`      | `{"sku": "CAM-002"}`                            | `200` + Etiqueta                                     | `404 etiqueta_nao_encontrada`, `404 produto_nao_encontrado`, `409 etiqueta_em_uso` (estado `paga`)                                 |
 | `GET /api/produtos`                        | —                                                | `200` + lista de Produtos                            | —                                                                                                                                         |
 | `GET /api/eventos?tag_id=TAG-01&limite=50` | —                                                | `200` + lista de Eventos, do mais novo ao mais velho | —                                                                                                                                         |
@@ -204,6 +205,8 @@ O pagamento só é aceito com a etiqueta no estado `travada` e `online: true`. C
 | Etiqueta sem produto associado     | `sem_produto`      |
 | Estado `paga` ou `liberada`    | `ja_paga`          |
 
+A liberação manual (`POST .../liberar`, usada pelo botão **Destravar** do painel) segue as mesmas condições, na mesma ordem: offline → `etiqueta_offline`; `livre` → `sem_peca`; `paga` ou `liberada` → `ja_liberando`. Não exige produto associado e **não grava pagamento**.
+
 **Evento**
 
 ```json
@@ -216,7 +219,7 @@ O pagamento só é aceito com a etiqueta no estado `travada` e `online: true`. C
 }
 ```
 
-Tipos de evento: `pino_inserido`, `pino_removido`, `pagamento`, `comando_enviado`, `liberada`, `remocao_sem_pagamento`, `reset`, `produto_trocado`.
+Tipos de evento: `pino_inserido`, `pino_removido`, `pagamento`, `comando_enviado`, `liberada`, `remocao_sem_pagamento`, `reset`, `produto_trocado`, `liberacao_manual`.
 
 ### 4.4 Rota usada pelo ESP32 (Pessoa B nos dois lados)
 
@@ -270,6 +273,7 @@ A única `acao` por enquanto é `"liberar"`. O ESP32 deve ignorar ações que n�
 | ------------ | ------------------------ | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
 | `livre`    | `travada`              | `sync` com `pino_presente: true`                                                                                 | `pino_inserido`                  |
 | `travada`  | `paga`                 | `POST .../pagamentos` aceito. Cria um comando `liberar` pendente                                                 | `pagamento`, `comando_enviado` |
+| `travada`  | `paga`                 | `POST .../liberar` aceito. Cria um comando `liberar` pendente, **sem** registrar pagamento. Daí em diante é igual ao pagamento; o firmware não muda | `liberacao_manual`, `comando_enviado` |
 | `paga`     | `liberada`             | `sync` com `ultimo_comando_executado` igual ao id do comando pendente                                            | `liberada`                       |
 | `liberada` | `livre`                | `sync` com `pino_presente: false`                                                                                | `pino_removido`                  |
 | `travada`  | `livre`                | `sync` com `pino_presente: false` **sem pagamento**                                                        | `remocao_sem_pagamento`          |

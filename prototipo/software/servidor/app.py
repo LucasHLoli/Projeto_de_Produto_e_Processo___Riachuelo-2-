@@ -34,6 +34,7 @@ STATUS_DOS_ERROS = {
     "sem_produto": 409,
     "ja_paga": 409,
     "etiqueta_em_uso": 409,
+    "ja_liberando": 409,
 }
 
 
@@ -133,6 +134,12 @@ def registrar_pagamento(tag_id):
 @app.route("/api/etiquetas/<tag_id>/resetar", methods=["POST"])
 def resetar_etiqueta(tag_id):
     return db.resetar_etiqueta(tag_id)
+
+
+@app.route("/api/etiquetas/<tag_id>/liberar", methods=["POST"])
+def liberar_etiqueta(tag_id):
+    # Liberação manual pelo painel, sem pagamento (plano v0.2)
+    return db.liberar_manual(tag_id)
 
 
 @app.route("/api/etiquetas/<tag_id>/produto", methods=["PUT"])
