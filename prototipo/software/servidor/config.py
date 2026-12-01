@@ -7,7 +7,7 @@ O mesmo endereço vai no SERVIDOR_URL do firmware e no QR impresso (seção 9).
 """
 
 # Endereço do notebook na rede, usado para montar o QR
-URL_BASE = "http://10.205.172.240:5000"
+URL_BASE = "http://10.145.145.84:5000"
 
 # A etiqueta fica "online" se o ESP32 conversou com o servidor há até este tempo
 LIMITE_ONLINE_S = 5
