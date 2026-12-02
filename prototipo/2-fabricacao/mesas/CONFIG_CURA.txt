@@ -3,14 +3,14 @@ Configuração do Cura para as mesas da v4 (Ender-3 Pro, PLA, bico 0,4)
 Comum a todas: bico 205 °C, mesa 60 °C, ventoinha 100% a partir da camada 3, suporte DESLIGADO,
 aderência "Nenhuma" ou "Saia" (as bordas na mesa têm chanfro de 0,5 mm contra o pé de elefante).
 
-MESA_1_base.stl  (174 x 76 x 18 mm, 40 cm³ de peça)
+MESA_1_base.stl  (206 x 76 x 23 mm, 51 cm³ de peça)
   Base. Altura de camada 0,2; 3 paredes; preenchimento 15%; SEM suporte; sem brim (a borda já tem chanfro).
 
-MESA_2_corpo.stl  (178 x 76 x 52 mm, 79 cm³ de peça)
+MESA_2_corpo.stl  (210 x 76 x 52 mm, 86 cm³ de peça)
   Corpo. Altura de camada 0,2; 3 paredes; preenchimento 15%; SEM suporte. As orelhas da dobradiça ficam para cima.
 
-MESA_3_tampa.stl  (174 x 76 x 18 mm, 47 cm³ de peça)
-  Tampa, de cabeça para baixo (topo liso na mesa). Altura de camada 0,2; 3 paredes; preenchimento 20%; SEM suporte.
+MESA_3_tampa.stl  (206 x 90 x 18 mm, 55 cm³ de peça)
+  Tampa, de cabeça para baixo (topo liso na mesa), e o eixo da garra deitado ao lado. Altura de camada 0,2; 3 paredes; preenchimento 20% (o eixo sai maciço: 3 paredes já enchem o Ø3,1); SEM suporte.
 
-MESA_4_garra_lingueta_braco.stl  (135 x 32 x 30 mm, 27 cm³ de peça)
-  Garra (dentes para cima), 2 linguetas deitadas e 2 braços com o pino para cima (1 de reserva de cada). Altura de camada 0,16; 4 paredes; preenchimento 40%; SEM suporte. Imprimir devagar (40 mm/s) por causa do pino do braço.
+MESA_4_garra_lingueta_braco.stl  (135 x 32 x 30 mm, 28 cm³ de peça)
+  Garra (dentes para cima), 2 linguetas deitadas e 2 braços com o pino para cima (1 de reserva de cada). Altura de camada 0,16; 4 paredes; preenchimento 40%; SEM suporte. Imprimir devagar (40 mm/s) por causa do pino do braço. Expansão horizontal da camada inicial -0,15 mm: sem isso o pé de elefante estreita a boca do canal do braço (o braço plástico do servo não entra) e engrossa a lingueta, que corre no trilho com 0,2 mm de folga.

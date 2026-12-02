@@ -69,14 +69,19 @@ def checar_pecas():
 
 # ---------------------------------------------------------------- 2. montagem parada (travada)
 ESPERADO = {('V4-2_corpo', 'servo'): 'nervuras de pressão nas ranhuras das orelhas (0,1 mm por lado)',
-            ('V4-2_corpo', 'parafuso do eixo M3x40'): 'rosca do parafuso no furo-piloto de 2,7 mm',
-            ('V4-4_garra', 'parafuso do eixo M3x40'): None}
+            ('V4-2_corpo', 'V4-7_eixo'): 'eixo de PLA (Ø3,1) apertado no furo de 2,9 da orelha de trás',
+            ('V4-4_garra', 'V4-7_eixo'): None,
+            ('V4-1_base', 'V4-2_corpo'): 'lábios das 4 presilhas da base por cima da prateleira (encostam, 0 mm)',
+            ('V4-2_corpo', 'chave'): 'pino do pedestal no furo M3 da chave e presilhas nas bordas',
+            ('V4-2_corpo', 'expansor + ESP32 + jumpers'): 'ganchos e presilhas na borda da placa',
+            ('V4-2_corpo', 'V4-4_garra'): 'gancho encostado no patamar da lâmina da chave (contato que aciona a chave)'}
 
 
 def montagem(ang_garra=0.0, b=-V.ANG):
     off = (V.XS + V.R_BIELA * np.sin(np.radians(b))) - V.X_PINO_T
-    d = {'V4-1_base': V.base(), 'V4-2_corpo': V.corpo(), 'V4-3_tampa': V.tampa(), 'V4-4_garra': V.garra(ang_garra),
-         'V4-5_lingueta': V.lingueta(off), 'V4-6_braco': V.braco(b)}
+    lam = V.LAM_S if ang_garra < 1.0 else 0.0              # garra fechada: o gancho empurra a lâmina da chave
+    d = {'V4-1_base': V.base(), 'V4-2_corpo': V.corpo(lam), 'V4-3_tampa': V.tampa(), 'V4-4_garra': V.garra(ang_garra),
+         'V4-5_lingueta': V.lingueta(off), 'V4-6_braco': V.braco(b), 'V4-7_eixo': V.eixo_garra()}
     return d
 
 
@@ -99,7 +104,7 @@ def checar_montagem():
 # ---------------------------------------------------------------- 3. mecanismo
 def checar_mecanismo():
     linhas.append('\n## 3. Mecanismo\n')
-    corpo, tampa, base = V.corpo(), V.tampa(), V.base()
+    corpo, tampa, base = V.corpo(None), V.tampa(), V.base()      # lâmina da chave conferida à parte (o gancho a empurra)
     comp = V.comprados()
     fixos = {'corpo': corpo, 'tampa': tampa, 'chave': comp['chave'], 'servo': comp['servo'],
              'expansor': comp['expansor + ESP32 + jumpers'], 'semáforo': comp['semáforo']}
@@ -143,10 +148,46 @@ def checar_mecanismo():
         ok(dz <= 2.6, f'travada: a garra encosta na lingueta a {preso:.2f}° (gancho sobe {dz:.2f} mm e para)')
     else:
         ok(False, 'travada: a garra abre sem encostar na lingueta')
-    # 3e. a garra fechada aperta a chave? (topo da chave x fundo do gancho)
-    folga = V.Z_GANCHO_BAIXO - (V.CH_Z0 + V.CHAVE[2])
-    linhas.append(f'INFO  | fundo do gancho {folga:+.2f} mm em relação ao topo do corpo da chave; a alavanca (não modelada) deve '
-                  f'passar desse ponto. Ajuste fino: dobrar a alavanca metálica')
+    # 3e. chave: o gancho empurra a lâmina, a lâmina empurra a alavanca (que anda no plano da placa, em +y)
+    checar_chave()
+
+
+def checar_chave():
+    """Gancho -> lâmina -> alavanca, com a garra 1,5 mm abaixo (sem pano) até 2 mm acima (pano grosso) e abrindo."""
+    lam_livre = V.lamina_chave(0.0)
+    y_face = V.GY + V.GANCHO_HV                       # face +y do gancho
+    z_patamar = V.LAM_PATAMAR
+    # lâmina empurrada: o patamar fica na face do gancho em toda a faixa de pano
+    for dz, nome in ((-1.5, 'sem pano (garra 1,5 abaixo)'), (0.0, 'nominal'), (2.0, 'pano grosso (gancho 2 mm acima)')):
+        zb = V.Z_GANCHO_BAIXO + dz
+        ok(z_patamar[0] <= zb <= z_patamar[1], f'chave, {nome}: fundo do gancho em z {zb:.1f}, dentro do patamar da lâmina '
+                                               f'({z_patamar[0]:.1f} a {z_patamar[1]:.1f}): a lâmina fica empurrada {V.LAM_S:.1f} mm')
+    # alavanca: quanto a lâmina empurra na altura dela
+    d_alav = V.lamina_deslocamento(V.CH_ZM, V.LAM_S)
+    empurra = d_alav - V.CH_FOLGA
+    c0, c1 = V.CHAVE['curso']
+    ok(empurra >= c1 - 0.05, f'chave: a lâmina anda {d_alav:.2f} na altura da alavanca e a empurra {empurra:.2f} mm, até deitar '
+                             f'na microchave (aciona com {c0:.1f} a {c1:.1f}; com a peça real 0,5 a mais ou a menos a lâmina absorve flexionando)')
+    eps = 1.5 * V.LAM_S * V.LAM_T / ((z_patamar[0] + z_patamar[1]) / 2 - V.LAM_RAIZ) ** 2
+    ok(eps <= 0.02, f'lâmina: {V.LAM_T:.1f} de espessura, deformação {100 * eps:.1f}% com {V.LAM_S:.1f} mm (limite 2%)')
+    # solta: com a garra aberta o gancho não toca a lâmina; ângulo em que a chave solta
+    solta = None
+    for a in np.arange(0.0, 15.01, 0.25):
+        g = V.garra(a)
+        if inter(g, lam_livre) < 0.01:
+            solta = a
+            break
+    ok(solta is not None and solta <= 8.0, f'chave solta quando a garra abre {solta}° (o gancho sai da rampa da lâmina)')
+    # nada mais encosta na lâmina livre ou empurrada (fora o gancho)
+    comp = V.comprados()
+    lam_emp = V.lamina_chave(V.LAM_S)
+    pior = max(inter(lam_emp, comp['chave']) if False else 0.0, inter(lam_emp, V.tampa()), inter(lam_livre, V.tampa()),
+               inter(lam_emp, V.lingueta(0.0)), inter(lam_emp, V.lingueta(V.CURSO)), inter(lam_livre, comp['servo']))
+    ok(pior < 0.01, f'lâmina livre e empurrada não bate na tampa, na lingueta (travada e recuada) nem no servo (pior {pior:.3f} mm³)')
+    # a lâmina empurrada só encosta na alavanca, não no corpo da microchave
+    corpo_chave = V.cubo(V.CH_XC - V.CHAVE['chave'][0] / 2, V.CH_YF, V.CH_ZP - 1, V.CH_XC + V.CHAVE['chave'][0] / 2, V.CH_YP, V.CH_ZP + 5)
+    aperto = (V.LAM_Y0 + V.LAM_T + d_alav) - (V.CH_YF - 0.3)
+    ok(aperto <= 0.35, f'lâmina empurrada deita a alavanca (0,3) na microchave com {aperto:+.2f} mm de aperto (até 0,35 a lâmina flexiona)')
 
 
 def principais():

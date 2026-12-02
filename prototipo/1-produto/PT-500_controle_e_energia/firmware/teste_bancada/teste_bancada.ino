@@ -9,7 +9,7 @@
 //   Chave        OUT -> GPIO 27 (S), GND -> G.  VCC NÃO LIGA (usa pull-up interno: o pino nunca recebe 5 V)
 //   Semáforo     R -> 26, Y -> 33, G -> 25, GND -> G
 //   Capacitor    1000 uF: + no V e − no G da coluna do GPIO 12 (segura o pico do servo)
-//   Alimentação  power bank -> USB-C do EXPANSOR (não do ESP32). Jumper do expansor em 5 V.
+//   Alimentação  power bank -> micro-USB do EXPANSOR (não do ESP32). Jumper do expansor em 5 V.
 
 #include <ESP32Servo.h>
 
@@ -77,7 +77,12 @@ void loop() {
   bool fechada = garraFechada();
 #if VERSAO_A
   // A: a garra fechou -> trava sozinha. Abriu depois de liberar -> volta ao amarelo.
-  if (fechada && !fechadaAntes && !travada) travar();
+  // Espera 0,5 s com a chave apertada: a chave pode clicar com o gancho ainda ~2 mm acima do fim, e travar ali
+  // faz a lingueta bater no lábio do entalhe (fica "travada" sem estar).
+  if (fechada && !fechadaAntes && !travada) {
+    delay(500);
+    if (garraFechada()) travar(); else fechada = false;
+  }
   if (!fechada && fechadaAntes && !travada) leds(0, 1, 0);
 #else
   // B: o pino entrou e o gancho apertou a chave -> vermelho. Abriu depois de pagar -> ímãs voltam e amarelo.

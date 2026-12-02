@@ -30,6 +30,7 @@ PASTA_V4 = {
     'V4-3_tampa': 'PT-100_estrutura_e_fechamento',
     'V4-4_garra': 'PT-200_retencao',
     'V4-5_lingueta': 'PT-200_retencao',
+    'V4-7_eixo': 'PT-200_retencao',
     'V4-6_braco': 'PT-300_liberacao',
 }
 
@@ -77,6 +78,7 @@ PASTA_DA_PECA = {
 # Fora do produto: peça de teste (fabricação) e versão B (parada, no histórico)
 _FORA = {
     'T1_teste_de_folga': os.path.join(FABRICACAO_V3, 'mecanismo_PLA', 'pecas_de_teste'),
+    'T2_teste_furo_eixo_servo': os.path.join(FABRICACAO_V3, 'mecanismo_PLA', 'pecas_de_teste'),
 }
 _VERSAO_B = os.path.join(HISTORICO, 'versao_B', 'stl')
 
@@ -113,3 +115,10 @@ VERIFICACAO_MD = os.path.join(FABRICACAO_V3, 'VERIFICACAO.md')
 LASER_CUNHAS = os.path.join(HISTORICO, 'carcacas_descartadas', 'MDF_cunhas')
 LISA_COLA = os.path.join(HISTORICO, 'carcacas_descartadas', 'A_lisa_cola')
 LISA_ENCAIXE = os.path.join(HISTORICO, 'carcacas_descartadas', 'A_lisa_encaixe')
+PLA_PECA_UNICA_V1 = os.path.join(HISTORICO, 'carcacas_descartadas', 'PLA_peca_unica_sem_arredondar')
+# Trabalho do Lucas sobre a v3 (01/12): carcaça P rev. 2 para a Bambu, montagem no Fusion e braço A3c
+CARCACA_PLA_SEPARADA = os.path.join(FABRICACAO_V3, 'carcaca_PLA', 'pecas_separadas')
+CARCACA_PLA_V2 = os.path.join(FABRICACAO_V3, 'carcaca_PLA_v2_bambu')
+MONTAGEM_FUSION = os.path.join(PRODUTO_V3, 'PT-000_montagem_fusion360')
+# Montagem da v4 com movimento para o Fusion (fusion_v4.py)
+FUSION_V4 = os.path.join(FABRICACAO, 'montagem', 'fusion')

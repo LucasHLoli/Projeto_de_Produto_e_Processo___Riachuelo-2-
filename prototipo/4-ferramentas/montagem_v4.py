@@ -41,53 +41,60 @@ def fio(pts, d=1.5):
 
 
 # ======================= peças compradas realistas =======================
-# Cada item: lista de (sub-nome, sólido, cor). Tudo já na posição montada (travada).
+# Cada item: lista de (sub-nome, sólido, cor). Tudo já na posição montada, com a garra fechada e travada.
+# Medidas: 0-gestao/medidas-reais.md e 2-fabricacao/REVISAO_MEDIDAS_v4.md. [E] = estimativa por foto.
+
+ORDEM_GPIO = ['VIN', 'GND', 13, 12, 14, 27, 26, 25, 33, 32, 35, 34, 'VN', 'VP', 'EN']   # fileira de trás, a partir da ponta dos conectores
+
 
 def expansor_e_esp32():
     x0, y0 = V.EXP_X0, V.EXP_Y0
-    x1, y1 = x0 + V.EXP[0], y0 + V.EXP[1]
+    y1 = y0 + V.EXP[1]
     z0 = V.ZS + V.EXP_ASSENTO
     z1 = z0 + 1.6
-    cy = (y0 + y1) / 2
-    ex = x0 + 6.0 + 51.5 / 2                        # centro do ESP32 (USB-C dele virado para a ponta dos conectores) [E]
-    itens = [('placa expansora', cubo(x0, y0, z0, x1, y1, z1), C['pcb_preto'])]
-    # soquetes fêmea do ESP32 (2 x 15, fileiras a 25,4)
-    soq = uniao([cubo(ex - 19.05, cy + s * 12.7 - 1.27, z1, ex + 19.05, cy + s * 12.7 + 1.27, z1 + 8.5) for s in (-1, 1)])
+    yc = y0 + V.EXP[1] / 2
+    ya = yc + V.EXP_ABA[1]
+    placa = cubo(x0, y0, z0, x0 + V.EXP_PRINC, y1, z1) + cubo(x0 + V.EXP_PRINC - 0.01, ya - V.EXP_ABA[0] / 2, z0, x0 + V.EXP[0], ya + V.EXP_ABA[0] / 2, z1)
+    for fx, fy in ((14.3, 2.3), (13.5, V.EXP[1] - 2.1), (62.8, 16.8), (63.0, V.EXP[1] - 7.7)):          # furos [E]
+        placa = placa - cil(x0 + fx, y0 + fy, z0 - 1, z1 + 1, 3.1, SEG_P)
+    itens = [('placa expansora', placa, C['pcb_preto'])]
+    # soquetes fêmea do ESP32 (2 x 15, fileiras a 25,4, centradas na largura)
+    xs0 = x0 + 24.65
+    soq = uniao([cubo(xs0 - 1.6, yc + s * 12.7 - 1.27, z1, xs0 + 14 * 2.54 + 1.6, yc + s * 12.7 + 1.27, z1 + 8.5) for s in (-1, 1)])
     itens.append(('soquetes do ESP32', soq, C['plastico_preto']))
-    # barras S/V/G (3 colunas por lado, 15 posições): plástico + pinos
+    # barras S/V/G: 13 colunas por lado, fileiras a ~4,0 / 6,6 / 9,0 das bordas longas [E] (passo real 2,54)
     plast, pinos = [], []
-    for s in (-1, 1):
-        for k in range(1, 4):
-            yc = cy + s * (12.7 + 2.54 * k)
-            plast.append(cubo(ex - 19.05, yc - 1.27, z1, ex + 19.05, yc + 1.27, z1 + 2.5))
-            for i in range(15):
-                xc = ex + (i - 7) * 2.54
-                pinos.append(cubo(xc - 0.32, yc - 0.32, z0 - 2.5, xc + 0.32, yc + 0.32, z1 + 8.5))
+    for borda, s in ((y0, 1), (y1, -1)):
+        for dist in (4.0, 6.54, 9.08):
+            ycol = borda + s * dist
+            plast.append(cubo(xs0 + 2 * 2.54 - 1.27, ycol - 1.27, z1, xs0 + 14 * 2.54 + 1.27, ycol + 1.27, z1 + 2.5))
+            for i in range(2, 15):
+                xc = xs0 + i * 2.54
+                pinos.append(cubo(xc - 0.32, ycol - 0.32, z0 - 2.8, xc + 0.32, ycol + 0.32, z1 + 8.5))
     itens += [('barras S-V-G (plástico)', uniao(plast), C['plastico_preto']), ('barras S-V-G (pinos)', uniao(pinos), C['ouro'])]
-    # conectores na ponta (-x): P4, USB-C e micro-USB [E]
-    itens.append(('conector P4', cubo(x0 - 1.5, y0 + 4, z1, x0 + 13, y0 + 13, z1 + 11), C['plastico_preto']))
-    itens.append(('USB-C do expansor', ret_arred(x0 - 0.8, y0 + 20, x0 + 6.5, y0 + 29, z1, z1 + 3.2, 1.2), C['metal']))
-    itens.append(('micro-USB do expansor', cubo(x0 - 0.8, y0 + 36, z1, x0 + 5, y0 + 44, z1 + 3.0), C['metal']))
-    itens.append(('regulador e jumper 5V', cubo(x0 + 16, y0 + 2, z1, x0 + 22, y0 + 8, z1 + 4) + cubo(x1 - 8, y1 - 9, z1, x1 - 5.5, y1 - 1.5, z1 + 8.5), C['plastico_preto']))
-    # ESP32 DevKit V1 (51,5 x 28,3) por cima dos soquetes; antena para +x
-    zb = z1 + 8.5
-    e0, e1 = ex - 25.75, ex + 25.75
-    itens.append(('ESP32 (placa)', cubo(e0, cy - 14.15, zb, e1, cy + 14.15, zb + 1.6), C['pcb_azul']))
-    itens.append(('ESP32 (módulo WROOM)', cubo(e1 - 19.0, cy - 9.0, zb + 1.6, e1 - 1.0, cy + 9.0, zb + 1.6 + 3.1), C['modulo']))
-    itens.append(('ESP32 (USB-C e botões)', ret_arred(e0 - 1.0, cy - 4.5, e0 + 6.5, cy + 4.5, zb + 1.6, zb + 4.8, 1.2)
-                  + cubo(e0 + 2, cy - 11, zb + 1.6, e0 + 6, cy - 7, zb + 3.2) + cubo(e0 + 2, cy + 7, zb + 1.6, e0 + 6, cy + 11, zb + 3.2), C['metal']))
+    cp = V.EXP_CONECT
+    itens.append(('conector P4', cubo(x0 - 2.6, y0 + cp['p4'] - 4.5, z1, x0 + 11.7, y0 + cp['p4'] + 4.5, z1 + 11.0), C['plastico_preto']))
+    itens.append(('USB-C do expansor', ret_arred(x0 - 0.8, y0 + cp['usbc'] - 4.47, x0 + 6.5, y0 + cp['usbc'] + 4.47, z1, z1 + 3.2, 1.2), C['metal']))
+    itens.append(('micro-USB do expansor', cubo(x0 - 1.0, y0 + cp['micro'] - 3.75, z1, x0 + 5.0, y0 + cp['micro'] + 3.75, z1 + 2.9), C['metal']))
+    itens.append(('jumper 5V e pinos de alimentação', cubo(x0 + 10, y0 + 2, z1, x0 + 15, y0 + 9, z1 + 8.5), C['plastico_preto']))
+    # ESP32 DevKit V1 (51,5 x 28,3) por cima dos soquetes: USB para os conectores, antena passando da aba
+    zb = z1 + 8.5 + 2.5
+    e0, e1 = x0 + 15.5, x0 + 15.5 + 51.5
+    itens.append(('ESP32 (placa)', cubo(e0, yc - 14.15, zb, e1, yc + 14.15, zb + 1.6), C['pcb_azul']))
+    itens.append(('ESP32 (módulo WROOM)', cubo(e1 - 18.0, yc - 9.0, zb + 1.6, e1, yc + 9.0, zb + 1.6 + 3.1), C['modulo']))
+    itens.append(('ESP32 (USB-C e botões)', ret_arred(e0 - 1.0, yc - 4.5, e0 + 6.5, yc + 4.5, zb + 1.6, zb + 4.8, 1.2)
+                  + cubo(e0 + 2, yc - 11, zb + 1.6, e0 + 6, yc - 7, zb + 3.2) + cubo(e0 + 2, yc + 7, zb + 1.6, e0 + 6, yc + 11, zb + 3.2), C['metal']))
+    itens.append(('ESP32 (pinos para os soquetes)', uniao([cubo(xs0 - 1.27, yc + s * 12.7 - 1.27, z1 + 8.5 - 0.01, xs0 + 14 * 2.54 + 1.27, yc + s * 12.7 + 1.27, zb) for s in (-1, 1)]), C['plastico_preto']))
     return itens
 
 
 def pino_svg(gpio, col):
-    """Posição (x, y, z do topo do plástico) do pino S, V ou G de uma GPIO na fileira da frente do expansor.
-    Ordem da fileira (DOIT 30 pinos, lado EN..VIN), contada da ponta dos conectores [E: conferir a serigrafia]."""
-    ordem = ['EN', 'VP', 'VN', 34, 35, 32, 33, 25, 26, 27, 14, 12, 13, 'GND', 'VIN']
-    i = ordem.index(gpio)
-    ex = V.EXP_X0 + 6.0 + 51.5 / 2
-    cy = V.EXP_Y0 + V.EXP[1] / 2
-    k = {'S': 1, 'V': 2, 'G': 3}[col]
-    return np.array([ex + (i - 7) * 2.54, cy - (12.7 + 2.54 * k), V.ZS + V.EXP_ASSENTO + 1.6 + 2.5])
+    """Posição (x, y, z do topo do plástico) do pino S, V ou G de uma GPIO na fileira de trás do expansor.
+    Com o USB do ESP32 virado para os conectores e a antena para a aba, a fileira EN..VIN fica atrás (+y) [E: conferir a serigrafia]."""
+    i = ORDEM_GPIO.index(gpio)
+    xs0 = V.EXP_X0 + 24.65
+    dist = {'S': 4.0, 'V': 6.54, 'G': 9.08}[col]
+    return np.array([xs0 + i * 2.54, V.EXP_Y0 + V.EXP[1] - dist, V.ZS + V.EXP_ASSENTO + 1.6 + 2.5])
 
 
 def servo_mg90s(caso='alto'):
@@ -99,7 +106,6 @@ def servo_mg90s(caso='alto'):
     yo = V.Y_ORELHA
     y_topo = yo - (sv['topo_corpo'] - fundo)
     z0, z1 = V.ZSV - sv['l'] / 2, V.ZSV + sv['l'] / 2
-    corpo_ = ret_arred(bx0, y_topo, bx1, yo + fundo, z0, z1, 0.8).rotate([0, 0, 0])
     corpo_ = cubo(bx0, y_topo, z0, bx1, yo + fundo, z1)
     orel = cubo(cx - sv['orelhas'] / 2, yo - sv['orelha_e'], z0, cx + sv['orelhas'] / 2, yo, z1)
     for s in (-1, 1):
@@ -119,54 +125,65 @@ def servo_saida_cabo():
     return np.array([bx1, V.Y_ORELHA + V.SV['fundo_min'] - 3.0, V.ZSV - 3.5])
 
 
-def chave_yl99():
-    x0 = V.CH_X0
-    y0, y1 = V.CH_Y[1] - V.CHAVE[1], V.CH_Y[1]
-    z0 = V.CH_Z0
-    z1 = z0 + 1.6
-    yc = (y0 + y1) / 2
-    itens = [('placa', cubo(x0, y0, z0, x0 + V.CHAVE[0], y1, z1), C['pcb_azul'])]
-    itens.append(('microchave', cubo(x0 + 0.5, yc - 2.9, z1, x0 + 13.3, yc + 2.9, z0 + V.CHAVE[2]), C['plastico_preto']))
-    # alavanca: lâmina de 0,3 mm presa na ponta da microchave, subindo até o fundo do gancho (apertada) [E]
-    zt = V.Z_GANCHO_BAIXO
-    a = np.array([x0 + 11.5, yc, z0 + V.CHAVE[2] + 0.2])
-    b = np.array([V.X_GANCHO - 2.0, yc, zt - 0.4])
-    lam = Manifold.batch_hull([cubo(a[0] - 0.2, yc - 2.0, a[2] - 0.15, a[0] + 0.2, yc + 2.0, a[2] + 0.15),
-                               cubo(b[0] - 0.2, yc - 2.0, b[2] - 0.15, b[0] + 0.2, yc + 2.0, b[2] + 0.15)])
-    itens.append(('alavanca (apertada pelo gancho)', lam, C['metal']))
-    # 3 pinos dobrados 90° para +x (como na montagem da v3)
-    pinos = uniao([cubo(x0 + 22.5, yc + k * 2.54 - 0.32, z1 + 1.0, x0 + 31.0, yc + k * 2.54 + 0.32, z1 + 1.64) for k in (-1, 0, 1)])
-    itens.append(('pinos VCC-GND-OUT (dobrados)', pinos + cubo(x0 + 22.0, yc - 3.8, z1, x0 + 24.5, yc + 3.8, z1 + 2.5), C['ouro']))
+def chave_yl99(apertada=True):
+    """YL-99 deitada: placa 18 x 14 com o comprimento em +y, microchave atravessada na ponta virada para a lâmina,
+    alavanca no plano da placa (empurrada pela lâmina para +y), pinos em 90° na outra ponta."""
+    xp0, xp1 = V.CH_XC - V.CHAVE['pcb'][1] / 2, V.CH_XC + V.CHAVE['pcb'][1] / 2
+    yp0, yp1 = V.CH_YP, V.CH_YP + V.CHAVE['pcb'][0]
+    z0, z1 = V.CH_ZP, V.CH_ZP + 1.6
+    placa = cubo(xp0, yp0, z0, xp1, yp1, z1) - cil(xp1 - 3.0, V.CH_YF + 10.5, z0 - 1, z1 + 1, 3.3, SEG_P)
+    itens = [('placa', placa, C['pcb_azul'])]
+    w = V.CHAVE['chave'][0] / 2
+    zc0, zc1 = z0 - V.CHAVE['desce'], z0 - V.CHAVE['desce'] + V.CHAVE['chave'][2]
+    itens.append(('microchave', cubo(V.CH_XC - w, V.CH_YF, zc0, V.CH_XC + w, yp0, zc1), C['plastico_preto']))
+    # alavanca: dobradiça no lado do OUT (-x), ponta passando 1,3 do lado do VCC (+x); livre a 3,0 da face na ponta
+    livre = 0.0 if apertada else V.CHAVE['livre']
+    hx, tx = V.CH_XC - w + 0.5, V.CH_XC + w + 1.3
+    lam = Manifold.batch_hull([cubo(hx - 0.3, V.CH_YF - 0.3, V.CH_ZM - 2.0, hx, V.CH_YF, V.CH_ZM + 2.0),
+                               cubo(tx - 0.3, V.CH_YF - 0.3 - livre, V.CH_ZM - 2.0, tx, V.CH_YF - livre, V.CH_ZM + 2.0)])
+    itens.append(('alavanca (deitada pela lâmina)' if apertada else 'alavanca (solta)', lam, C['metal']))
+    # 3 pinos em 90° saindo da ponta (ordem OUT, GND, VCC de -x para +x), no plano da placa
+    pinos = uniao([cubo(V.CH_XC + k * 2.54 - 0.32, yp1 - 2.5, z1 + 1.0, V.CH_XC + k * 2.54 + 0.32, yp1 + V.CHAVE['pinos'], z1 + 1.64) for k in (-1, 0, 1)])
+    itens.append(('pinos OUT-GND-VCC (90°)', pinos + cubo(V.CH_XC - 3.8, yp1 - 2.5, z1, V.CH_XC + 3.8, yp1, z1 + 2.5), C['ouro']))
     return itens
 
 
 def chave_pinos():
-    x0 = V.CH_X0
-    yc = V.CH_Y[1] - V.CHAVE[1] / 2
-    z = V.CH_Z0 + 1.6 + 1.32
-    return {'VCC': np.array([x0 + 31.0, yc - 2.54, z]), 'GND': np.array([x0 + 31.0, yc, z]), 'OUT': np.array([x0 + 31.0, yc + 2.54, z])}
+    yp1 = V.CH_YP + V.CHAVE['pcb'][0]
+    z = V.CH_ZP + 1.6 + 1.32
+    return {'OUT': np.array([V.CH_XC - 2.54, yp1 + V.CHAVE['pinos'], z]), 'GND': np.array([V.CH_XC, yp1 + V.CHAVE['pinos'], z]),
+            'VCC': np.array([V.CH_XC + 2.54, yp1 + V.CHAVE['pinos'], z])}
 
 
 def semaforo():
-    x0, x1 = V.SEM_X0, V.SEM_X0 + V.SEMAF[0]
-    yb = 0.5 + V.SEMAF[2]
-    z0, z1 = V.ZS, V.ZS + V.SEMAF[1]
-    zc = (z0 + z1) / 2
-    xc = (x0 + x1) / 2
-    itens = [('placa', cubo(x0, yb - 1.6, z0, x1, yb, z1), C['pcb_preto'])]
-    for dx, cor in ((-12.5, 'led_r'), (0, 'led_y'), (12.5, 'led_g')):         # passo dos LEDs [E]
-        led = cil_y(xc + dx, zc, 0.5 + 4.0, yb - 1.6, 8.0, 24) + Manifold.sphere(4.0, 24).translate([xc + dx, 0.5 + 4.0, zc])
-        led = led + cil_y(xc + dx, zc, yb - 3.0, yb - 1.6, 9.2, 24)
+    """Placa em T em pé contra a parede da frente: faixa dos LEDs, pescoço e cabeça com os pinos em 90° para -x."""
+    xf, leds = V.semaforo_x()
+    xc0 = xf - V.SEMAF['faixa'][0]
+    xn = xc0 - V.SEMAF['pescoco'][0]
+    ya, yb = V.SEM_YF, V.SEM_YF + V.SEMAF['pcb']
+    zc = V.SEM_Z
+    placa = (cubo(xc0, ya, zc - V.SEMAF['faixa'][1] / 2, xf, yb, zc + V.SEMAF['faixa'][1] / 2)
+             + cubo(xn - 0.01, ya, zc - V.SEMAF['pescoco'][1] / 2, xc0 + 0.01, yb, zc + V.SEMAF['pescoco'][1] / 2)
+             + cubo(V.SEM_X0, ya, zc - V.SEMAF['cabeca'][1] / 2, xn, yb, zc + V.SEMAF['cabeca'][1] / 2))
+    for dz in (-7.75, 7.75):
+        placa = placa - cil_y(V.SEM_X0 + 4.3, zc + dz, ya - 1, yb + 1, 3.0, SEG_P)
+    itens = [('placa', placa, C['pcb_preto'])]
+    h = 10.5                                                     # altura do LED acima da placa [E: 9,4 a 12,4]
+    for x, cor in zip(leds, ('led_g', 'led_y', 'led_r')):
+        led = cil_y(x, zc, ya - h + 4.0, ya, 8.0, 24) + Manifold.sphere(4.0, 24).translate([x, ya - h + 4.0, zc])
+        led = led + cil_y(x, zc, ya - 1.4, ya, 9.2, 24)
         itens.append((f'LED {cor[-1].upper()}', led, C[cor]))
-    pinos = uniao([cubo(x0 - 8.5, yb - 1.1, zc + k * 2.54 - 0.32, x0 + 0.5, yb - 0.46, zc + k * 2.54 + 0.32) for k in (-1.5, -0.5, 0.5, 1.5)])
-    itens.append(('pinos GND-R-Y-G', pinos + cubo(x0 - 2.5, yb - 2.05, zc - 5.1, x0, yb + 0.5, zc + 5.1), C['ouro']))
+    itens.append(('resistores', uniao([cubo(x + 4.6, yb, zc - 1.6, x + 6.2, yb + 0.6, zc + 1.6) for x in leds]), C['plastico_preto']))
+    pinos = uniao([cubo(V.SEM_X0 - 6.9, (ya + yb) / 2 - 0.32, zc + k * 2.54 - 0.32, V.SEM_X0 + 2.5, (ya + yb) / 2 + 0.32, zc + k * 2.54 + 0.32)
+                   for k in (-1.5, -0.5, 0.5, 1.5)])
+    itens.append(('pinos GND-R-Y-G (90°)', pinos + cubo(V.SEM_X0, yb, zc - 5.1, V.SEM_X0 + 2.5, yb + 2.5, zc + 5.1), C['ouro']))
     return itens
 
 
 def semaforo_pinos():
-    zc = V.ZS + V.SEMAF[1] / 2
-    yb = 0.5 + V.SEMAF[2] - 0.78
-    return {n: np.array([V.SEM_X0 - 8.5, yb, zc + k * 2.54]) for n, k in zip(('GND', 'R', 'Y', 'G'), (-1.5, -0.5, 0.5, 1.5))}
+    zc = V.SEM_Z
+    y = V.SEM_YF + V.SEMAF['pcb'] / 2
+    return {n: np.array([V.SEM_X0 - 6.9, y, zc + k * 2.54]) for n, k in zip(('GND', 'R', 'Y', 'G'), (-1.5, -0.5, 0.5, 1.5))}
 
 
 def power_bank():
@@ -174,50 +191,71 @@ def power_bank():
     x1, y1 = x0 + V.PB[0], y0 + V.PB[1]
     pb = ret_arred(x0, y0, x1, y1, 0, V.PB[2], 6.0)
     portas = []
-    for yc, larg, alt in ((y0 + 15.0, 12.0, 4.6), (y0 + 34.5, 8.8, 3.2), (y0 + 54.0, 12.0, 4.6)):     # USB-A, USB-C, USB-A [E]
-        portas.append(cubo(x0 - 0.01, yc - larg / 2, 7.5 - alt / 2, x0 + 8, yc + larg / 2, 7.5 + alt / 2))
+    for yc, larg, alt in zip([y0 + v for v in V.PB_PORTAS], (12.0, 8.8, 12.0), (4.6, 3.2, 4.6)):
+        portas.append(cubo(x0 - 0.01, yc - larg / 2, 7.5 - alt / 2, x0 + 12, yc + larg / 2, 7.5 + alt / 2))
     pb = pb - uniao(portas)
-    botao = cubo(x0 + 13, y1 - 0.01, 5.5, x0 + 22, y1 + 0.4, 9.5)
+    xb = x0 + (V.PB_BOTAO[0] + V.PB_BOTAO[1]) / 2
+    botao = cubo(xb - 4.5, y1 - 0.01, 5.5, xb + 4.5, y1 + 0.4, 9.5)
     return [('carcaça', pb, C['pb']), ('botão', botao, C['modulo'])]
 
 
 def receptor_qi():
-    qx, qy = V.PB_X0 + V.PB[0] / 2, V.YI / 2
-    placa = cubo(qx - V.QI[0] / 2, qy - V.QI[1] / 2, -1.0, qx + V.QI[0] / 2, qy + V.QI[1] / 2, -0.2)
-    bob = cil(qx, qy, -0.2, -0.01, 40.0, 48) - cil(qx, qy, -1, 1, 20.0, 32)
-    # rabicho flexível pela canaleta do fundo até a zona dos plugues; adaptador micro-USB (F) -> USB-C (M) 90° na
-    # entrada USB-C do power bank. A v3 usava a entrada micro-USB da lateral, que na v4 não tem espaço [E][CONFERIR]
-    rab = cubo(V.PB_X0 - 3.0, qy - 3, -0.9, qx - V.QI[0] / 2 + 0.01, qy + 3, -0.6) + cubo(V.PB_X0 - 3.6, qy - 3, -0.9, V.PB_X0 - 3.0, qy + 3, 2.5)
-    adapt = ret_arred(V.PB_X0 - 9.5, V.PB_Y0 + 34.5 - 4.6, V.PB_X0 - 2.7, V.PB_Y0 + 34.5 + 4.6, 1.5, 12.5, 1.5) \
-        + cubo(V.PB_X0 - 2.7, V.PB_Y0 + 34.5 - 4.0, 6.0, V.PB_X0 + 6.5, V.PB_Y0 + 34.5 + 4.0, 9.0)
-    return [('placa e bobina', placa, C['qi']), ('bobina', bob, C['cobre']), ('rabicho', rab, C['qi']),
-            ('adaptador micro-USB F -> USB-C M 90°', adapt, C['plastico_preto'])]
+    """Folha de ~75 x 45 x 1,1 no bolso do fundo, rabicho flexível pela canaleta e plugue micro-USB num adaptador reto
+    micro-USB fêmea -> USB-C macho, na USB-C do power bank."""
+    qx0, qy = V.PB_X0 + 2.5, V.YI / 2
+    placa = cubo(qx0, qy - 22.5, -1.5, qx0 + 75.0, qy + 22.5, -0.4)
+    bob = cil(qx0 + 37.5, qy, -0.4, -0.2, 40.0, 48) - cil(qx0 + 37.5, qy, -1, 1, 20.0, 32)
+    yc = V.PB_Y0 + V.PB_PORTAS[1]
+    xa = V.PB_X0 - V.ADAPT_C[0]                   # traseira do adaptador
+    xm = xa - 12.0                               # traseira do plugue do Qi
+    adapt = ret_arred(xa, yc - V.ADAPT_C[1] / 2, V.PB_X0 - 0.2, yc + V.ADAPT_C[1] / 2, 7.5 - V.ADAPT_C[2] / 2, 7.5 + V.ADAPT_C[2] / 2, 1.5) \
+        + cubo(V.PB_X0 - 0.3, yc - 4.2, 7.5 - 1.3, V.PB_X0 + 6.5, yc + 4.2, 7.5 + 1.3)
+    plug = ret_arred(xm, yc - 5.0, xa, yc + 5.0, 7.5 - 2.5, 7.5 + 2.5, 1.2)
+    rab = fio([(xm - 1.0, yc, 7.5), (xm - 4.0, yc, 5.0), (xm - 4.0, yc, 0.4), (xm, yc, -0.3), (qx0 + 1.0, yc, -0.3)], 1.0)
+    return [('folha e bobina', placa, C['qi']), ('bobina', bob, C['cobre']), ('rabicho', rab, C['qi']),
+            ('plugue micro-USB do Qi', plug, C['plastico_preto']), ('adaptador micro-USB F -> USB-C M reto', adapt, C['plastico_preto'])]
 
 
 def cabo_usb():
-    """USB-A 90° (power bank) -> micro-USB 90° (expansor), subindo pelo furo da prateleira."""
-    yA = V.PB_Y0 + 15.0
-    plugA = ret_arred(V.PB_X0 - 11.0, yA - 7.0, V.PB_X0 - 1.5, yA + 7.0, 2.0, 13.5, 1.5) \
-        + cubo(V.PB_X0 - 1.6, yA - 5.8, 5.4, V.PB_X0 + 7.5, yA + 5.8, 9.6)
-    ym = V.EXP_Y0 + 40.0
-    zm = V.ZS + V.EXP_ASSENTO + 1.6 + 1.5
-    plugM = ret_arred(V.EXP_X0 - 12.0, ym - 5.5, V.EXP_X0 - 1.0, ym + 5.5, zm - 2.5, zm + 8.5, 1.5) \
-        + cubo(V.EXP_X0 - 1.1, ym - 3.6, zm - 1.2, V.EXP_X0 + 4.5, ym + 3.6, zm + 1.2)
-    pts = [(V.PB_X0 - 6.0, yA, 12.0), (6.0, 25.5, 12.5), (6.0, 28.5, V.Z_BASE - 1.0), (6.5, 30.0, V.ZS + 3.0), (7.0, 36.0, V.ZS + 6.0),
-           (V.EXP_X0 - 7.0, ym - 3.0, zm + 8.0)]
-    return [('plugue USB-A 90°', plugA, C['plastico_preto']), ('plugue micro-USB 90°', plugM, C['plastico_preto']),
-            ('cabo', fio(pts, 3.6), C['cabo'])]
+    """Cabo comum USB-A -> micro-USB, plugues RETOS: sai do power bank para -x, curva para cima, passa pelo furo da
+    prateleira e curva para +x até o micro-USB do expansor. A sobra do cabo (de 20 a 30 cm) fica enrolada na frente da zona dos plugues."""
+    yA = V.PB_Y0 + V.PB_PORTAS[2]
+    aL, aW, aH = V.PLUG_A
+    plugA = ret_arred(V.PB_X0 - aL, yA - aW / 2, V.PB_X0 - 0.2, yA + aW / 2, 7.5 - aH / 2, 7.5 + aH / 2, 2.0) \
+        + cubo(V.PB_X0 - 0.3, yA - 6.0, 7.5 - 2.25, V.PB_X0 + 11.5, yA + 6.0, 7.5 + 2.25)
+    ym = V.EXP_Y0 + V.EXP_CONECT['micro']
+    zm = V.ZS + V.EXP_ASSENTO + 1.6 + 1.45
+    mL, mW, mH = V.PLUG_M
+    xr = V.EXP_X0 - 1.0 - mL
+    plugM = ret_arred(xr, ym - mW / 2, V.EXP_X0 - 1.2, ym + mW / 2, zm - mH / 2, zm + mH / 2, 1.5) \
+        + cubo(V.EXP_X0 - 1.3, ym - 3.5, zm - 0.9, V.EXP_X0 + 4.5, ym + 3.5, zm + 0.9)
+    R = V.R_CABO
+    xa = V.PB_X0 - aL
+    xv = xa - R                                    # trecho vertical
+    pts = [(xa + 1.0, yA, 7.5), (xa - 0.3 * R, yA, 7.5 + 0.05 * R), (xa - 0.7 * R, yA - 0.5, 7.5 + 0.3 * R), (xv, yA - 1.0, 7.5 + R),
+           (xv, (yA + ym) / 2, (7.5 + R + zm - R) / 2), (xv, ym, zm - R), (xv + 0.3 * R, ym, zm - 0.3 * R), (xv + R, ym, zm), (xr - 1.0, ym, zm)]
+    # sobra: 2 voltas de Ø~24 deitadas na frente da zona dos plugues (embaixo da prateleira)
+    voltas = []
+    cx, cy = 20.0, 14.0
+    for k in range(2):
+        z = 2.5 + k * V.D_CABO
+        pts_v = [(cx + 11 * np.cos(t), cy + 11 * np.sin(t), z) for t in np.linspace(0, 2 * np.pi, 13)]
+        voltas.append(fio(pts_v, V.D_CABO))
+    return [('plugue USB-A reto', plugA, C['plastico_preto']), ('plugue micro-USB reto', plugM, C['plastico_preto']),
+            ('cabo', fio(pts, V.D_CABO), C['cabo']), ('sobra do cabo enrolada', uniao(voltas), C['cabo'])]
 
 
 def capacitor():
-    x, y, z = 88.0, 48.0, V.ZS + 5.2
-    corpo_ = cil_y(x, z, y - 8, y + 8, 10.0, 32)
-    pernas = uniao([cil_y(x + s * 2.5, z, y - 12, y - 7.9, 0.6, 8) for s in (-1, 1)])
-    return [('corpo 1000 µF', corpo_, C['cap']), ('terminais', pernas, C['metal'])], {'+': np.array([x - 2.5, y - 12, z]), '-': np.array([x + 2.5, y - 12, z])}
+    """Deitado na prateleira, na frente da zona dos plugues (longe do braço do servo), preso com fita dupla face."""
+    x, y, z = 28.0, 8.0, V.ZS + 5.3
+    corpo_ = cil_x(y, z, x - 10, x + 10, 10.0, 32)
+    pernas = uniao([cil_x(y + s * 2.5, z, x + 9.9, x + 14, 0.6, 8) for s in (-1, 1)])
+    return [('corpo 1000 µF', corpo_, C['cap']), ('terminais', pernas, C['metal'])], {'+': np.array([x + 14, y - 2.5, z]), '-': np.array([x + 14, y + 2.5, z])}
 
 
 # ======================= fiação =======================
-Z_FIO = V.ZS + 24.0                  # altura onde os fios correm por cima do ESP32 (topo dele: ZS + 17,8)
+Z_FIO = V.ZS + V.EXP_ASSENTO + 1.6 + 2.5 + 14.5 + 2.5   # os fios correm por cima dos housings Dupont do expansor
+NOME_CABO = 'Cabo USB-A / micro-USB reto (20 a 30 cm)'
 
 
 def housing_vertical(p, n=1, eixo='y'):
@@ -228,84 +266,90 @@ def housing_vertical(p, n=1, eixo='y'):
     return cubo(p[0] - w, p[1] - 1.25, p[2], p[0] + w, p[1] + 1.25, p[2] + 14.5)
 
 
-def housing_horizontal(p, sentido):
-    """Housing Dupont num pino horizontal (sentido = +1 sai para +x, -1 para -x); p = ponta do pino."""
-    x0, x1 = (p[0] - 0.5, p[0] + 13.5) if sentido > 0 else (p[0] - 13.5, p[0] + 0.5)
+def housing_x(p, sentido):
+    """Housing Dupont num pino horizontal em x (p = ponta do pino; sentido = para onde o fio sai)."""
+    x0, x1 = (p[0] - 6.0, p[0] + 8.0) if sentido > 0 else (p[0] - 8.0, p[0] + 6.0)
     return cubo(x0, p[1] - 1.25, p[2] - 1.25, x1, p[1] + 1.25, p[2] + 1.25)
 
 
+def housing_y(p, sentido):
+    """Housing Dupont num pino horizontal em y."""
+    y0, y1 = (p[1] - 6.0, p[1] + 8.0) if sentido > 0 else (p[1] - 8.0, p[1] + 6.0)
+    return cubo(p[0] - 1.25, y0, p[2] - 1.25, p[0] + 1.25, y1, p[2] + 1.25)
+
+
 def fiacao():
-    """Cada ligação: (nome, housings, fio, cor). Rotas por cima do ESP32 e longe do braço do servo e da lingueta."""
+    """Cada ligação: (nome, housings, fio, cor). Os fios sobem dos componentes, correm por cima dos housings do expansor
+    (abaixo da tampa) e descem nos pinos S-V-G da fileira de trás. Longe do braço do servo, da lingueta e da lâmina."""
     L = []
-    # servo -> GPIO 13 (conector de 3 vias no S-V-G)
+    y_corr = V.YI - 6.0                          # corredor dos fios, atrás, junto da parede
+    # servo -> GPIO 13 (o conector de 3 vias do servo encaixa direto no S-V-G)
     pS, pV, pG = (pino_svg(13, c) for c in 'SVG')
     h13 = housing_vertical(pV, 3)
     sai = servo_saida_cabo()
     top = pV[2] + 14.5
-    for dy, cor in ((-2.54, 'fio_laranja'), (0.0, 'fio_vermelho'), (2.54, 'fio_marrom')):
-        pts = [sai + [0.5, dy * 0.4, 0], sai + [4.0, dy * 0.6, 2.0], (sai[0] + 5.0, 64.0 + dy * 0.6, V.ZS + 30.0),
-               (100.0, 64.0 + dy * 0.6, V.ZS + 30.0), (pV[0] + 4.0, 40.0, Z_FIO + 2.0), (pV[0], pV[1] + dy, top + 4.0), (pV[0], pV[1] + dy, top)]
-        L.append((f'servo -> GPIO 13 ({ {"fio_laranja": "S", "fio_vermelho": "V", "fio_marrom": "G"}[cor] })',
-                  h13 if cor == 'fio_vermelho' else None, fio(pts, 1.0), C[cor]))
-    # chave -> GPIO 27 (OUT no S, GND no G)
+    for k, (col, cor) in enumerate((('S', 'fio_laranja'), ('V', 'fio_vermelho'), ('G', 'fio_marrom'))):
+        q = pino_svg(13, col)
+        dy = (k - 1) * 1.1
+        pts = [sai + [0.5, dy, 0], sai + [4.0, dy, 3.0], (sai[0] + 5.0, y_corr + dy, Z_FIO + 1.0),
+               (q[0] + 6.0, y_corr + dy, Z_FIO + 1.0), (q[0], q[1], top + 4.0), (q[0], q[1], top)]
+        L.append((f'servo -> GPIO 13 ({col})', h13 if col == 'V' else None, fio(pts, 1.0), C[cor]))
+    # chave -> GPIO 27 (OUT no S, GND no G); VCC não liga (pull-up interno do ESP32)
     cp = chave_pinos()
     for nome, col, cor in (('OUT', 'S', 'fio_amarelo'), ('GND', 'G', 'fio_preto')):
         p = cp[nome]
         q = pino_svg(27, col)
-        hh = housing_horizontal(p, +1)
-        e = p + [13.5, 0, 0]
-        pts = [e, e + [3.0, 0, 3.0], (e[0] + 3.0, 18.0, V.ZS + 26.0), (V.X_GANCHO - 8.0, 18.0, V.ZS + 26.0),
-               (q[0] + 4.0, q[1] + 0.5, Z_FIO + 1.0), (q[0], q[1], q[2] + 14.5 + 3.0), (q[0], q[1], q[2] + 14.5)]
+        hh = housing_y(p, +1)
+        e = p + [0, 8.0, 0]
+        pts = [e, e + [0, 2.0, 3.0], (e[0], y_corr - 2.0 + (0.8 if nome == 'GND' else 0), Z_FIO + 1.5),
+               (q[0] + 4.0, y_corr - 2.0 + (0.8 if nome == 'GND' else 0), Z_FIO + 1.5), (q[0], q[1], q[2] + 14.5 + 3.0), (q[0], q[1], q[2] + 14.5)]
         L.append((f'chave {nome} -> GPIO 27 {col}', hh + housing_vertical(q), fio(pts, 1.4), C[cor]))
-    # semáforo -> 26 (R), 33 (Y), 25 (G) e G da 25 (GND)
+    # semáforo -> 26 (R), 33 (Y), 25 (G) e G da 25 (GND): sai para -x, sobe e cruza por cima do ESP32
     sp = semaforo_pinos()
-    for nome, (g, col), cor in (('R', (26, 'S'), 'fio_vermelho'), ('Y', (33, 'S'), 'fio_amarelo'),
-                                ('G', (25, 'S'), 'fio_verde'), ('GND', (25, 'G'), 'fio_preto')):
+    for k, (nome, (g, col), cor) in enumerate((('R', (26, 'S'), 'fio_vermelho'), ('Y', (33, 'S'), 'fio_amarelo'),
+                                                ('G', (25, 'S'), 'fio_verde'), ('GND', (25, 'G'), 'fio_preto'))):
         p = sp[nome]
         q = pino_svg(g, col)
-        hh = housing_horizontal(p, -1)
-        e = p - [13.5, 0, 0]
-        pts = [e, e - [2.0, -1.0, -3.0], (e[0] - 3.0, 13.5, Z_FIO), (q[0] + 2.0, q[1] - 1.0, Z_FIO + 0.5),
-               (q[0], q[1], q[2] + 14.5 + 3.0), (q[0], q[1], q[2] + 14.5)]
+        hh = housing_x(p, -1)
+        e = p - [8.0, 0, 0]
+        pts = [e, e - [3.0, 0, -3.0], (e[0] - 3.0, 14.0 + k * 1.5, Z_FIO + 2.0), (q[0] - 2.0, 30.0 + k * 1.5, Z_FIO + 2.5),
+               (q[0], q[1] - 3.0, q[2] + 14.5 + 4.0), (q[0], q[1], q[2] + 14.5)]
         L.append((f'semáforo {nome} -> GPIO {g} {col}', hh + housing_vertical(q), fio(pts, 1.4), C[cor]))
-    # capacitor -> V e G da GPIO 12
+    # capacitor -> V e G da GPIO 12 (perna dobrada em U dentro do housing)
     _, cpin = capacitor()
-    for pol, col, cor in (('+', 'V', 'fio_vermelho'), ('-', 'G', 'fio_preto')):
+    for k, (pol, col, cor) in enumerate((('+', 'V', 'fio_vermelho'), ('-', 'G', 'fio_preto'))):
         p = cpin[pol]
         q = pino_svg(12, col)
-        hh = cubo(p[0] - 1.25, p[1] - 14.0, p[2] - 1.25, p[0] + 1.25, p[1], p[2] + 1.25)
-        e = p - [0, 14.0, 0]
-        pts = [e, e + [0, -2.0, 3.0], (p[0] - 6.0, 30.0, Z_FIO + 1.5), (q[0] + 2.0, q[1] + 2.0, Z_FIO + 1.5),
-               (q[0], q[1], q[2] + 14.5 + 3.0), (q[0], q[1], q[2] + 14.5)]
+        hh = housing_x(p, +1)
+        e = p + [8.0, 0, 0]
+        pts = [e, e + [2.0, 0, 3.0], (e[0] + 3.0, 12.0 + k * 1.5, Z_FIO + 1.0), (q[0] - 3.0, 26.0 + k * 1.5, Z_FIO + 3.5),
+               (q[0], q[1] - 3.0, q[2] + 14.5 + 4.0), (q[0], q[1], q[2] + 14.5)]
         L.append((f'capacitor {pol} -> GPIO 12 {col}', hh + housing_vertical(q), fio(pts, 1.4), C[cor]))
     return L
 
 
 # ======================= fixadores =======================
 def parafusos():
-    ps = []
-    for x, y in V.PARAF:
-        zc = V.Z_BASE - 2.0
-        ps.append(cil(x, y, zc - 2.6, zc, 5.4, SEG_P) + cil(x, y, zc - 0.01, zc + 10.0, 2.9, SEG_P))
-    eixo = cil_y(V.XA, V.ZA, V.ORELHA1_Y[0] - 2.8, V.ORELHA1_Y[0] + 0.01, 5.4, SEG_P) + cil_y(V.XA, V.ZA, V.ORELHA1_Y[0], V.ORELHA1_Y[0] + 40.0, 2.9, SEG_P)
-    bra = cil_y(V.XS, V.ZSV, V.Y_BRACO0 + 0.0, V.Y_BRACO0 + 1.2, 4.2, SEG_P).rotate([0, 0, 0])
-    return [('4x M3x10 (base -> corpo)', uniao(ps), C['metal']), ('M3x40 (eixo da garra)', eixo, C['metal']),
-            ('parafuso do braço do servo', bra, C['metal'])]
+    """Só sobra o parafuso pequeno que vem com o servo (prende o braço impresso no braço plástico)."""
+    bra = cil_y(V.XS, V.ZSV, V.Y_BRACO0 + 0.0, V.Y_BRACO0 + 1.2, 4.2, SEG_P)
+    return [('parafuso do braço do servo', bra, C['metal'])]
 
 
 # ======================= conjunto =======================
 def conjunto():
-    """Árvore da montagem: {grupo: {item: [(sub, sólido, cor)]}}."""
+    """Árvore da montagem: {grupo: {item: [(sub, sólido, cor)]}}. Garra fechada e travada (lâmina empurrada)."""
     imp = {'V4-1 Base': [('V4-1_base', V.base(), C['pla_base'])],
-           'V4-2 Corpo': [('V4-2_corpo', V.corpo(), C['pla_corpo'])],
+           'V4-2 Corpo': [('V4-2_corpo', V.corpo(None), C['pla_corpo'])],
+           'V4-2 Lâmina da chave': [('lâmina (parte do corpo)', V.lamina_chave(V.LAM_S), C['pla_corpo'])],
            'V4-3 Tampa': [('V4-3_tampa', V.tampa(), C['pla_tampa'])],
            'V4-4 Garra': [('V4-4_garra', V.garra(0.0), C['pla_garra'])],
            'V4-5 Lingueta': [('V4-5_lingueta', V.lingueta(0.0), C['pla_ling'])],
-           'V4-6 Braço': [('V4-6_braco', V.braco(-V.ANG), C['pla_braco'])]}
+           'V4-6 Braço': [('V4-6_braco', V.braco(-V.ANG), C['pla_braco'])],
+           'V4-7 Eixo da garra': [('V4-7_eixo', V.eixo_garra(), C['pla_garra'])]}
     cap, _ = capacitor()
     comp = {'ESP32 + expansor': expansor_e_esp32(), 'Servo MG90S': servo_mg90s(), 'Chave fim de curso YL-99': chave_yl99(),
             'Semáforo LED': semaforo(), 'Power bank ELG PB102BK': power_bank(), 'Receptor Qi + adaptador': receptor_qi(),
-            'Cabo USB-A 90° / micro-USB 90°': cabo_usb(), 'Capacitor 1000 µF 16 V': cap}
+            NOME_CABO: cabo_usb(), 'Capacitor 1000 µF 16 V': cap}
     fios = {}
     for nome, hh, f, cor in fiacao():
         itens = [('fio', f, cor)]
@@ -322,12 +366,13 @@ def interferencias(arv):
     for g in ('2 Comprados', '3 Fiação', '4 Fixadores'):
         for k, v in arv[g].items():
             outros[f'{g[2:]}: {k}'] = uniao([s for _, s, _ in v])
-    esperado = {('Fixadores: Parafusos', 'V4-2 Corpo'): 'rosca dos parafusos nos furos-piloto',
-                ('Comprados: Servo MG90S', 'V4-2 Corpo'): 'nervuras de pressão nas ranhuras das orelhas',
+    esperado = {('Comprados: Servo MG90S', 'V4-2 Corpo'): 'nervuras de pressão nas ranhuras das orelhas',
                 ('Comprados: Servo MG90S', 'V4-6 Braço'): 'braço plástico dentro do canal do braço impresso',
                 ('Fixadores: Parafusos', 'V4-6 Braço'): 'parafuso do braço no furo do braço',
-                ('Fixadores: Parafusos', 'V4-1 Base'): None, ('Fixadores: Parafusos', 'V4-4 Garra'): None,
-                ('Comprados: Chave fim de curso YL-99', 'V4-4 Garra'): 'alavanca da chave encostada no fundo do gancho (garra fechada)'}
+                ('Comprados: Chave fim de curso YL-99', 'V4-2 Corpo'): 'pino do pedestal no furo M3 e presilhas na borda da placa',
+                ('Comprados: Chave fim de curso YL-99', 'V4-2 Lâmina da chave'): 'lâmina empurrada deitando a alavanca na microchave (é o acionamento)',
+                ('Comprados: ESP32 + expansor', 'V4-2 Corpo'): 'ganchos e presilhas na borda da placa',
+                ('Comprados: Receptor Qi + adaptador', 'V4-1 Base'): 'rabicho deitado na canaleta do fundo'}
     linhas, problemas = [], []
     for a, ma in outros.items():
         for b, mb in imp.items():
@@ -350,8 +395,13 @@ def interferencias(arv):
             if 'Semáforo' in a and 'semáforo' in b or 'Chave' in a and 'chave' in b or 'Capacitor' in a and 'capacitor' in b \
                     or 'Servo' in a and 'servo' in b:
                 continue                                   # fio saindo do próprio componente
-            if {a, b} == {'Comprados: ESP32 + expansor', 'Comprados: Cabo USB-A 90° / micro-USB 90°'}:
+            par = {a, b}
+            if par == {'Comprados: ESP32 + expansor', f'Comprados: {NOME_CABO}'}:
                 linhas.append('| INFO | plugue micro-USB dentro do conector do expansor | | encaixe |')
+                continue
+            if par == {'Comprados: Power bank ELG PB102BK', f'Comprados: {NOME_CABO}'} or \
+                    par == {'Comprados: Power bank ELG PB102BK', 'Comprados: Receptor Qi + adaptador'}:
+                linhas.append('| INFO | plugue dentro da porta do power bank | | encaixe |')
                 continue
             v = (outros[a] ^ outros[b]).volume()
             if v > 0.01:

@@ -1,0 +1,10 @@
+{
+ "autodeskProduct": "Fusion360",
+ "type": "script",
+ "author": "Tag&Go",
+ "description": {
+  "": "Tag&Go v4: importa a montagem e cria as juntas"
+ },
+ "supportedOS": "windows|mac",
+ "editEnabled": true
+}

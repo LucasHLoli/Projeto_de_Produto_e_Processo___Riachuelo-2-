@@ -11,7 +11,7 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 import tagandgo_v4 as V
 
 CORES = {'V4-1_base': '#94a3b8', 'V4-2_corpo': '#e2e8f0', 'V4-3_tampa': '#cbd5e1', 'V4-4_garra': '#f97316',
-         'V4-5_lingueta': '#16a34a', 'V4-6_braco': '#2563eb'}
+         'V4-5_lingueta': '#16a34a', 'V4-6_braco': '#2563eb', 'V4-7_eixo': '#f97316'}
 
 
 def desenhar(ax, t, cor, alpha=1.0):
@@ -38,13 +38,13 @@ def pecas(destino):
     fig = plt.figure(figsize=(15, 9))
     for i, (nome, (f, rot)) in enumerate(V.PECAS.items()):
         t = V.malha(V.para_mesa(f(), rot))
-        ax = fig.add_subplot(2, 3, i + 1, projection='3d')
+        ax = fig.add_subplot(2, 4, i + 1, projection='3d')
         desenhar(ax, t, CORES[nome])
         enquadrar(ax, t.bounds[0], t.bounds[1])
         ax.view_init(28, -60)
         e = t.extents
         ax.set_title(f'{nome}\n{e[0]:.0f} x {e[1]:.0f} x {e[2]:.0f} mm, como vai na mesa', fontsize=10)
-    fig.suptitle('Tag&Go v4: as 6 peças impressas, na orientação de impressão (sem suporte)', fontsize=13)
+    fig.suptitle('Tag&Go v4: as 7 peças impressas, na orientação de impressão (sem suporte)', fontsize=13)
     fig.tight_layout()
     fig.savefig(os.path.join(destino, 'v4_01_pecas_na_mesa.png'), dpi=110)
     plt.close(fig)
@@ -54,9 +54,9 @@ def explodida(destino):
     comp = V.comprados()
     fig = plt.figure(figsize=(14, 10))
     ax = fig.add_subplot(111, projection='3d')
-    dz = {'V4-1_base': 0, 'V4-2_corpo': 40, 'V4-3_tampa': 95, 'V4-4_garra': 125, 'V4-5_lingueta': 70, 'V4-6_braco': 50}
+    dz = {'V4-1_base': 0, 'V4-2_corpo': 40, 'V4-3_tampa': 95, 'V4-4_garra': 125, 'V4-5_lingueta': 70, 'V4-6_braco': 50, 'V4-7_eixo': 135}
     partes = {'V4-1_base': V.base(), 'V4-2_corpo': V.corpo(), 'V4-3_tampa': V.tampa(), 'V4-4_garra': V.garra(35),
-              'V4-5_lingueta': V.lingueta(0), 'V4-6_braco': V.braco(-V.ANG)}
+              'V4-5_lingueta': V.lingueta(0), 'V4-6_braco': V.braco(-V.ANG), 'V4-7_eixo': V.eixo_garra()}
     lo, hi = np.array([1e9] * 3), np.array([-1e9] * 3)
     for nome, m in partes.items():
         t = V.malha(m.translate([0, 0, dz[nome]]))

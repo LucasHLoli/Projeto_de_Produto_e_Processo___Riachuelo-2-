@@ -1,0 +1,10 @@
+{
+ "autodeskProduct": "Fusion360",
+ "type": "script",
+ "author": "Tag&Go",
+ "description": {
+  "": "Tag&Go v4: anima o ciclo de uso (rodar depois do SIMULAR)"
+ },
+ "supportedOS": "windows|mac",
+ "editEnabled": true
+}

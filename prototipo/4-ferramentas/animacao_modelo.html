@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag&amp;Go v4 – montagem e uso</title>
+<style>
+  :root { --bg:#101216; --painel:#171a20; --linha:#262a33; --txt:#e8eaee; --sub:#9aa1ad; --destaque:#f97316; --ok:#22c55e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--txt); font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #app { display:grid; grid-template-columns: 340px 1fr; height:100vh; }
+  aside { background:var(--painel); border-right:1px solid var(--linha); display:flex; flex-direction:column; min-height:0; }
+  header { padding:16px 16px 10px; border-bottom:1px solid var(--linha); }
+  h1 { font-size:17px; margin:0 0 2px; }
+  .dim { color:var(--sub); font-size:12px; }
+  .abas { display:flex; gap:6px; margin-top:12px; }
+  .abas button { flex:1; padding:8px; border:1px solid var(--linha); background:#1d2129; color:var(--txt); border-radius:8px; cursor:pointer; font-weight:600; }
+  .abas button.ativa { background:var(--destaque); border-color:var(--destaque); color:#111; }
+  #lista { overflow:auto; padding:8px; flex:1; }
+  #lista button { display:block; width:100%; text-align:left; padding:7px 10px; margin:2px 0; background:transparent; border:1px solid transparent; color:var(--sub); border-radius:7px; cursor:pointer; font-size:13px; }
+  #lista button:hover { background:#1d2129; color:var(--txt); }
+  #lista button.atual { background:#262b35; border-color:#3a4150; color:#fff; }
+  #lista button.feito { color:#c9ced8; }
+  #lista button .n { display:inline-block; width:26px; color:#9aa1ad; font-variant-numeric:tabular-nums; }
+  main { position:relative; min-width:0; }
+  canvas { display:block; width:100%; height:100%; }
+  #cartao { position:absolute; left:16px; top:16px; right:16px; max-width:760px; background:rgba(16,18,22,.82); border:1px solid var(--linha); border-radius:12px; padding:12px 16px; backdrop-filter: blur(4px); }
+  #cartao .prog { color:var(--sub); font-size:12px; }
+  #cartao h2 { margin:2px 0 4px; font-size:21px; }
+  #cartao p { margin:2px 0; color:#d6dae2; }
+  #barra { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); display:flex; gap:8px; align-items:center; background:rgba(23,26,32,.92); border:1px solid var(--linha); padding:8px 10px; border-radius:12px; flex-wrap:wrap; justify-content:center; max-width:calc(100% - 32px); }
+  #barra button, #barra select { background:#232833; color:var(--txt); border:1px solid #333a47; border-radius:8px; padding:7px 11px; cursor:pointer; font-size:14px; }
+  #barra button.play { background:var(--destaque); color:#111; border-color:var(--destaque); font-weight:700; min-width:92px; }
+  #barra label { color:var(--sub); font-size:13px; display:flex; gap:5px; align-items:center; cursor:pointer; }
+  #ajuda { position:absolute; right:16px; bottom:76px; color:#9aa1ad; font-size:12px; }
+  @media (max-width: 820px) {
+    #app { grid-template-columns: 1fr; grid-template-rows: 58vh 1fr; }
+    main { grid-row:1; } aside { grid-row:2; border-right:0; border-top:1px solid var(--linha); }
+    #cartao h2 { font-size:17px; } #cartao { top:8px; left:8px; right:8px; padding:8px 12px; }
+    #ajuda { display:none; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <header>
+      <h1>Tag&amp;Go v4 · protótipo em PLA</h1>
+      <div class="dim" id="dim"></div>
+      <div class="abas"><button id="aMont" class="ativa">Montagem</button><button id="aUso">Uso</button></div>
+    </header>
+    <div id="lista"></div>
+  </aside>
+  <main>
+    <canvas id="c"></canvas>
+    <div id="cartao"><div class="prog" id="prog"></div><h2 id="titulo"></h2><div id="linhas"></div></div>
+    <div id="ajuda">arraste para girar · roda para zoom · botão direito para mover</div>
+    <div id="barra">
+      <button id="bIni" title="Recomeçar">⏮</button>
+      <button id="bAnt" title="Etapa anterior">◀</button>
+      <button id="bPlay" class="play">▶ Play</button>
+      <button id="bProx" title="Próxima etapa">▶▶</button>
+      <select id="vel"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+      <label><input type="checkbox" id="cTransp"> carcaça transparente</label>
+      <label><input type="checkbox" id="cCam" checked> câmera automática</label>
+    </div>
+  </main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const D = /*__DADOS__*/null;
+const $ = id => document.getElementById(id);
+$('dim').textContent = 'Caixa fechada ' + D.dim + ' · 7 peças impressas · sem parafuso na carcaça';
+
+// ---------------------------------------------------------------- cena
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1b1e24);
+const camera = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+camera.up.set(0, 0, 1);
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3f4a, 0.75));
+const sol = new THREE.DirectionalLight(0xffffff, 0.85); sol.position.set(-200, -300, 500); scene.add(sol);
+const sol2 = new THREE.DirectionalLight(0xffffff, 0.35); sol2.position.set(300, 250, 200); scene.add(sol2);
+const grade = new THREE.GridHelper(600, 60, 0x3a404c, 0x2a2f38); grade.rotation.x = Math.PI / 2; grade.position.set(100, 38, -2.6); scene.add(grade);
+
+function decodifica(b64, T) {
+  const bin = atob(b64), n = bin.length, u8 = new Uint8Array(n);
+  for (let i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+  return new T(u8.buffer);
+}
+
+// ---------------------------------------------------------------- nós (juntas)
+const NOS = {};
+const ordem = Object.keys(D.nos);
+for (const k of ordem) {
+  const [pai, tipo, ponto, eixo, junta] = D.nos[k];
+  const raiz = new THREE.Group(), dentro = new THREE.Group();
+  if (tipo === 'rot') { raiz.position.set(...ponto); dentro.position.set(-ponto[0], -ponto[1], -ponto[2]); raiz.add(dentro); }
+  const no = { raiz, dentro: tipo === 'rot' ? dentro : raiz, tipo, ponto, eixo: eixo && new THREE.Vector3(...eixo), junta };
+  NOS[k] = no;
+  (pai ? NOS[pai].dentro : scene).add(raiz);
+}
+const J = {};  // valores das juntas
+function aplica() {
+  const lv = lamAlav(J['Garra'] ?? 0);
+  J['Lamina da chave'] = lv[0]; J['Alavanca da chave'] = lv[1];
+  for (const k of ordem) {
+    const no = NOS[k];
+    if (no.tipo === 'slider') { const v = J[no.junta] || 0; no.raiz.position.copy(no.eixo).multiplyScalar(v); }
+    else if (no.tipo === 'rot') { const v = (J[no.junta] || 0) * Math.PI / 180; no.raiz.quaternion.setFromAxisAngle(no.eixo, v); }
+    else if (no.tipo === 'lingueta') {
+      const a = D.ch.ang, s = J['Servo'] || 0, r = Math.PI / 180;
+      no.raiz.position.set(D.ch.curso * (Math.sin((-a + s) * r) + Math.sin(a * r)) / (2 * Math.sin(a * r)), 0, 0);
+    }
+  }
+}
+function lamAlav(g) {
+  const C = D.ch;
+  const dz = C.u * Math.sin(Math.max(g, 0) * Math.PI / 180);
+  const s = dz <= C.patamar ? C.s : Math.max(0, C.s - (dz - C.patamar));
+  const lam = Math.atan(s / C.a) * 180 / Math.PI;
+  const emp = Math.min(C.livre, Math.max(0, s * C.f - C.folga));
+  return [lam, C.amax * (1 - emp / C.livre)];
+}
+
+// ---------------------------------------------------------------- peças
+const ITENS = {};
+const matsCarcaca = [];
+const leds = {};
+for (const it of D.itens) {
+  const g = new THREE.Group();
+  for (const p of it.partes) {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(decodifica(p.v, Float32Array), 3));
+    geo.setIndex(new THREE.BufferAttribute(decodifica(p.f, Uint32Array), 1));
+    const g2 = geo.toNonIndexed(); g2.computeVertexNormals();
+    const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(p.cor).convertSRGBToLinear(), roughness: 0.62, metalness: p.cor === '#d4a017' || p.cor === '#c0c4cc' ? 0.45 : 0.0 });
+    const mesh = new THREE.Mesh(g2, mat);
+    if (it.carcaca) matsCarcaca.push(mat);
+    if (/^LED [RYG]$/.test(p.sub)) leds[p.sub[4]] = mat;
+    g.add(mesh);
+  }
+  NOS[it.no].dentro.add(g);
+  ITENS[it.nome] = { g, it };
+}
+// tecido (modo Uso)
+const pano = new THREE.Group();
+{
+  const mat = new THREE.MeshStandardMaterial({ color: 0x2456a8, roughness: 0.9, side: THREE.DoubleSide });
+  const [x0, x1] = D.x_pano, y0 = D.garra_y[0] + 1, y1 = D.yi + 0.4, z = D.tampa_topo + 0.5;
+  const topo = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, 0.7), mat); topo.position.set((x0 + x1) / 2, (y0 + y1) / 2, z); pano.add(topo);
+  const queda = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 0.7, 70), mat); queda.position.set((x0 + x1) / 2, y1, z - 35); pano.add(queda);
+  NOS.corpo.dentro.add(pano); pano.visible = false;
+}
+
+// ---------------------------------------------------------------- LEDs
+let ledModo = '';
+function luzes(t) {
+  const k = ledModo ? ledModo[0] : '', pisca = ledModo.length > 1;
+  const aceso = !pisca || (t % (k === 'Y' ? 1.0 : 1.6)) < (k === 'Y' ? 0.5 : 0.8);
+  const COR = { R: 0xff2a1a, Y: 0xffc414, G: 0x22e05a };
+  for (const c of 'RYG') if (leds[c]) leds[c].emissive.setHex(c === k && aceso ? COR[c] : 0x000000), leds[c].emissiveIntensity = 1.6;
+}
+
+// ---------------------------------------------------------------- transparência
+let transpEtapa = false;
+function carcaca() {
+  const t = $('cTransp').checked || transpEtapa;
+  for (const m of matsCarcaca) { m.transparent = t; m.opacity = t ? 0.25 : 1; m.depthWrite = !t; m.needsUpdate = true; }
+}
+$('cTransp').onchange = carcaca;
+
+// ---------------------------------------------------------------- câmera
+let camIni = null, camFim = null;
+function camPreset(k) { const c = D.cameras[k] || D.cameras.geral; return { alvo: new THREE.Vector3(...c[0]), olho: new THREE.Vector3(...c[1]) }; }
+function poeCamera(c) { camera.position.copy(c.olho); controls.target.copy(c.alvo); controls.update(); }
+controls.addEventListener('start', () => { $('cCam').checked = false; });
+
+// ---------------------------------------------------------------- roteiros
+let modo = 'montagem', etapas = D.montagem, atual = 0, tEtapa = 0, tocando = false, emTransicao = false;
+let ini = {}, fim = {}, panoIni = null, panoFim = null, piscaItens = [];
+const suave = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+const PANO_FORA = new THREE.Vector3(0, 150, 7);
+
+function estadoInicial() {
+  for (const n in ITENS) ITENS[n].g.visible = true;
+  for (const k of ordem) if (NOS[k].junta) J[NOS[k].junta] = 0;
+  if (modo === 'montagem') {
+    for (const n of D.oculto) if (ITENS[n]) ITENS[n].g.visible = false;
+    Object.assign(J, D.inicio);
+    pano.visible = false; ledModo = '';
+  } else {
+    Object.assign(J, { Servo: 50, Garra: 60 });
+    pano.visible = false; pano.position.copy(PANO_FORA); ledModo = 'Gp';
+  }
+  transpEtapa = false; carcaca(); aplica();
+}
+function aplicaFinal(e) {   // estado no fim de uma etapa, sem animar
+  if (e.m) for (const n of e.m) if (ITENS[n]) ITENS[n].g.visible = true;
+  for (const k in e.j) J[k] = e.j[k];
+  if (e.led !== undefined) ledModo = e.led;
+  if (e.pano === 'entra') { pano.visible = true; pano.position.set(0, 0, 0); }
+  if (e.pano === 'sai') { pano.visible = false; pano.position.copy(PANO_FORA); }
+  aplica();
+}
+function comeca(i) {
+  atual = i; const e = etapas[i];
+  tEtapa = 0; emTransicao = true;
+  if (e.m) { piscaItens = []; for (const n of e.m) if (ITENS[n]) { ITENS[n].g.visible = true; piscaItens.push(ITENS[n].g); } }
+  ini = {}; fim = {};
+  for (const k in e.j) { ini[k] = J[k] ?? 0; fim[k] = e.j[k]; }
+  if (e.led !== undefined) ledModo = e.led;
+  transpEtapa = !!e.transp; carcaca();
+  panoIni = panoFim = null;
+  if (e.pano === 'entra') { pano.visible = true; panoIni = PANO_FORA.clone(); panoFim = new THREE.Vector3(0, 0, 0); }
+  if (e.pano === 'sai') { panoIni = new THREE.Vector3(0, 0, 0); panoFim = PANO_FORA.clone(); }
+  camIni = { alvo: controls.target.clone(), olho: camera.position.clone() }; camFim = camPreset(e.cam);
+  mostraTexto(); marcaLista();
+}
+function vaiPara(i) {   // pula para a etapa i: refaz as anteriores sem animar
+  estadoInicial();
+  for (let k = 0; k < i; k++) aplicaFinal(etapas[k]);
+  if ($('cCam').checked || true) poeCamera(camPreset(etapas[Math.max(0, i - 1)].cam));
+  comeca(i);
+}
+function mostraTexto() {
+  const e = etapas[atual];
+  $('prog').textContent = (modo === 'montagem' ? 'Montagem' : 'Uso') + ' · etapa ' + (atual + 1) + ' de ' + etapas.length;
+  $('titulo').textContent = e.t.replace(/^[\d.]+\s+/, m => m.trim() + ' · ');
+  $('linhas').innerHTML = e.l.filter(Boolean).map(s => '<p>' + s.replace(/</g, '&lt;') + '</p>').join('');
+}
+function montaLista() {
+  $('lista').innerHTML = '';
+  etapas.forEach((e, i) => {
+    const b = document.createElement('button');
+    b.innerHTML = '<span class="n">' + (i + 1) + '</span>' + e.t.replace(/</g, '&lt;');
+    b.onclick = () => { vaiPara(i); };
+    $('lista').appendChild(b);
+  });
+}
+function marcaLista() {
+  [...$('lista').children].forEach((b, i) => { b.className = i === atual ? 'atual' : (i < atual ? 'feito' : ''); });
+  const b = $('lista').children[atual]; if (b) b.scrollIntoView({ block: 'nearest' });
+}
+function trocaModo(m) {
+  modo = m; etapas = m === 'montagem' ? D.montagem : D.uso;
+  $('aMont').className = m === 'montagem' ? 'ativa' : ''; $('aUso').className = m === 'uso' ? 'ativa' : '';
+  montaLista(); estadoInicial(); poeCamera(camPreset(etapas[0].cam)); comeca(0);
+}
+$('aMont').onclick = () => trocaModo('montagem');
+$('aUso').onclick = () => trocaModo('uso');
+function setPlay(v) { tocando = v; $('bPlay').textContent = v ? '⏸ Pausa' : '▶ Play'; }
+$('bPlay').onclick = () => { if (!tocando && !emTransicao && atual === etapas.length - 1) vaiPara(0); setPlay(!tocando); };
+$('bProx').onclick = () => { if (atual < etapas.length - 1) vaiPara(atual + 1); };
+$('bAnt').onclick = () => { vaiPara(Math.max(0, atual - 1)); };
+$('bIni').onclick = () => { vaiPara(0); };
+addEventListener('keydown', ev => { if (ev.key === ' ') { ev.preventDefault(); $('bPlay').click(); } if (ev.key === 'ArrowRight') $('bProx').click(); if (ev.key === 'ArrowLeft') $('bAnt').click(); });
+
+// ---------------------------------------------------------------- laço
+let tAnt = performance.now(), relogio = 0, pausa = 0;
+function quadro(agora) {
+  const dt = Math.min(0.1, (agora - tAnt) / 1000); tAnt = agora; relogio += dt;
+  const vel = parseFloat($('vel').value);
+  const e = etapas[atual];
+  if (emTransicao) {
+    tEtapa += dt * vel / (e.d || 3);
+    const t = Math.min(1, tEtapa), em = suave((t - 0.12) / 0.66), ec = suave(t * 2.2);
+    for (const k in fim) J[k] = ini[k] + (fim[k] - ini[k]) * em;
+    if (panoIni) pano.position.lerpVectors(panoIni, panoFim, em);
+    if ($('cCam').checked && camFim) {
+      camera.position.lerpVectors(camIni.olho, camFim.olho, ec);
+      controls.target.lerpVectors(camIni.alvo, camFim.alvo, ec);
+    }
+    const brilho = t < 0.6 ? 0.35 * Math.sin(t / 0.6 * Math.PI) : 0;
+    for (const g of piscaItens) g.traverse(o => { if (o.material && !/^LED/.test(o.parent && '')) o.material.emissive && (o.material.emissiveIntensity = 1, o.material.emissive.setRGB(brilho, brilho * 0.6, 0)); });
+    aplica();
+    if (t >= 1) {
+      emTransicao = false; if (e.pano === 'sai') pano.visible = false;
+      for (const g of piscaItens) g.traverse(o => { if (o.material && o.material.emissive) o.material.emissive.setRGB(0, 0, 0); });
+      piscaItens = []; pausa = 0;
+    }
+  } else if (tocando) {
+    pausa += dt * vel;
+    if (pausa > 0.7) { if (atual < etapas.length - 1) comeca(atual + 1); else setPlay(false); }
+  }
+  luzes(relogio);
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(quadro);
+}
+function redimensiona() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+}
+addEventListener('resize', redimensiona);
+redimensiona();
+trocaModo('montagem');
+requestAnimationFrame(quadro);
+</script>
+</body>
+</html>

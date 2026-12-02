@@ -1,0 +1,10 @@
+{
+ "autodeskProduct": "Fusion360",
+ "type": "script",
+ "author": "Tag&Go",
+ "description": {
+  "": "Tag&Go v4: servo vai para +25 graus (liberado) e trava ali"
+ },
+ "supportedOS": "windows|mac",
+ "editEnabled": true
+}

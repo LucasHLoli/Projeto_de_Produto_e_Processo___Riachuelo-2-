@@ -1,0 +1,10 @@
+{
+ "autodeskProduct": "Fusion360",
+ "type": "script",
+ "author": "Tag&Go",
+ "description": {
+  "": "Tag&Go v4: uso completo, do cadastro da peca a retirada da roupa (rodar depois do SIMULAR)"
+ },
+ "supportedOS": "windows|mac",
+ "editEnabled": true
+}
