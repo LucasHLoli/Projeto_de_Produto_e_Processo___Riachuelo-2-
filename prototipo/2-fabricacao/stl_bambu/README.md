@@ -1,6 +1,6 @@
 # STL para imprimir na Bambu
 
-São 7 peças, já na orientação de impressão. Basta importar no Bambu Studio, sem girar. São 9 objetos no total, porque lingueta e braço vão 2 vezes (um de reserva).
+São 7 peças, já na orientação de impressão (as mesmas de `TagAndGo_v4_STL.zip`, que também traz este README). Basta importar no Bambu Studio, sem girar. São 9 objetos no total, porque lingueta e braço vão 2 vezes (um de reserva).
 
 | Arquivo | Qtd. | Tamanho (mm) | Como fica na mesa |
 |---|---|---|---|
@@ -31,4 +31,4 @@ Cabe na P1S, X1C, A1 (256 × 256) e H2. **Não cabe na A1 mini** (180 × 180): o
 - Eixo: gira folgado na garra e entra apertado na orelha de trás do corpo.
 - Lâmina do corpo (atrás do furo do gancho): empurrada com o dedo, volta sozinha.
 
-As medidas e folgas estão em [`../REVISAO_MEDIDAS_v4.md`](../REVISAO_MEDIDAS_v4.md). A montagem está no [`README` da fabricação](../README.md).
+As medidas e folgas estão em [`0-gestao/medidas-reais.md`, revisão 4](../../0-gestao/medidas-reais.md#revisão-4-02122026-fichas-e-fotos-com-escala). A montagem está no [`README` da fabricação](../README.md).

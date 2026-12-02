@@ -1,7 +1,7 @@
 """Animação em HTML (Three.js) da v4: montagem peça a peça e jumper a jumper, e o ciclo de uso.
 
 Usa a mesma geometria da montagem realista (montagem_v4.conjunto()) e o mesmo roteiro do Fusion
-(fusion_montagem_passo.etapas). Gera 2-fabricacao/animacao_v4.html (abre em qualquer navegador).
+(fusion_montagem_passo.etapas). Gera 2-fabricacao/montagem/animacao_v4.html (abre em qualquer navegador).
 Rodar (de dentro de prototipo/4-ferramentas): python animacao_html.py
 """
 import base64, json, os, re
@@ -139,6 +139,6 @@ dados = {'itens': dados_itens, 'nos': NOS, 'ch': CH, 'montagem': E_mont, 'oculto
          'dim': f'{V.XI + 2 * V.W:.1f} × {V.YI + 2 * V.W:.1f} × {V.TT + V.FUNDO:.1f} mm'}
 
 HTML = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'animacao_modelo.html'), encoding='utf-8').read()
-saida = os.path.join(caminhos.FABRICACAO, 'animacao_v4.html')
+saida = os.path.join(caminhos.FABRICACAO, 'montagem', 'animacao_v4.html')
 open(saida, 'w', encoding='utf-8').write(HTML.replace('/*__DADOS__*/null', json.dumps(dados, ensure_ascii=False)))
 print('ok ->', saida, round(os.path.getsize(saida) / 1e6, 2), 'MB')

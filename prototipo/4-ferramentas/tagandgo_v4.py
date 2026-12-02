@@ -27,7 +27,7 @@ from manifold3d import Manifold, CrossSection, FillRule, JoinType
 SEG = 48
 
 # ======================= peças compradas =======================
-# Medidas e fontes: 0-gestao/medidas-reais.md e 2-fabricacao/REVISAO_MEDIDAS_v4.md (rodada de 02/12/2026).
+# Medidas e fontes: 0-gestao/medidas-reais.md e revisão 4 (02/12/2026).
 PB = (149.0, 69.0, 15.0)              # power bank ELG PB102BK: manual oficial ELG [F]
 PB_PORTAS = (15.0, 34.5, 54.0)        # centros USB-A, USB-C, USB-A na face curta, a partir de uma borda longa [E render ELG]
 PB_BOTAO = (15.0, 42.0)               # faixa do botão a partir da face das portas (fontes: 20 a 37) [E]

@@ -2,7 +2,7 @@
 
 A v4 substituiu a v3 em 01/12/2026. O princípio continua o da versão A: a garra com dentes prende a roupa, e uma lingueta movida pelo servo trava o gancho da garra. O que mudou foi o projeto das peças. Elas foram redesenhadas para manufatura aditiva (DfAM), com menos peças, montagem por encaixe e o menor volume que o power bank permite. A estrutura anterior está em [`9-historico/v3_versao_A_MDF_e_PLA/ESTRUTURA_DO_PRODUTO_v3.md`](9-historico/v3_versao_A_MDF_e_PLA/ESTRUTURA_DO_PRODUTO_v3.md).
 
-**Revisão de 02/12/2026.** As medidas dos comprados foram refeitas a partir de fichas e de fotos com escala ([`2-fabricacao/REVISAO_MEDIDAS_v4.md`](2-fabricacao/REVISAO_MEDIDAS_v4.md)). Mudaram o suporte do expansor (a placa tem ~65 × 50,5, não 66,5 × 60), o passo dos LEDs (11,5), o acionamento da chave (a alavanca da YL-99 só anda no plano da placa, então o gancho empurra uma lâmina do corpo) e a zona dos plugues (cabo comum de plugue reto). A carcaça ficou sem parafuso: a base estala no corpo e o eixo da garra é de PLA.
+**Revisão de 02/12/2026.** As medidas dos comprados foram refeitas a partir de fichas e de fotos com escala ([`0-gestao/medidas-reais.md`, revisão 4](0-gestao/medidas-reais.md#revisão-4-02122026-fichas-e-fotos-com-escala)). Mudaram o suporte do expansor (a placa tem ~65 × 50,5, não 66,5 × 60), o passo dos LEDs (11,5), o acionamento da chave (a alavanca da YL-99 só anda no plano da placa, então o gancho empurra uma lâmina do corpo) e a zona dos plugues (cabo comum de plugue reto). A carcaça ficou sem parafuso: a base estala no corpo e o eixo da garra é de PLA.
 
 A decomposição segue os critérios usados em aula e na seção 17 do relatório (Rozenfeld et al., 2006, cap. 8):
 
@@ -79,7 +79,7 @@ PT-000  Protótipo Tag&Go v4
 
 ## Pendências
 
-- **Medidas por foto:** expansor, chave YL-99, semáforo e receptor Qi vieram de fotos com escala ou de peças parecidas. O projeto tem folga para a faixa provável de cada um ([`2-fabricacao/REVISAO_MEDIDAS_v4.md`](2-fabricacao/REVISAO_MEDIDAS_v4.md)). Conferir na montagem.
+- **Medidas por foto:** expansor, chave YL-99, semáforo e receptor Qi vieram de fotos com escala ou de peças parecidas. O projeto tem folga para a faixa provável de cada um ([`0-gestao/medidas-reais.md`, revisão 4](0-gestao/medidas-reais.md#revisão-4-02122026-fichas-e-fotos-com-escala)). Conferir na montagem.
 - **Chave:** se não clicar com a garra fechada, dobrar de leve a alavanca na direção da lâmina.
 - **Braço plástico do servo:** medir a altura dele acima da orelha no servo comprado. O projeto aceita de 14,0 a 16,7 mm.
 - **Rabicho do Qi:** o caminho até o adaptador tem ~43 mm. Com rabicho de 20 mm, usar uma extensão micro-USB curta.

@@ -1,6 +1,6 @@
 # Fabricação e montagem do protótipo (v4)
 
-São 7 peças em PLA, distribuídas em 4 mesas da Ender-3 Pro, todas **sem suporte e sem parafuso na carcaça**. A caixa fechada mede 206,5 × 76 × 58,4 mm (68,9 com a garra). As medidas dos comprados e a folga de cada encaixe estão em [`REVISAO_MEDIDAS_v4.md`](REVISAO_MEDIDAS_v4.md). A versão anterior (v3) está em [`9-historico/v3_versao_A_MDF_e_PLA/`](../9-historico/v3_versao_A_MDF_e_PLA/).
+São 7 peças em PLA, distribuídas em 4 mesas da Ender-3 Pro, todas **sem suporte e sem parafuso na carcaça**. A caixa fechada mede 206,5 × 76 × 58,4 mm (68,9 com a garra). As medidas dos comprados e a folga de cada encaixe estão em [`0-gestao/medidas-reais.md`, revisão 4](../0-gestao/medidas-reais.md#revisão-4-02122026-fichas-e-fotos-com-escala). A versão anterior (v3) está em [`9-historico/v3_versao_A_MDF_e_PLA/`](../9-historico/v3_versao_A_MDF_e_PLA/).
 
 ## O que imprimir
 
@@ -68,11 +68,10 @@ Para abrir a tampa, empurre as 4 presilhas pelas janelas das paredes com uma cha
 
 | Arquivo | Para quê |
 |---|---|
-| [`stl_bambu/`](stl_bambu/) | **as 7 peças soltas para a Bambu**, com quantidade e configuração do Bambu Studio |
+| [`stl_bambu/`](stl_bambu/) | **as 7 peças soltas para a Bambu** (também em `TagAndGo_v4_STL.zip`) e a mesa única `MESA_BAMBU_tudo.3mf`, com quantidade e configuração do Bambu Studio |
 | `mesas/` | as 4 mesas e a configuração do Cura |
-| [`REVISAO_MEDIDAS_v4.md`](REVISAO_MEDIDAS_v4.md) | medida de cada comprado, fonte e folga usada no encaixe |
 | [`CHECKLIST_v4.md`](CHECKLIST_v4.md) | conferência: o que mudou, impressão, montagem, uso, eletrônica, mecânica e cabos |
-| [`montagem/`](montagem/) | montagem de conjunto em STEP para o Fusion, com comprados realistas, fiação e cabos retos, e o relatório de interferências |
+| [`montagem/`](montagem/) | animação 3D da montagem e do uso (`animacao_v4.html`, abre no navegador), montagem de conjunto em STEP para o Fusion, com comprados realistas, fiação e cabos retos, e o relatório de interferências |
 | [`montagem/fusion/`](montagem/fusion/) | mesma montagem com movimento no Fusion. Scripts `TagAndGo_v4_SIMULAR` e `TagAndGo_v4_CICLO_COMPLETO` (uso inteiro, do cadastro à retirada da roupa, com a carcaça transparente), além de `ANIMAR`, `MONTAR`, `LIBERAR` e `TRAVAR`, gerados por `4-ferramentas/fusion_v4.py` |
 | [`VERIFICACAO_v4.md`](VERIFICACAO_v4.md) | resultado de `4-ferramentas/verificar_v4.py`: peças sem suporte, montagem sem colisão, mecanismo, chave e folgas |
 | [`AUDITORIA_v4.md`](AUDITORIA_v4.md) e [`AUDITORIA_CABOS_v4.md`](AUDITORIA_CABOS_v4.md) | parede mínima, comprados x referência, curso inteiro, folgas e presilhas; comprimento, rota e conectores de cada fio |

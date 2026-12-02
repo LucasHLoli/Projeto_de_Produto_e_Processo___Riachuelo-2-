@@ -3,6 +3,7 @@
 | Arquivo | O que é |
 |---|---|
 | `TagAndGo_v4_montagem.step` | montagem completa: as 7 peças impressas (com a lâmina da chave separada para dar para ver), os comprados com detalhe realista, os cabos de plugue reto e os jumpers com housing Dupont, cada um como componente com nome e cor |
+| `animacao_v4.html` | a montagem peça a peça e jumper a jumper (30 etapas) e o ciclo de uso (10 etapas), em 3D no navegador; gerada por `4-ferramentas/animacao_html.py` |
 | `fusion/` | a mesma montagem **com movimento** (juntas, limites, servo travado e contato), carcaça transparente e o ciclo de uso completo: ver [`fusion/LEIA-ME.md`](fusion/LEIA-ME.md) |
 | `INTERFERENCIAS_v4.md` | conferência automática dos comprados e da fiação contra as peças impressas |
 
@@ -25,7 +26,7 @@ A montagem está na posição **travada**: servo a 65°, lingueta dentro do enta
 
 As peças impressas são exatamente as dos STLs de `1-produto/`. No STEP, as superfícies curvas aparecem facetadas, porque o modelo vem de um script de malha. Medidas, seções e interferências funcionam normalmente. Para mudar uma cota, altere `4-ferramentas/tagandgo_v4.py` e rode de novo.
 
-As medidas dos comprados, com a fonte de cada uma e a folga usada, estão em [`../REVISAO_MEDIDAS_v4.md`](../REVISAO_MEDIDAS_v4.md). As que vêm de foto são estas:
+As medidas dos comprados, com a fonte de cada uma e a folga usada, estão em [`0-gestao/medidas-reais.md`, revisão 4](../../0-gestao/medidas-reais.md#revisão-4-02122026-fichas-e-fotos-com-escala). As que vêm de foto são estas:
 
 - **Expansor:** 65,1 × 50,5 com aba e a posição dos conectores. A fileira dos GPIO 13, 12, 27, 26, 25 e 33 fica atrás (+y), com o USB do ESP32 virado para os conectores. Confira na serigrafia.
 - **Chave YL-99:** a placa de 18 × 14 e a alavanca, que anda no plano da placa.

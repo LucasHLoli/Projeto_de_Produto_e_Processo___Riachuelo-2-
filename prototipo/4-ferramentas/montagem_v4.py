@@ -42,7 +42,7 @@ def fio(pts, d=1.5):
 
 # ======================= peças compradas realistas =======================
 # Cada item: lista de (sub-nome, sólido, cor). Tudo já na posição montada, com a garra fechada e travada.
-# Medidas: 0-gestao/medidas-reais.md e 2-fabricacao/REVISAO_MEDIDAS_v4.md. [E] = estimativa por foto.
+# Medidas: 0-gestao/medidas-reais.md (revisão 4). [E] = estimativa por foto.
 
 ORDEM_GPIO = ['VIN', 'GND', 13, 12, 14, 27, 26, 25, 33, 32, 35, 34, 'VN', 'VP', 'EN']   # fileira de trás, a partir da ponta dos conectores
 

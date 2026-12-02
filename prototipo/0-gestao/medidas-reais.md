@@ -376,3 +376,178 @@ Veredito: 149 × 69 × 15 segue com uma fonte só (Amazon, primeira passada). Po
 
 - **YL-99 (Curto Circuito):** a micro chave fica atravessada na ponta da placa, soldada pelas pernas na face dos componentes. A alavanca se move no sentido do comprimento da placa, para longe dos pinos. Estimativa: os 25 mm da loja são placa (~18,5 mm) + corpo da chave (6,5 mm). Com os componentes virados para quem olha e a alavanca para cima, a ponta solta fica à esquerda. A alavanca tem ~13 a 14 mm (estimativa pela foto). O desenho anterior, com a chave no sentido do comprimento da placa, estava errado.
 - **Semáforo (MakerHero):** a placa é em T: uma cabeça com os 4 pinos e 2 furos, um pescoço estreito e a faixa dos LEDs. Falta medir.
+
+## Revisão 4 (02/12/2026, fichas e fotos com escala)
+
+Sem as peças na mão, cada medida veio de ficha, desenho ou foto com escala (o passo de 2,54 mm dos pinos como régua). Mesmos tipos de fonte: F, L, C, E. A v4 foi refeita para aceitar a faixa provável de cada peça.
+
+### Resumo: medida usada, faixa aceita e como o projeto aguenta a variação
+
+| Peça | Medida usada | Faixa aceita pelo projeto | Fonte | Como o projeto aguenta a variação |
+|---|---|---|---|---|
+| Expansor ESP32 30P | 65,1 × 50,5, com aba de 32 × 2,8 na ponta oposta aos conectores | 64,5–66 × 50–51 | E: 3 fotos ([Mamute](https://www.mamuteeletronica.com.br/placa-shield-expansao-de-modulo-esp32-wroom-32-wifi-e-bluetooth-30-pinos-e-usb-micro-tipo-c-22386), [Handsontec](https://web.archive.org/web/20231001120445/https://handsontec.com/dataspecs/module/ESP/ESP32%20Expansion%2030P.pdf)) | 2 ganchos fixos na frente e 2 presilhas de 1,6 mm atrás: sobra lábio de 0,4 a 1,5 de cada lado. O desenho de 68,6 × 53,4 que circula é do Arduino Uno |
+| ESP32 DevKit V1 | 51,5 × 28,3; antena passa 1 a 4 mm da aba | — | C (2 footprints KiCad) | 4 mm livres depois da aba |
+| Chave YL-99 | placa 18 × 14; microchave 13 × 7 × 5,8 atravessada na ponta; alavanca de 12,9 que anda **no plano da placa**; ativa em LOW (pull-up de 10 k) | placa 17,5–19; alavanca ±0,5 | L/E: [ProtoSupplies](https://protosupplies.com/product/collision-switch-module/), [Curto Circuito](https://curtocircuito.com.br/modulo-chave-fim-de-curso.html) | A lâmina deita a alavanca até a microchave e flexiona o que sobrar. Se não clicar, dobre a alavanca de leve na direção da lâmina |
+| Semáforo LED 8 mm | placa em T de 56 × 21,2 (faixa de 35,7 × 13,3); LEDs a 11,5, o 1º a 6,2 da ponta; resistores na placa | LED de 9,4 a 12,4 de altura; passo ±0,5 | F [AZ-Delivery](https://cdn.shopify.com/s/files/1/1509/1638/files/LED_Ampel_Modul_Datenblatt_AZ-Delivery_Vertriebs_GmbH.pdf); E foto ProtoSupplies | Furo de Ø10 para LED de Ø8. O LED mais alto passa 1 mm para fora da parede |
+| Power bank ELG PB102BK | 149 × 69 × 15; USB-A, USB-C e USB-A na face curta (centros a 15, 34,5 e 54); botão a 20–37 da face das portas | ±0,5 | F [manual ELG](https://elg.com.br/wp-content/uploads/2026/07/PB102BK_user_manual_V02.pdf); E render | Bolso de 150 × 70. Abertura do botão de 15 a 42, nas duas laterais |
+| Receptor Qi Comtac 9353 | ~75 × 45 × 1,1; rabicho de 20 a 60 | 62–75 × 45 | L/C de receptores parecidos (sem medida da Comtac) | Bolso de 76 × 46 × 1,5. O caminho até o adaptador tem 43 mm; com rabicho de 20, use uma extensão micro-USB curta |
+| Servo MG90S | sem mudança | — | F/C | — |
+| Plugues USB retos (cabo comum) | capa USB-A de até 30 × 17 × 9; micro-USB de até 27 × 12 × 8 | — | não há norma pública da capa; envelope folgado | Zona de plugues de 46 mm e furo de 19,5 × 22 na prateleira |
+
+### O que muda no CAD
+
+- **Chave:** a placa deitada com o gancho apertando de cima não funcionaria, porque a alavanca só anda de lado. Agora o gancho desce numa lâmina de PLA impressa com o corpo e bate numa rampa que empurra a lâmina para o lado. Em seguida desliza num patamar reto, e a lâmina deita a alavanca. A posição da lâmina é a mesma com pano fino, grosso ou sem pano. Ela flexiona até 1,6%.
+- **Semáforo:** passo dos LEDs de 12,5 para 11,5 e furos de 9,5 para 10. Placa apoiada pela faixa dos LEDs, com calhas e presilhas.
+- **Expansor:** o suporte de 66,5 × 60 trocado por ganchos e presilhas para 50 a 51 de largura.
+- **Cabos:** a v4 contava com plugues em L. Agora cabe cabo comum de plugue reto, de 20 a 30 cm, e a sobra fica enrolada embaixo da prateleira. Por isso a caixa cresceu de 174,5 para 206,5.
+- **Sem parafusos:** a base estala no corpo por 4 presilhas, e o eixo da garra é de PLA (V4-7). O M3 × 40 continua servindo no mesmo furo.
+
+### Detalhe da pesquisa
+
+Medidas em mm. Tags: **F** fabricante/datasheet/desenho, **L** anúncio de loja, **C** comunidade, **E** estimativa minha a partir de foto (a referência de escala aparece em cada linha).
+
+Como fiz as medidas **E** de foto: escala tirada do passo de 2,54 mm das barras de pinos (ou de uma medida F conhecida), conferida em duas direções. Erro esperado: ±0,5 a 1 mm.
+
+---
+
+### 1. Placa expansora ESP32 30 pinos (Mamute, "ESP32 ESP32S 30P Expansion board")
+
+**Achado principal:** o desenho "68,6 × 53,4 / furos 52,52 / 50,81 / 48,39 / 27,96 / Ø3,4" tem os números do **Arduino Uno** (68,6 × 53,4 é o tamanho do Uno). Medindo as fotos da própria placa pelo passo de 2,54 dos pinos, ela dá **~65 × 50,5**, cerca de 95% do desenho em todas as cotas. Três fotos independentes concordam: o desenho da Handsontec, a vista de cima da Handsontec e a foto de cima da Mamute. O próprio texto da Handsontec diz "65 × 55". Um modelo de caixa no Cults3D diz que a placa tem "51 de largura".
+
+Origem dos eixos abaixo: **X** a partir da borda curta dos conectores (X = 0), crescendo para a borda oposta. **Y** a partir da borda longa do lado do USB-C (Y = 0) até a borda do lado do P4.
+
+| Dimensão | Valor(es) | Fonte | Tag |
+|---|---|---|---|
+| C × L | 68,6 × 53,4; 4 furos Ø3,4; furos 52,52 / 50,81 / 48,39 / 27,96 | desenho no datasheet Handsontec MDU1156 (pág. 2), https://web.archive.org/web/20231001120445/https://handsontec.com/dataspecs/module/ESP/ESP32%20Expansion%2030P.pdf ; mesmo desenho em https://makerselectronics.com/product/expansion-board-for-esp32-30p-usb-c/ | L (números do Uno, ver acima) |
+| C × L | "Board dimension 65 × 55"; "Mounting dimension 60 × 50"; "M3 screw holes" | texto do mesmo datasheet Handsontec (pág. 1) | L |
+| C × L × A | 69 × 54 × 16; 24 g; P4 6,5 a 16 V | https://www.mamuteeletronica.com.br/placa-shield-expansao-de-modulo-esp32-wroom-32-wifi-e-bluetooth-30-pinos-e-usb-micro-tipo-c-22386 | L |
+| C × L × A | 72 × 55 × 10 ("ESP32-V1 Shield 30P"; talvez outra placa) | robu.in, só no resumo da busca: https://robu.in/?p=1794189 | L, não lido |
+| Largura | "51 de largura" (caixa para expansora ESP32 30 pinos) | https://cults3d.com/en/3d-model/tool/box-for-esp32-30-pin-expansion-module (só no resumo da busca; a página bloqueou) | C, não lido |
+| Tamanho do Uno, para comparar | 68,6 × 53,4 | https://en.wikipedia.org/wiki/Arduino_Uno | C |
+| **Largura da PCB** | 50,2 / 50,4 / 50,8 | fotos: vista de cima Handsontec; foto do desenho Handsontec; foto de cima Mamute (escala: passo 2,54 e soquete de 15 vias) | E |
+| **Comprimento da PCB** | com a aba: 64,6 / 65,6 / 65,1. Sem a aba (borda principal): 61,4 / 62,7 / 62,5 | mesmas 3 fotos | E |
+| Aba na borda oposta aos conectores | aba de ~31 a 34 de largura, saliente 2,6 a 3,2, de Y ≈ 13,6 a 46,7; leva os 2 furos desse lado | fotos Mamute e Handsontec | E |
+| Espessura da PCB | não encontrado (a foto lateral bate com 1,6) | foto lateral Mamute | E |
+| Furos, diâmetro | Ø3,0 a 3,2 furado, anel de cobre ~3,6 (desenho diz 3,4) | fotos | E |
+| Furo C (lado conectores, lado USB-C) | X 14,5, Y 2,3 (desenho Handsontec: X 14,0, a 2,5 da borda) | foto Mamute / foto Handsontec | E |
+| Furo D (lado conectores, lado P4) | X 13,5, Y ≈ 48,9 (a ~2,1 da borda do P4) (Handsontec: X 14,9, a 1,7) | idem | E |
+| Furo A (aba, lado USB-C) | X 62,7, Y 16,8 (Handsontec: X 63,7, Y 16,7) | idem | E |
+| Furo B (aba, lado P4) | X 63,0, a ~7,8 da borda do P4 (Handsontec: 7,6) | idem | E |
+| Distâncias entre furos | C–D 46,6; A–B 26,3; A–C 48,2; B–D 49,5 | foto Mamute | E |
+| Borda dos conectores | P4, micro-USB e USB-C na mesma borda curta (X = 0) | fotos Mamute e Handsontec | L (foto) |
+| Centro do USB-C | Y 12,5 a 14,4 | fotos Handsontec / Mamute | E |
+| Centro do micro-USB | Y 32,5 a 33,0 | idem | E |
+| Centro do P4 | Y 43,4 a 44,2 (a ~6,5 a 7 da borda do P4) | idem | E |
+| Quanto cada conector passa da borda | P4 ~2 a 2,6; micro-USB ~1; USB-C ~0,5 a 1 | fotos | E |
+| Corpo do P4 (DC-005) | 9 L × 11 A × 14 a 14,3 C | https://jlcpcb.com/partdetail/C16214 ; https://jlcpcb.com/partdetail/DC-005-2.0/C521451 ; https://jlcpcb.com/partdetail/DC-005-5A-2.0/C381116 | L (ficha do componente) |
+| Largura do P4 medida na foto | 8,8 (confere com 9) | foto Mamute | E |
+| USB-C (receptáculo 16 pinos comum) | 8,94 × 7,35; altura não confirmada (~3,2 é o usual) | https://hqonline.com/product-detail/usb-connectors-hro-type-c-31-m-12-2500242159 | L |
+| Micro-USB | largura ~7,4 pela foto; altura não encontrada | foto Mamute | E |
+| Soquetes fêmea do ESP32 | 2 fileiras de 15; distância entre fileiras 25,4 (medi 25,4 a 25,6); centradas na largura (Y ≈ 12,4 e 37,8) | 3 fotos | E |
+| Posição dos soquetes no comprimento | corpo de X ≈ 22,8 a 61,2; pino do lado 3V3/VIN em X ≈ 24,1 a 25,2; pino EN/D23 em X ≈ 59,7 a 60,8 | fotos Mamute e Handsontec | E |
+| Altura do soquete | não encontrado (barra fêmea comum: 8,5) | | E |
+| Sentido do ESP32 | antena para a borda oposta aos conectores; USB do ESP32 para o lado do P4/USB. Deduzido da serigrafia: EN e D23 ficam na ponta da aba | serigrafia nas fotos + pinagem DevKit V1 | E |
+| Onde o ESP32 fica | ponta do USB do DevKit em X ≈ 14 a 17; ponta da antena em X ≈ 66 a 68,6. **A antena passa 1 a 4 mm além da aba** (e 4 a 6 além da borda principal) | soma com o DevKit 51,5 (pino até a borda: 8,1/7,9 KiCad ou 10,3/6,7 fórum, já em medidas-reais.md) | E |
+| Pinos S/V/G | 2 blocos de 3 × 13 pinos machos 2,54 retos para cima. S fica por fora, G junto do soquete. Fileiras a ~4,0 / 6,6 / 9,0 de cada borda longa. No comprimento, alinhados com as posições do soquete (dúvida de ±1 passo) | foto do desenho Handsontec | E |
+| Outros pinos | bloco 2 × 4 I2C (D22, D21, VCC, GND) ao lado do P4; bloco 2 × 4 (5V, 3,3V, GND) e jumper 1 × 3 perto do USB-C | fotos | L (foto) |
+| Altura da placa sozinha | 16 (Mamute). Conta: pontas de solda ~2,5 a 3 + PCB 1,6 + P4 11 ≈ 15,6 | Mamute; conta | L / E |
+| Altura com o ESP32 encaixado | PCB do ESP32 a ~11 acima da face de cima da expansora (soquete 8,5 + plástico da barra do ESP32 2,5). Topo do módulo/USB a ~15,7 acima dessa face, ~17,3 acima da face de baixo, **~20 contando as pontas de solda** | conta com valores típicos | E |
+
+**Recomendação para o CAD:** projetar para **65,1 × 50,5** (borda principal 62,3; aba de ~32 de largura, saliente ~2,8). Faixa plausível: 64,5 a 66 × 50 a 51; 68,6 × 53,4 só se o desenho do Uno estiver certo, e as fotos dizem que não. Bolso de 66 × 51,5. Furos de fixação em rasgo de ±1,5, pelas coordenadas acima. Folga de 4 mm na ponta da aba para a antena do ESP32. Saída do P4 de 3 mm além da borda. Altura útil de 21 acima do fundo da placa (com ESP32) e 3 de vão por baixo para as pontas de solda.
+
+---
+
+### 2. Chave fim de curso YL-99
+
+| Dimensão | Valor(es) | Fonte | Tag |
+|---|---|---|---|
+| Módulo | 25 × 13,7 × 5,8; 3 g | https://curtocircuito.com.br/modulo-chave-fim-de-curso.html | L |
+| PCB | 19 × 14; com a chave (sem a alavanca) 25 × 14 | https://protosupplies.com/product/collision-switch-module/ | L |
+| PCB | 17,6 × 14,0 | foto de trás ProtoSupplies (escala: passo 2,54 dos pinos) | E |
+| Comprimento total sem a alavanca | 24,9 | mesma foto | E |
+| Furo | 1 furo M3 | ProtoSupplies | L |
+| Furo | Ø3,2 a 3,4; centro a 2,6 a 3,5 da borda longa do lado do VCC; a 10,4 a 10,8 da ponta da chave (6,8 a 7,2 da ponta dos pinos) | fotos ProtoSupplies (trás e frente) | E |
+| Microchave: corpo | 13,1 × 6,4 (padrão 12,8 × 5,8 × 6,5) | foto ProtoSupplies; ficha Würth 463092691402, já em medidas-reais.md | E / F (outra marca) |
+| Microchave: orientação | atravessada na ponta da placa: o lado de 12,8 a 13 cruza a largura de 14; corpo de 6,4 a 7,3 para fora da ponta da PCB; pernas C, NO e NC soldadas na ponta | fotos ProtoSupplies | E |
+| Furos da microchave | Ø~2,3, a 6,6 entre centros, com eixo perpendicular à placa | foto | E |
+| Alavanca | metálica, articulada na ponta do "C"; comprimento ~12,9; a ponta passa ~1,3 além da lateral da chave (lado do VCC) | foto de trás ProtoSupplies | E |
+| Alavanca solta | ponta a ~3,5 acima da face da chave; ângulo livre ~15° | idem | E |
+| Comprimento total com a alavanca solta | ~28,4 (sem os pinos) | idem | E |
+| Curso | "2,5 mm típico" | ProtoSupplies | L |
+| Sentido do movimento | no plano da placa, ao longo do comprimento (empurra em direção aos pinos) | fotos | E |
+| Altura | 5,8 (= espessura da chave). As pernas ficam no plano da face de cima, então a chave deve sair ~1 abaixo da face de baixo da PCB (não confirmado). Plástico da barra de pinos ~2,5 acima da PCB | Curto; foto; valor típico | L / E |
+| Pinos | 3 pinos 2,54 **em 90°**, paralelos à placa, saindo pela ponta oposta à chave; centrados na largura; ~6,9 além da borda. Ordem: OUT (lado do C), GND, VCC (lado da ponta da alavanca) | fotos ProtoSupplies | L (foto) / E |
+| Circuito | OUT preso em HIGH por um resistor de 10 k para o VCC; o C da chave vai ao GND (trilha visível atrás); ao apertar, C–NO leva OUT a GND e o LED acende. **Ativo em LOW** | ProtoSupplies; foto de trás | L / E |
+
+**Recomendação para o CAD:** PCB de **18 × 14** (faixa 17,5 a 19), chave de 13 × 6,5 × 5,8 para fora da ponta, total de 25 sem a alavanca e ~28,5 com ela solta. Furo M3 a ~3 da borda do lado do VCC e a ~10,5 da ponta da chave. Vão de 7 para os pinos em 90° e 1,5 abaixo da placa para a chave. Pressionar a alavanca uns 2,5 a 3 mm.
+
+---
+
+### 3. Módulo semáforo LED 8 mm
+
+| Dimensão | Valor(es) | Fonte | Tag |
+|---|---|---|---|
+| C × L × A | 56 × 21 × 11; furos Ø3; LED 8; 4 mA a 3,3 V, 9 mA a 5 V | https://cdn.shopify.com/s/files/1/1509/1638/files/LED_Ampel_Modul_Datenblatt_AZ-Delivery_Vertriebs_GmbH.pdf | F (distribuidor) |
+| Faixa dos LEDs | 56 × 13 (PCB) | https://protosupplies.com/product/traffic-light-led-module/ | L |
+| Outras lojas | 57 × 22 × 11; 55 × 21 × 14; furos 15 entre centros | já em medidas-reais.md (EasyElec, Fluxworkshop, Core Electronics) | L |
+| Faixa dos LEDs | 35,7 × 13,3 | foto de cima ProtoSupplies (escala: total 56; conferida pela faixa 13 e pela cabeça 21) | E |
+| Pescoço | ~11,7 de comprimento × ~5,7 de largura | idem | E |
+| Cabeça do T | 8,6 (no comprimento) × 21,2 | idem | E |
+| Distância entre centros dos LEDs | ~11,5 (11,3 a 11,7 pelos resistores; 11,4 a 12,2 pela cúpula) | idem | E |
+| Posição dos LEDs | centros a ~6,2 / 17,7 / 29,2 da ponta livre da faixa; centrados na largura | idem | E |
+| Furos | Ø3 (F); ~15,7 entre centros (E) ou 15 (L, Core, não lido); centros a ~50,5 da ponta livre, a 2,4 a 3,1 das bordas da cabeça, entre o pescoço e a barra de pinos | AZ; foto ProtoSupplies | F / E |
+| Altura do LED acima da PCB | não encontrado. Pela altura total: 9,4 (11 − 1,6) a 12,4 (14 − 1,6) | AZ / Fluxworkshop | E |
+| Resistores na placa | sim: R 330 Ω, Y 220 Ω, G 470 Ω (SMD, ao lado de cada LED); LEDs ativos em HIGH, GND comum | ProtoSupplies | L |
+| Pinos | 4 pinos **em 90°**, no plano da placa, saindo pela ponta da cabeça; ordem GND, R, Y, G | fotos AZ e ProtoSupplies | F / L (foto) |
+
+**Recomendação para o CAD:** furos dos LEDs Ø8,4 a **11,5 entre centros** (±0,5; abrir em rasgo curto se for travar os três), o primeiro a 6,2 da ponta. Furos de fixação Ø3 a **15,5 entre centros** (faixa 15 a 15,7). Reservar 12,5 de altura acima da PCB e 2 por baixo.
+
+---
+
+### 4. Power bank ELG PB102BK
+
+| Dimensão | Valor(es) | Fonte | Tag |
+|---|---|---|---|
+| C × L × A | **69 × 15 × 149** ("CxLxA"); **226,5 g** | manual oficial ELG, https://elg.com.br/wp-content/uploads/2026/07/PB102BK_user_manual_V02.pdf | F |
+| C × L × A | 14,9 × 6,9 × 1,5 cm | https://www.amazon.com.br/dp/B0DJ3LHDG4 | L |
+| Face curta de cima | 3 portas. Vista de frente para essa face: USB-A 1, USB-C, USB-A 2. Vista com o visor para você: USB 2, USB-C, USB 1 | imagens ELG (Amazon) e manual | F (imagem) |
+| Posição das portas na face de 69 | USB-A 1 com centro a ~15 de uma borda; USB-C centrado (~34,5); USB-A 2 a ~15 da outra borda; ~19,5 entre centros (USB-A para USB-C) | imagem ELG https://m.media-amazon.com/images/I/51jMNCcnWYL._AC_SL1000_.jpg (escala: largura 69) | E |
+| Altura das portas na face de 15 | mais ou menos no meio da espessura (±1,5) | mesma imagem | E |
+| Aberturas na foto | USB-A ~10,5 de largura; USB-C ~7,6 | mesma imagem | E |
+| Micro-USB (só entrada) | na lateral longa à esquerda (visor para você, portas para cima), perto da ponta das portas, ~10 a 15 dela | detalhe na imagem ELG https://m.media-amazon.com/images/I/51QEC0o7FlL._AC_SL1001_.jpg ; desenho do manual | F (imagem) / E na distância |
+| Botão do visor | lateral longa à direita; centro a ~20 a 37 da face das portas (desenho do manual: ~19% do comprimento ≈ 28) | renders ELG; manual | E |
+| Visor | na frente, junto da ponta das portas | imagens ELG | F (imagem) |
+
+**Recomendação para o CAD:** berço de **149,5 × 69,5 × 15,5** (faixa real 148,5 a 149,5 × 68,5 a 69,5 × 14,5 a 15,5). Janela única na face curta de ~50 × 9, centrada, cobre as 3 portas. Recorte de ~12 × 7 na lateral esquerda a 8 a 18 da ponta, para o micro-USB. Rasgo de 20 a 40 da ponta na lateral direita para o botão.
+
+---
+
+### 5. Receptor Qi Comtac 9353
+
+| Dimensão | Valor(es) | Fonte | Tag |
+|---|---|---|---|
+| Folha, espessura, rabicho, plugue do Comtac | **não encontrado** (página da marca e KaBuM sem medidas) | https://comtacmg.com/produto/receptor-de-carregador-sem-fio/ ; https://www.kabum.com.br/produto/177521/ | |
+| Genérico Exbom | 70 × 45; 4 g | https://www.kabum.com.br/produto/526384/ | L, outra marca |
+| Genérico | ~62 × 45 × 1,1 | https://www.cnx-software.com/2014/10/27/add-wireless-charging-to-almost-any-smartphone-or-tablet/ | C, outra marca |
+| Rabicho | versões de 20, 40 e 60 mm, plugue "forward" ou "reverse" | https://www.adafruit.com/products/2115 ; títulos das páginas da Core Electronics | L, outra marca |
+
+**Recomendação para o CAD:** bolso de 76 × 46 × 1,5 (cobre 62 a 75 × 45). Rabicho de 20 a 60 (projetar para 40, com folga). Plugue micro-USB: não achei medida.
+
+---
+
+### 6. Servo MG90S, lacunas
+
+| Dimensão | Valor(es) | Fonte | Tag |
+|---|---|---|---|
+| Altura e posição da saída do cabo | não encontrado nesta rodada | | |
+| Braço simples (Ø do cubo, altura do cubo, espessura, comprimento) | não encontrado específico do MG90S. Do SG90: chapa 2, cubo Ø6 × 5, furos até 17 do centro | já em medidas-reais.md | C |
+| Ø do eixo estriado | 4,7, 20 dentes | já em medidas-reais.md (servo_lib) | C |
+
+**Recomendação para o CAD:** manter o que já está em medidas-reais.md e reservar 20 de raio de giro do braço.
+
+---
+
+### Pedidos extras
+
+- **Portas do PB102BK na face curta:** ver item 4 (15 / 34,5 / 15 das bordas; ~19,5 entre centros). Tudo **E** sobre render oficial.
+- **Tamanho do sobremolde de plugue USB-A reto e micro-USB reto:** **não encontrado**. Não consegui abrir a norma USB-IF nem achar desenho confiável, e não quis chutar número.

@@ -3,10 +3,12 @@
 Gera:
   2-fabricacao/stl_bambu/MESA_BAMBU_tudo.3mf   (cada peça como objeto separado, já posicionada)
   2-fabricacao/stl_bambu/MESA_BAMBU_tudo.stl   (a mesma mesa num arquivo só)
+  2-fabricacao/stl_bambu/TagAndGo_v4_STL.zip    (as 7 peças soltas e o README da pasta, para mandar para a impressora)
   2-fabricacao/renders/v4_20_mesa_bambu.png    (imagem da mesa)
 Rodar (de dentro de prototipo/4-ferramentas): python mesa_bambu.py
 """
 import os
+import zipfile
 import numpy as np
 import trimesh
 
@@ -97,6 +99,10 @@ if __name__ == '__main__':
     cena.export(os.path.join(pasta, 'MESA_BAMBU_tudo.3mf'))
     trimesh.util.concatenate([t for _, t in objs]).export(os.path.join(pasta, 'MESA_BAMBU_tudo.stl'))
     render(objs, os.path.join(caminhos.FABRICACAO, 'renders', 'v4_20_mesa_bambu.png'))
+    soltas = sorted(f for f in os.listdir(pasta) if f.startswith('V4-') and f.endswith('.stl'))
+    with zipfile.ZipFile(os.path.join(pasta, 'TagAndGo_v4_STL.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
+        for f in ['README.md'] + soltas:
+            z.write(os.path.join(pasta, f), f)
     for nome, t in objs:
         lo, hi = t.bounds
         print(f'{nome:14s} x {lo[0]:5.1f}-{hi[0]:5.1f}  y {lo[1]:5.1f}-{hi[1]:5.1f}  altura {hi[2]:4.1f}')

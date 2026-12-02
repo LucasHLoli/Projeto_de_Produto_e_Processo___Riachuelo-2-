@@ -7,7 +7,7 @@ Todas as verificações de `4-ferramentas/` passaram depois das mudanças abaixo
 - `montagem_v4.py`: nenhuma interferência inesperada.
 - `fusion_v4.py`: movimento e caminhos de montagem OK.
 
-As medidas dos comprados e as fontes estão em [`REVISAO_MEDIDAS_v4.md`](REVISAO_MEDIDAS_v4.md).
+As medidas dos comprados e as fontes estão em [`0-gestao/medidas-reais.md`, revisão 4](../0-gestao/medidas-reais.md#revisão-4-02122026-fichas-e-fotos-com-escala).
 
 ## 1. O que mudou
 
@@ -25,7 +25,7 @@ As medidas dos comprados e as fontes estão em [`REVISAO_MEDIDAS_v4.md`](REVISAO
 
 ## 2. Impressão
 
-Estão todas em [`stl_bambu/`](stl_bambu/) (Bambu) e [`mesas/`](mesas/) (Ender, com o Cura). Nenhuma peça precisa de suporte, todas saem como uma peça só e com a malha fechada.
+Estão todas em [`stl_bambu/`](stl_bambu/) (Bambu, com o zip e a mesa única) e [`mesas/`](mesas/) (Ender, com o Cura). Nenhuma peça precisa de suporte, todas saem como uma peça só e com a malha fechada.
 
 ## 3. Montagem e uso na prática
 

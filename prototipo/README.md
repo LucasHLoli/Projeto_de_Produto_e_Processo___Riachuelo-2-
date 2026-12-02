@@ -46,7 +46,7 @@ python montagem_v4.py     # montagem de conjunto STEP (Fusion) e interferências
 python auditoria_v4.py    # parede, comprados x referência, folgas e presilhas → 2-fabricacao/AUDITORIA_v4.md
 python auditoria_cabos_v4.py   # comprimento, rota e conectores dos fios → 2-fabricacao/AUDITORIA_CABOS_v4.md
 python fusion_v4.py       # scripts do Fusion com movimento → 2-fabricacao/montagem/fusion/ e MONTAGEM_PASSO_A_PASSO.md
-python animacao_html.py   # animação de montagem e uso → 2-fabricacao/animacao_v4.html
+python animacao_html.py   # animação de montagem e uso → 2-fabricacao/montagem/animacao_v4.html
 python mesa_bambu.py      # mesa única da Bambu → 2-fabricacao/stl_bambu/
 ```
 
