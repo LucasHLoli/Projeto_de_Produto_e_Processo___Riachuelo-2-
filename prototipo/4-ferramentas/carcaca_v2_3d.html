@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tag&Go · Carcaça v2 arredondada (Bambu H2)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, Segoe UI, sans-serif; background: #0d1218; color: #e5e7eb; display: flex; height: 100vh; overflow: hidden; }
+  canvas { display: block; position: absolute; inset: 0; }
+  aside { flex: 0 0 290px; width: 290px; padding: 14px; background: #121a23; border-right: 1px solid #243041; overflow-y: auto; }
+  h1 { font-size: 16px; margin: 0 0 4px; color: #f59e0b; }
+  .sub { font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
+  button { display: block; width: 100%; text-align: left; margin: 0 0 6px; padding: 9px 11px; border-radius: 8px;
+           border: 1px solid #2b3a4d; background: #17212c; color: #e5e7eb; cursor: pointer; font-size: 13px; }
+  button:hover { border-color: #f59e0b; }
+  button.on { border-color: #f59e0b; background: #2a2112; color: #fbbf24; }
+  .sec { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #64748b; margin: 14px 0 6px; }
+  .info { font-size: 12.5px; line-height: 1.5; background: #17212c; border: 1px solid #243041; border-radius: 8px; padding: 10px; }
+  .info b { color: #fbbf24; }
+  main { flex: 1 1 auto; min-width: 0; position: relative; overflow: hidden; }
+  #hud, #load { z-index: 2; }
+  #hud { position: absolute; left: 12px; bottom: 12px; right: 12px; background: rgba(18,26,35,.9); border: 1px solid #243041;
+         border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+  #dim { color: #38bdf8; font-family: Consolas, monospace; margin-top: 4px; }
+  #load { position: absolute; top: 12px; right: 12px; font-size: 12px; color: #94a3b8; }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Carcaça v2 · Bambu H2</h1>
+  <div class="sub">Peça única, cantos arredondados, sem suporte</div>
+  <div class="sec">Ver</div>
+  <button data-v="montada" class="on">Montada</button>
+  <button data-v="explodida">Explodida (caixa · prateleira · tampa)</button>
+  <button data-v="corte">Corte (ver por dentro)</button>
+  <button data-v="mesa">Na mesa da Bambu (325 × 320 mm)</button>
+  <div class="sec">Peça sozinha</div>
+  <button data-v="caixa">01 · Caixa</button>
+  <button data-v="tampa">02 · Tampa</button>
+  <button data-v="prat">03 · Prateleira</button>
+  <div class="sec">Opções</div>
+  <button id="btnGira">↻ Girar sozinho</button>
+  <div class="sec">O que mudou</div>
+  <div class="info">
+    <b>Visual:</b> cantos R6, tampa com borda R2,5, friso em V na junta, parafusos M3 embutidos.<br>
+    <b>Impressão:</b> degrau da prateleira com chanfro 45° (sem parte pendurada), chanfro anti pé-de-elefante, rebaixos p/ pezinhos.<br>
+    <b>Interior:</b> mesmas medidas da carcaça original (224 × 86 × 68,5 mm).
+  </div>
+</aside>
+<main>
+  <div id="load">Carregando STLs...</div>
+  <div id="hud"><div id="tit">Montada</div><div id="dim"></div></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+<script>
+const BASE = '../2-fabricacao/carcaca_PLA_v2_bambu/';
+const FILES = { caixa: '01_caixa_v2.stl', tampa: '02_tampa_v2.stl', prat: '03_prateleira_v2.stl' };
+const COR = { caixa: 0xe5e7eb, tampa: 0xf59e0b, prat: 0x38bdf8 };
+
+const main = document.querySelector('main');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.localClippingEnabled = true;
+main.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d1218);
+const camera = new THREE.PerspectiveCamera(40, 1, 1, 5000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 0.75));
+const d1 = new THREE.DirectionalLight(0xffffff, 0.8); d1.position.set(200, 400, 250); scene.add(d1);
+const d2 = new THREE.DirectionalLight(0xffffff, 0.35); d2.position.set(-250, 150, -200); scene.add(d2);
+
+const clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+const meshes = {}, dims = {};
+let gira = false;
+
+function resize() {
+  const w = main.clientWidth, h = main.clientHeight;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize); resize();
+
+const extras = new THREE.Group(); scene.add(extras);
+
+function mesa() {
+  const g = new THREE.Group();
+  const placa = new THREE.Mesh(new THREE.BoxGeometry(325, 2, 320),
+    new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: .9 }));
+  placa.position.set(162.5, -1, -160); g.add(placa);
+  const grid = new THREE.GridHelper(320, 16, 0x3b4d66, 0x223044);
+  grid.scale.x = 325 / 320; grid.position.set(162.5, 0.05, -160); g.add(grid);
+  return g;
+}
+
+// STL: X = X, Y = Z (altura), Z = -Y
+function loadAll() {
+  const loader = new THREE.STLLoader();
+  return Promise.all(Object.entries(FILES).map(([k, f]) => new Promise((ok, err) => {
+    loader.load(BASE + f, geo => {
+      geo.rotateX(-Math.PI / 2);
+      geo.computeBoundingBox();
+      const b = geo.boundingBox;
+      dims[k] = [b.max.x - b.min.x, -(b.min.z - b.max.z), b.max.y - b.min.y];
+      geo.translate(-b.min.x, -b.min.y, -b.max.z);
+      geo.computeVertexNormals();
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+        color: COR[k], roughness: .55, metalness: .05, side: THREE.DoubleSide, clippingPlanes: [] }));
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30),
+        new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: .35, clippingPlanes: [] }));
+      m.add(e); meshes[k] = m; scene.add(m); ok();
+    }, undefined, err);
+  })));
+}
+
+// posições montadas (caixa base em z=0; prateleira em z=3+17-? ; tampa em 71.5)
+const POS = {
+  montada: { caixa: [0, 0, 0], prat: [3.3, 20, -3.3], tampa: [0, 71.5, 0] },
+  explodida: { caixa: [0, 0, 0], prat: [3.3, 95, -3.3], tampa: [0, 150, 0] },
+};
+
+function setClip(on) {
+  Object.values(meshes).forEach(m => {
+    m.material.clippingPlanes = on ? [clip] : [];
+    m.children[0].material.clippingPlanes = on ? [clip] : [];
+  });
+}
+
+function frame(cx, cy, cz, dist) {
+  dist *= Math.max(1, 1.5 / camera.aspect);  // painel estreito -> afasta a câmera
+  controls.target.set(cx, cy, cz);
+  camera.position.set(cx + dist * 0.75, cy + dist * 0.6, cz + dist * 0.85);
+  controls.update();
+}
+
+function show(v) {
+  document.querySelectorAll('button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  while (extras.children.length) extras.remove(extras.children[0]);
+  setClip(false);
+  const tit = document.getElementById('tit'), dim = document.getElementById('dim');
+  const f = n => n.toFixed(1).replace('.', ',');
+  Object.values(meshes).forEach(m => { m.visible = true; m.rotation.set(0, 0, 0); });
+  if (v === 'montada' || v === 'explodida' || v === 'corte') {
+    const P = POS[v === 'explodida' ? 'explodida' : 'montada'];
+    Object.entries(P).forEach(([k, p]) => meshes[k].position.set(...p));
+    if (v === 'corte') { clip.constant = -46; setClip(true); }
+    tit.textContent = v === 'montada' ? 'Montada' : v === 'explodida' ? 'Explodida' : 'Corte no meio (Y = 46 mm) — degrau chanfrado e colunas M3';
+    dim.textContent = `Caixa + tampa: ${f(dims.caixa[0])} × ${f(dims.caixa[1])} × ${f(dims.caixa[2] + dims.tampa[2])} mm`;
+    frame(115, v === 'explodida' ? 75 : 40, -46, v === 'explodida' ? 330 : 280);
+  } else if (v === 'mesa') {
+    extras.add(mesa());
+    const x0 = (325 - 230) / 2;
+    let y = (320 - 285.4) / 2;
+    ['caixa', 'tampa', 'prat'].forEach(k => {
+      meshes[k].position.set(x0 + (230 - dims[k][0]) / 2, 0, -y);
+      y += dims[k][1] + 8;
+    });
+    tit.textContent = 'MESA_UNICA_V2_3_PECAS.stl na placa da Bambu H2 (1 bico) — sem suporte';
+    dim.textContent = 'Ocupa 230,0 × 285,4 × 71,5 mm de 325 × 320 mm';
+    frame(162.5, 0, -160, 420);
+  } else {
+    Object.entries(meshes).forEach(([k, m]) => { m.visible = k === v; m.position.set(0, 0, 0); });
+    const d = dims[v];
+    tit.textContent = { caixa: '01 · Caixa', tampa: '02 · Tampa', prat: '03 · Prateleira' }[v] + ' (como sai da impressora)';
+    dim.textContent = `X ${f(d[0])} × Y ${f(d[1])} × Z ${f(d[2])} mm`;
+    frame(d[0] / 2, d[2] / 2, -d[1] / 2, 260);
+  }
+}
+
+document.querySelectorAll('button[data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
+document.getElementById('btnGira').onclick = e => { gira = !gira; e.target.classList.toggle('on', gira); controls.autoRotate = gira; };
+
+loadAll().then(() => { document.getElementById('load').remove(); show('montada'); })
+  .catch(e => { document.getElementById('load').textContent = 'Erro ao carregar STL: ' + e; });
+
+(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+</script>
+</body>
+</html>

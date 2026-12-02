@@ -1,0 +1,10 @@
+{
+ "autodeskProduct": "Fusion360",
+ "type": "script",
+ "author": "Tag&Go",
+ "description": {
+  "": "Anima o ciclo inteiro do Tag&Go (rodar depois do TagAndGo_SIMULAR)"
+ },
+ "supportedOS": "windows|mac",
+ "editEnabled": true
+}

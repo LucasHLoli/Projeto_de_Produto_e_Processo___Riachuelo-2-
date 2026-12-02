@@ -1,0 +1,16 @@
+=== CARCACA 100% PLA - PECA UNICA (SEM CORTE) - BAMBU LAB H2D / H2S ===
+Mesma geometria da carcaca encaixavel (Ender-3), so que sem o corte em x=148 mm:
+caixa, tampa e prateleira saem cada uma em 1 peca so. Nao precisa colar nada.
+Todas ja deitadas na orientacao de impressao, base em z=0.
+
+01_caixa_inteira.stl          230.0 x   92.0 x  71.5 mm   220.9 cm3  pendurado>45:  1067 mm2  -> 3 paredes, 20% giroide, SEM suporte
+02_tampa_inteira.stl          230.0 x   92.0 x   9.0 mm   176.2 cm3  pendurado>45:     0 mm2  -> 4 paredes, 25% giroide, SEM suporte
+03_prateleira_inteira.stl     223.4 x   85.4 x   3.0 mm    51.7 cm3  pendurado>45:     0 mm2  -> 3 paredes, 20% giroide, SEM suporte
+MESA_UNICA_BAMBU_3_PECAS.stl  230.0 x  285.4 x  71.5 mm   448.7 cm3
+
+Bambu Studio: impressora H2D ou H2S, PLA, camada 0,20 mm, placa texturizada ou Cool Plate SuperTack.
+Nenhuma peca precisa de suporte. Brim opcional so na caixa (paredes de 71,5 mm de altura).
+A MESA_UNICA cabe em 1 bico (H2D 325x320 / H2S 340x320) - nao precisa usar os 2 bicos.
+
+Montagem: prateleira apoia no degrau interno (z=14..17 mm); tampa fecha com 4x M3 x 16 mm
+nas 4 colunas com furo piloto 2,7 mm ja integradas na caixa.

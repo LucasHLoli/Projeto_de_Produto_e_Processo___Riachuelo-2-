@@ -38,3 +38,12 @@ O mecanismo pode sair de três jeitos:
 ## O que a verificação cobre
 
 `verificar.py` confere as folgas, as colisões no movimento da garra e do servo, os lotes de impressão e as peças avulsas. O teste do laser ainda relê a caixa de cunhas, que saiu de uso e está em `9-historico/carcacas_descartadas/MDF_cunhas/`. Cada carcaça vigente é conferida pelo próprio gerador. `carcacas_lisas.py` checa a carcaça M, nas colisões e no DXF. `gerar_carcaca_pla_e_zip.py` só confere se a malha da carcaça P fecha e cabe na mesa. Nenhum teste automático checa as colisões da carcaça P.
+
+## Trabalho de 01/12 sobre a v3 (antes da v4)
+
+- `carcaca_PLA_v2_bambu/`: carcaça P em peça única e arredondada, para a Bambu H2D/H2S.
+- `carcaca_PLA/pecas_separadas/`: a carcaça P da Ender, uma peça por arquivo.
+- `mecanismo_PLA/2_mesas/ESSENCIAL_DEITADO.stl`: o essencial com as colunas deitadas.
+- `mecanismo_PLA/pecas_de_teste/T2_teste_furo_eixo_servo.stl` e `../1-produto/PT-300_liberacao/PT-310_acionamento/A3c_braco_direto_no_eixo.stl`: braço impresso direto no eixo do servo.
+- `../1-produto/PT-000_montagem_fusion360/`: montagem da v3 com juntas no Fusion.
+- `AUDITORIA_PLA.md`: auditoria de manufatura aditiva das peças da v3.

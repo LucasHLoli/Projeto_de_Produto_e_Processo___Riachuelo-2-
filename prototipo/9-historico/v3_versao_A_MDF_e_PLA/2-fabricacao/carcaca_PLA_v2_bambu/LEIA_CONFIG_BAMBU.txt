@@ -1,0 +1,14 @@
+=== CARCACA PLA V2 - ARREDONDADA, PECA UNICA - BAMBU LAB H2D / H2S ===
+Mesmas medidas internas e furos da carcaca PLA original. Muda so o acabamento e detalhes de impressao.
+
+01_caixa_v2.stl           230.0 x   92.0 x  71.5 mm   214.4 cm3  pendurado>45: 2218 mm2  -> 3 paredes, 20% giroide, SEM suporte
+02_tampa_v2.stl           230.0 x   92.0 x   9.0 mm   174.6 cm3  pendurado>45:  269 mm2  -> 4 paredes, 25% giroide, SEM suporte
+03_prateleira_v2.stl      223.4 x   85.4 x   3.0 mm    51.6 cm3  pendurado>45:    0 mm2  -> 3 paredes, 20% giroide, SEM suporte
+
+Bambu Studio: PLA (ou PETG para o produto final), camada 0,20 mm, sem suporte.
+Caixa e prateleira: face de baixo na placa. Tampa: face de baixo na placa (arredondado para cima).
+MESA_UNICA_V2_3_PECAS.stl = as 3 pecas numa placa so (1 bico).
+VISUALIZAR_montado_v2.stl = so para ver montado, NAO imprimir.
+
+Parafusos: 4x M3 x 16 mm, cabeca embutida no rebaixo da tampa (O6,4 x 2,5 mm). Cabeca ate 6 mm de diametro.
+Pezinhos: 4x pe de silicone adesivo O10 mm nos rebaixos de baixo (opcional).

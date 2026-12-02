@@ -1,0 +1,13 @@
+=== CARCACA 100% PLA - 1 STL POR PECA (6 pecas) ===
+Cada arquivo ja esta deitado na orientacao de impressao, centralizado na mesa 220x220 e com base em z=0.
+Camada 0,20 mm. Nenhuma peca precisa de suporte.
+
+01_carcaca_esquerda.stl               158.0 x   92.0 x  71.5 mm   137.4 cm3  -> 3 paredes, 20% giroide, SEM suporte
+02_carcaca_direita.stl                 78.8 x   92.0 x  71.5 mm    83.0 cm3  -> 3 paredes, 20% giroide, SEM suporte
+03_prateleira_metade_grande.stl       154.7 x   85.4 x   3.0 mm    33.7 cm3  -> 3 paredes, 20% giroide, SEM suporte
+04_prateleira_metade_pequena.stl       75.4 x   85.4 x   3.0 mm    17.9 cm3  -> 3 paredes, 20% giroide, SEM suporte
+05_tampa_metade_grande.stl            158.0 x   92.0 x   9.0 mm   113.2 cm3  -> 4 paredes, 25% giroide, SEM suporte
+06_tampa_metade_pequena.stl            78.8 x   92.0 x   9.0 mm    62.6 cm3  -> 4 paredes, 25% giroide, SEM suporte
+
+Montagem: encaixe as metades (pode usar gotinha de super bonder na junta) e feche a tampa com 4x M3 x 16 mm.
+As 4 colunas com furo piloto M3 (2,7 mm) ja vem integradas na carcaca.

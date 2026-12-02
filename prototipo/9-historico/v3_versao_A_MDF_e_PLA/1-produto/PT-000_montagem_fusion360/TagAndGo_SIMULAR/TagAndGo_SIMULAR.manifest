@@ -1,0 +1,10 @@
+{
+ "autodeskProduct": "Fusion360",
+ "type": "script",
+ "author": "Tag&Go",
+ "description": {
+  "": "Importa a montagem Tag&Go PT-000 e cria as juntas"
+ },
+ "supportedOS": "windows|mac",
+ "editEnabled": true
+}
