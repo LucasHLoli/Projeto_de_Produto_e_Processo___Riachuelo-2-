@@ -35,6 +35,8 @@ STATUS_DOS_ERROS = {
     "ja_paga": 409,
     "etiqueta_em_uso": 409,
     "ja_liberando": 409,
+    "telefone_invalido": 400,
+    "leitura_nao_encontrada": 404,
 }
 
 
@@ -129,6 +131,17 @@ def registrar_pagamento(tag_id):
 
     # As regras (offline, sem peça, sem produto, já paga) ficam no db.py
     return db.registrar_pagamento(tag_id, metodo), 201
+
+
+@app.route("/api/etiquetas/<tag_id>/leituras", methods=["POST"])
+def registrar_leitura(tag_id):
+    return db.registrar_leitura(tag_id), 201
+
+
+@app.route("/api/etiquetas/<tag_id>/leituras/<int:leitura_id>/telefone", methods=["PUT"])
+def salvar_telefone(tag_id, leitura_id):
+    corpo = request.get_json(silent=True) or {}
+    return db.salvar_telefone(tag_id, leitura_id, corpo.get("telefone"))
 
 
 @app.route("/api/etiquetas/<tag_id>/resetar", methods=["POST"])

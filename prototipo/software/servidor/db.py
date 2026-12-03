@@ -137,6 +137,16 @@ def criar_tabelas():
             )
         """)
 
+        conexao.execute("""
+            CREATE TABLE IF NOT EXISTS leituras (
+                id        INTEGER PRIMARY KEY AUTOINCREMENT,
+                tag_id    TEXT NOT NULL REFERENCES etiquetas(tag_id),
+                sku       TEXT REFERENCES produtos(sku),
+                telefone  TEXT,
+                criado_em TEXT NOT NULL
+            )
+        """)
+
         # Os ids de comando nunca voltam a 1, nem depois do --reset (plano, pendência 13.2).
         # A contagem do AUTOINCREMENT fica na tabela interna sqlite_sequence. Num banco novo,
         # ela ainda não tem a linha 'comandos': escrevemos o horário atual em segundos como
@@ -433,6 +443,32 @@ def liberar_manual(tag_id):
         )
         registrar_evento(conexao, tag_id, "comando_enviado", f"comando {cursor.lastrowid}")
         return montar_etiqueta(conexao, ler_etiqueta(conexao, tag_id))
+
+
+def registrar_leitura(tag_id):
+    """Grava que a página da etiqueta foi aberta, com o produto daquele momento."""
+    with transacao() as conexao:
+        etiqueta = ler_etiqueta(conexao, tag_id)
+        cursor = conexao.execute(
+            "INSERT INTO leituras (tag_id, sku, criado_em) VALUES (?, ?, ?)",
+            (tag_id, etiqueta["sku"], agora()),
+        )
+        return {"leitura_id": cursor.lastrowid}
+
+
+def salvar_telefone(tag_id, leitura_id, telefone):
+    """Guarda só os dígitos (DDD + número) na leitura já registrada."""
+    digitos = "".join(c for c in str(telefone or "") if c in "0123456789")
+    if len(digitos) not in (10, 11):
+        raise ErroRegra("telefone_invalido", "Informe o número com DDD.")
+    with transacao() as conexao:
+        cursor = conexao.execute(
+            "UPDATE leituras SET telefone = ? WHERE id = ? AND tag_id = ?",
+            (digitos, leitura_id, tag_id),
+        )
+        if cursor.rowcount == 0:
+            raise ErroRegra("leitura_nao_encontrada", "Leitura não encontrada.")
+        return {"leitura_id": leitura_id}
 
 
 def trocar_produto(tag_id, sku):

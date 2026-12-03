@@ -33,6 +33,7 @@
   var timerConsulta = null;   // setTimeout da consulta periódica
   var inicioEspera = 0;
   var telaAtual = null;
+  var leitura = null;         // Promise do registro desta abertura da página
 
   // ---------------------------------------------------------------------------
   // Utilitários
@@ -106,6 +107,27 @@
   function pararConsulta() {
     if (timerConsulta) clearTimeout(timerConsulta);
     timerConsulta = null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Registro da leitura (nunca trava o pagamento se falhar)
+  // ---------------------------------------------------------------------------
+
+  var CAMINHO_LEITURAS = "/api/etiquetas/" + encodeURIComponent(TAG_ID) + "/leituras";
+
+  function registrarLeitura() {
+    if (leitura) return;       // uma vez por abertura da página
+    leitura = chamarApi("POST", CAMINHO_LEITURAS, {}).catch(function () { return null; });
+  }
+
+  function enviarTelefone() {
+    var telefone = $("telefone").value.trim();
+    if (!telefone || !leitura) return;
+    leitura.then(function (dados) {
+      if (!dados) return;
+      return chamarApi("PUT", CAMINHO_LEITURAS + "/" + dados.leitura_id + "/telefone",
+        { telefone: telefone });
+    }).catch(function () { /* campo opcional: ignora o erro */ });
   }
 
   // ---------------------------------------------------------------------------
@@ -218,13 +240,19 @@
     pararConsulta();
     pagando = false;
     mostrarTela("carregando");
-    buscarEtiqueta().then(mostrarEtiqueta).catch(mostrarErro);
+    buscarEtiqueta()
+      .then(function (etiqueta) {
+        registrarLeitura();
+        mostrarEtiqueta(etiqueta);
+      })
+      .catch(mostrarErro);
   }
 
   function abrirMetodo() {
     var etiqueta = etiquetaAtual;
     if (!etiqueta || !etiqueta.produto) return;
     pararConsulta();
+    enviarTelefone();
     $("resumo-nome").textContent = etiqueta.produto.nome;
     $("resumo-preco").textContent = formatarPreco(etiqueta.produto.preco_centavos);
     desenharQrPix(TAG_ID + "|" + etiqueta.produto.sku + "|" + etiqueta.produto.preco_centavos);
