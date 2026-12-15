@@ -1,0 +1,109 @@
+\section{ANÁLISE DE RISCOS E CONTROLE DA QUALIDADE}
+\label{sec:riscos}
+
+\subsection{Análise dos modos de falha e seus efeitos}
+\label{sec:fmea}
+
+A equipe percorreu as funções do produto e as operações do processo, levantou os modos de falha possíveis e atribuiu a cada um notas de 1 a 10 para severidade, ocorrência e detecção. Receberam ação todos os modos com número de prioridade de risco (NPR) de 100 ou mais e todos com severidade de 9 ou mais, qualquer que fosse o NPR. As escalas e as análises completas estão no Apêndice~\ref{ap:fmea}.
+
+Foram encontrados 19 modos de falha, onze no produto e oito no processo. Treze passavam do limite de NPR, e outros dois entraram pela severidade. A Tabela~\ref{tab:npr} apresenta os oito de maior risco, com a nota antes e depois das ações.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Modos de falha de maior risco}
+    \label{tab:npr}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        l
+        >{\RaggedRight\arraybackslash}X
+        >{\centering\arraybackslash}p{1.6cm}
+        >{\centering\arraybackslash}p{1.6cm}@{}}
+        \toprule
+        \textbf{Código} & \textbf{Modo de falha} & \textbf{NPR inicial} & \textbf{NPR final} \\
+        \midrule
+        D04 & Um ímã externo abre a embreagem & 324 & 135 \\
+        D02 & A garra sai dos mancais da tampa & 240 & 64 \\
+        P02 & O pino perde dureza durante a fundição da garra & 192 & 48 \\
+        P03 & O ímã descola do braço em uso & 168 & 42 \\
+        D01 & O pino sai com menos de 120~N & 160 & 48 \\
+        D11 & A tampa é aberta por terceiros & 144 & 80 \\
+        P01 & A prateleira do suporte empena & 140 & 42 \\
+        D08 & A célula acaba antes do previsto & 140 & 42 \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026). Índices atribuídos pela equipe, sem histórico de falhas.}
+\end{table}
+
+As ações que reduziram esses índices estão na Tabela~\ref{tab:fmea_providencias}. Parte delas já foi incorporada aos desenhos, às fichas de processo e às especificações de compra, e parte depende dos ensaios de homologação.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Providências do FMEA}
+    \label{tab:fmea_providencias}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{2.4cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}p{4.6cm}@{}}
+        \toprule
+        \textbf{Modos} & \textbf{Providência} & \textbf{Onde está} \\
+        \midrule
+        D03, P04, P05 & Gabarito que fixa a altura do ímã e batente da prensa & Seção~\ref{subsec:gabarito} e desenho DE-07 \\
+        D03, P01 & Características críticas e plano de controle do suporte & DE-03 e Seção~\ref{subsec:ctrl_dimensional} \\
+        D01, P02 & Dureza, perpendicularidade e extração do pino & Ficha da garra, op.~70 \\
+        D09, P06 & Célula certificada, sensor de temperatura e nervuras de posição & Tabela~\ref{tab:ext_lista} e DE-01 \\
+        D11 & Parafusos hexalobulares & Tabela~\ref{tab:ext_lista} \\
+        P03 & Rugosidade do alojamento e cura em estufa & DE-05 e Tabela~\ref{tab:disp_uso} \\
+        \midrule
+        D02, D08, D10, P07 & Ensaios de alavanca, corrente de espera, tecido e torque & A fazer, na homologação do produto \\
+        D04, D05, P08 & Regras do \textit{firmware} e do \textit{software} de cadastro & A fazer, na especificação da placa \\
+        D07 & Mapa de cobertura de rádio e tempo-limite na página de compra & A fazer, na instalação de cada loja \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+Com as providências, a soma dos NPR cai de 2.558 para 941, e só um modo continua acima de 100.
+
+O modo que sobra é a abertura da embreagem por um ímã externo (D04). Destacadores capazes de abrir etiquetas rígidas são vendidos livremente \cite{cablematic2026xy021}, e o Tag\&Go herda essa fragilidade porque retém a peça pelo mesmo princípio. A diferença é que ele percebe a abertura: a chave da garra avisa o servidor, que distingue a abertura com ordem da abertura sem ordem. A providência melhora a detecção, mas não a ocorrência. Uma blindagem de aço sobre a embreagem reduziria a ocorrência, só que ela também enfraquece o campo do próprio ímã do dispositivo, e a equipe preferiu não adotá-la sem medir esse efeito.
+
+Três dos riscos maiores (D01, D02 e P02) vêm das mudanças M2 e M7 do DFMA, que integraram o pino à garra fundida e trocaram o eixo metálico por mancais de plástico. As duas reduziram peças e tempo de montagem, e as duas mexem na retenção, que é a função que a loja mais cobra. Por isso o eixo metálico da versão anterior ao DFMA (TG-212) ficou como reserva, caso o ensaio de alavanca da homologação reprove os mancais.
+
+\subsection{Controle dimensional do suporte do mecanismo}
+\label{subsec:ctrl_dimensional}
+\label{subsec:qualidade}
+
+O plano de controle foi elaborado para o suporte do mecanismo. A peça concentra cinco características críticas, é feita do material que mais contrai e está ligada a uma falha que deixa presa uma roupa já paga (Tabela~\ref{tab:cc}).
+
+\begin{table}[H]
+    \centering
+    \caption{Características críticas do suporte do mecanismo}
+    \label{tab:cc}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{4.4cm}
+        >{\RaggedRight\arraybackslash}p{2.6cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}p{3.2cm}@{}}
+        \toprule
+        \textbf{Característica} & \textbf{Especificação} & \textbf{Efeito se sair da faixa} & \textbf{Frequência} \\
+        \midrule
+        Espessura da prateleira & 0,80~$\pm$0,05~mm & O campo não chega à embreagem & A cada 2~h \\
+        Planicidade da prateleira & 0,05~mm & O ímã encosta ou se afasta & A cada 2~h \\
+        Altura da prateleira & 14,50~$\pm$0,05~mm & A folga do ímã muda & A cada 2~h \\
+        Distância entre os eixos & 16,00~$\pm$0,05~mm & O ímã para fora do centro da embreagem & Início de cada ordem \\
+        Diâmetro do alojamento & 13,05~mm, $+$0,05/0 & A embreagem fica solta ou não entra & A cada 2~h \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+Para aprovar o molde, são medidas 30 peças por cavidade, com índice de capacidade Cpk de 1,33 ou mais. Com o processo aprovado, cartas de controle substituem a inspeção de lote. Antes disso, cada ordem de 5.000 suportes passa por amostragem simples de 200 peças, pela ABNT NBR 5426 \cite{abnt5426}, com nível de qualidade aceitável de 1,0\%.
+
+\subsection{Controle funcional do mecanismo}
+\label{subsec:ctrl_funcional}
+
+Nenhuma medição da peça garante sozinha que o dispositivo libera, porque a liberação depende também da embreagem, do ímã e da montagem. Por isso o controle funcional é feito no subconjunto do mecanismo, em todas as unidades, antes de ele entrar na base. São quatro testes: a folga do ímã, dez ciclos de giro, a liberação de um pino-padrão e a retenção depois do retorno. O plano de controle, os limites de cada teste e o instrumental estão no Apêndice~\ref{ap:controle}.

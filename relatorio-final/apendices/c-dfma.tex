@@ -1,0 +1,233 @@
+\newpage
+\section{ANÁLISE DFMA}
+\label{ap:dfma}
+
+O índice DFA usado pela equipe é $\mathrm{DFA}_i = 3\,N_{\min}/T_m$, em que $N_{\min}$ é o número teórico mínimo de peças, $T_m$ é o tempo total de montagem em segundos e 3~s é o tempo de uma peça ideal \cite{boothroyd2011product}. Os tempos são estimados por classe de dificuldade e nenhum foi cronometrado. Antes das mudanças, $N_{\min}=14$ e $T_m=199{,}3$~s, o que dá 0,21. Depois delas, $N_{\min}=13$ e $T_m=106{,}1$~s, o que dá 0,37. Nas três primeiras tabelas, o projeto atual é a versão anterior às mudanças.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}
+    >{\RaggedRight\arraybackslash}p{2.7cm}
+    >{\RaggedRight\arraybackslash}p{6.2cm}
+    >{\RaggedRight\arraybackslash}p{1.7cm}
+    >{\RaggedRight\arraybackslash}p{4.1cm}@{}}
+    \caption{Aplicação das regras de projeto ao Tag\&Go}\label{tab:dfma_regras}\\
+    \toprule
+    \textbf{Regra} & \textbf{Situação no projeto atual} & \textbf{Avaliação} & \textbf{Ação} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Regra} & \textbf{Situação no projeto atual} & \textbf{Avaliação} & \textbf{Ação} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    1. Número mínimo de peças & São 27 peças. Várias não se movem em relação às vizinhas e podem ser integradas: os três ímãs (TG-313), o revestimento (TG-214) e o pino (TG-221) da garra, o eixo da articulação (TG-212) e os parafusos (TG-121 e TG-314) & Não atende & M1 a M7 \\
+    2. Minimizar as variações de peças & Há dois tipos de parafuso, um na tampa e outro no braço, três LEDs de cores diferentes e duas chaves & Atende em parte & M3, M5 e M6 \\
+    3. Peças para usos múltiplos & A tampa fecha a carcaça, leva o código 2D e o furo do pino e apoia a articulação da garra. O suporte posiciona a embreagem e o microatuador e forma a prateleira sob a embreagem & Atende & Mantido. A tampa ganha a guia de luz (M6) e os mancais da garra (M7) \\
+    4. Projeto modular & O mecanismo, a garra e a tampa formam subconjuntos montados antes de entrar na base. A célula fica sob a placa, e a troca da célula exige soltar a placa & Atende em parte & Mantido. A posição da célula deve ser revista, para que ela saia assim que a tampa é aberta \\
+    5. Peças para fácil fabricação & A base, a tampa e o suporte são injetados, com parede de 2,0 mm, fundo de 1,5 mm e prateleira de 0,8 mm. A garra e o braço são de alumínio usinado, e a garra tem dentes, articulação e furo do pino. O código 2D é diferente em cada dispositivo & Atende em parte & M2 e diretrizes de molde, nos desenhos de execução \\
+    6. Monobloco para mecanismos de precisão & Um suporte único (TG-113) fixa a embreagem e o microatuador, e a distância de 16 mm entre os eixos não depende da tampa & Atende & Mantido \\
+    7. Montagem de baixo para cima & As peças entram na base de baixo para cima: bobina, célula, placa, suporte com o mecanismo, tampa e garra (Figura~\ref{fig:plano_fluxo}). O lado de aperto dos parafusos da tampa não está definido & Atende & Parafusos apertados pela face superior, para não virar o conjunto \\
+    8. Encaixe natural das peças & A tampa não tem guia de posição além dos parafusos. A pilha de três ímãs precisa ser alinhada. A tampa leva os LEDs e a chave da garra, e os fios precisam ser ligados à placa no fechamento & Não atende & M1, M4, M6, M7 e M8. Chanfro no furo do pino da tampa \\
+    9. Facilitar o manuseio & Os ímãs atraem-se entre si e atraem as ferramentas. A mola de torção pode enroscar em outras molas. O pino de $\varnothing$~1,2 mm e os parafusos são pequenos & Não atende & M1, M2 e M3. Ímã fornecido com separador, ferramentas não magnéticas e molas fornecidas separadas \\
+    10. Eliminar ajustes & A distância entre os eixos é garantida pelo suporte. A folga de 0,2 mm entre o ímã e a prateleira depende das tolerâncias do braço, do eixo do microatuador e da camada de adesivo sob o ímã, e a atração do ímã tende a fechá-la & Atende em parte & Resolvido com o gabarito de colagem e a cadeia de tolerâncias (Tabela~\ref{tab:des_cadeia}) \\
+    11. Montagem com uma só mão & A maior parte das peças entra por cima, com a base apoiada em um dispositivo de fixação. A garra exige segurar a mola carregada enquanto se insere o eixo, e a tampa exige ligar os fios & Atende em parte & M6, M7 e M8 \\
+    12. Evitar ferramentas & Cinco parafusos pedem chave: quatro na tampa e um no braço & Não atende & M3 e M4 \\
+    13. Montagem pelo cliente & O dispositivo é montado pelo fornecedor. Na loja, o funcionário apenas prende a garra na peça de roupa & Não se aplica & -- \\
+\end{longtable}
+\endgroup
+\begin{center}
+    \footnotesize Fonte: Elaborado pelos autores (2026).
+\end{center}
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}l >{\RaggedRight\arraybackslash}p{3.0cm} c c c c c >{\RaggedRight\arraybackslash}p{5.6cm}@{}}
+    \caption{Número teórico mínimo de peças da versão atual}\label{tab:dfma_minimo}\\
+    \toprule
+    \textbf{Código} & \textbf{Item} & \textbf{Qtd.} & \textbf{P1} & \textbf{P2} & \textbf{P3} & $\boldsymbol{N_{\min}}$ & \textbf{Justificativa} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Código} & \textbf{Item} & \textbf{Qtd.} & \textbf{P1} & \textbf{P2} & \textbf{P3} & $\boldsymbol{N_{\min}}$ & \textbf{Justificativa} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    TG-111 & Base da carcaça & 1 & -- & -- & -- & 1 & Primeira peça da montagem \\
+    TG-112 & Tampa & 1 & N & N & S & 1 & Precisa sair para o recondicionamento e para a retirada da célula \\
+    TG-113 & Suporte do mecanismo & 1 & N & S & N & 1 & Poliacetal, pela fluência e pela estabilidade da folga. A base é de PC/ABS \\
+    TG-121 & Parafuso da tampa & 4 & N & N & N & 0 & Fixador. A fixação pode ser feita por encaixes \\
+    \midrule
+    TG-211 & Corpo da garra & 1 & S & N & N & 1 & Gira em relação à tampa \\
+    TG-212 & Eixo da articulação & 1 & N & N & N & 0 & Poderia ser feito no corpo da garra, como munhões \\
+    TG-213 & Mola de abertura & 1 & S & S & N & 1 & Deforma-se a cada abertura e precisa ser de metal \\
+    TG-214 & Revestimento de elastômero & 1 & N & S & N & 1 & Elastômero, para aumentar o atrito com o tecido \\
+    TG-221 & Pino & 1 & N & S & N & 1 & Aço, para resistir ao esforço e ser retido pelas esferas \\
+    TG-222 & Embreagem de esferas & 1 & S & N & N & 1 & As esferas e o carretel se movem \\
+    \midrule
+    TG-311 & Microatuador rotativo & 1 & S & N & N & 1 & O eixo gira \\
+    TG-312 & Braço dos ímãs & 1 & S & N & N & 1 & Gira em relação ao suporte \\
+    TG-313 & Ímã de neodímio & 3 & N & S & N & 1 & O primeiro é de material magnético. Os outros dois não se movem em relação a ele e são do mesmo material \\
+    TG-314 & Parafuso do braço & 1 & N & N & N & 0 & Fixador \\
+    \midrule
+    TG-411 & LED & 3 & N & N & N & 0 & Poderia ser montado na placa de controle \\
+    \midrule
+    TG-511 & Placa de controle montada & 1 & N & S & N & 1 & Eletrônica, diferente do plástico da carcaça \\
+    TG-512 & Chave da garra & 1 & N & N & N & 0 & Poderia ser montada na placa de controle \\
+    TG-513 & Chave da base & 1 & N & N & N & 0 & Poderia ser montada na placa de controle \\
+    TG-521 & Célula recarregável & 1 & N & S & S & 1 & Eletroquímica. Precisa sair no descarte \\
+    TG-522 & Bobina de indução & 1 & N & S & N & 1 & Enrolamento de cobre, diferente da placa e da carcaça \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textbf{Total}} & \textbf{27} & & & & \textbf{14} & \\
+\end{longtable}
+\endgroup
+\begin{center}
+    \footnotesize Fonte: Elaborado pelos autores (2026). P1: movimento relativo. P2: material diferente. P3: desmontável para manutenção. S: sim. N: não.
+\end{center}
+
+\begin{table}[H]
+    \centering
+    \caption{Tempos de referência adotados para manuseio e inserção}
+    \label{tab:dfma_tempos_ref}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{2.8cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\centering\arraybackslash}p{1.5cm}@{}}
+        \toprule
+        \textbf{Etapa} & \textbf{Classe} & \textbf{Tempo (s)} \\
+        \midrule
+        Manuseio & Peça fácil de pegar, com mais de 15 mm e sem orientação a definir & 1,1 \\
+        Manuseio & Peça que precisa ser orientada em torno de um eixo & 1,5 \\
+        Manuseio & Peça que precisa ser orientada em torno de dois eixos & 1,8 \\
+        Manuseio & Peça entre 6 e 15 mm, ou fina e flexível & 1,9 \\
+        Manuseio & Peça com menos de 6 mm ou que exige pinça & 2,5 \\
+        Manuseio & Peça que gruda ou enrosca em outras & 3,0 \\
+        \midrule
+        Inserção & Colocada sem fixar, fácil de alinhar & 1,5 \\
+        Inserção & Fixada por encaixe logo após a inserção, fácil de alinhar & 2,0 \\
+        Inserção & Colocada sem fixar, difícil de alinhar ou com resistência & 2,5 \\
+        Inserção & Fixada por encaixe com resistência, ou segurada enquanto é fixada & 5,0 \\
+        Inserção & Parafuso apertado logo após a inserção & 6,0 \\
+        \midrule
+        Operação à parte & Encaixe de um conector na placa de controle & 4,0 \\
+        Operação à parte & Aplicação de adesivo no alojamento do ímã & 6,0 \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026), com base em \citeonline{boothroyd2011product}. Os tempos do conector e do adesivo são estimativas da equipe.}
+\end{table}
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c >{\RaggedRight\arraybackslash}p{7.0cm} c c c c c@{}}
+    \caption{Operações e tempos estimados de montagem da versão atual}\label{tab:dfma_tempos_atual}\\
+    \toprule
+    \textbf{Nº} & \textbf{Operação} & \textbf{Peças} & \textbf{Rep.} & \textbf{Man. (s)} & \textbf{Ins. (s)} & \textbf{Total (s)} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Nº} & \textbf{Operação} & \textbf{Peças} & \textbf{Rep.} & \textbf{Man. (s)} & \textbf{Ins. (s)} & \textbf{Total (s)} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    \multicolumn{7}{@{}l}{\textit{Subconjunto do mecanismo}} \\
+    1 & Suporte (TG-113) no dispositivo de fixação & 1 & 1 & 1,1 & 1,5 & 2,6 \\
+    2 & Embreagem (TG-222) no alojamento do suporte & 1 & 1 & 1,5 & 2,0 & 3,5 \\
+    3 & Microatuador (TG-311) no suporte & 1 & 1 & 1,8 & 2,0 & 3,8 \\
+    4 & Braço (TG-312) no eixo do microatuador & 1 & 1 & 1,8 & 2,5 & 4,3 \\
+    5 & Parafuso do braço (TG-314) & 1 & 1 & 2,5 & 6,0 & 8,5 \\
+    6 & Adesivo no alojamento do braço & 0 & 1 & -- & 6,0 & 6,0 \\
+    7 & Ímãs (TG-313) no braço, um a um & 3 & 3 & 3,0 & 2,5 & 16,5 \\
+    & \textit{Subtotal} & 8 & & & & 45,2 \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{Subconjunto da tampa}} \\
+    8 & Tampa (TG-112) no dispositivo, com a face externa para baixo & 1 & 1 & 1,1 & 1,5 & 2,6 \\
+    9 & LEDs (TG-411) nos furos da tampa, com vedação & 3 & 3 & 2,5 & 5,0 & 22,5 \\
+    10 & Chave da garra (TG-512) sob a tampa & 1 & 1 & 1,9 & 2,0 & 3,9 \\
+    & \textit{Subtotal} & 5 & & & & 29,0 \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{Subconjunto da garra}} \\
+    11 & Corpo da garra (TG-211) no dispositivo & 1 & 1 & 1,8 & 1,5 & 3,3 \\
+    12 & Revestimento (TG-214) no corpo da garra & 1 & 1 & 1,9 & 5,0 & 6,9 \\
+    13 & Pino (TG-221) no corpo da garra & 1 & 1 & 2,5 & 5,0 & 7,5 \\
+    & \textit{Subtotal} & 3 & & & & 17,7 \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{Montagem final}} \\
+    14 & Base (TG-111) no dispositivo & 1 & 1 & 1,1 & 1,5 & 2,6 \\
+    15 & Chave da base (TG-513) & 1 & 1 & 1,9 & 2,0 & 3,9 \\
+    16 & Bobina (TG-522) no fundo da base & 1 & 1 & 1,9 & 2,5 & 4,4 \\
+    17 & Célula (TG-521) sobre a bobina & 1 & 1 & 1,8 & 1,5 & 3,3 \\
+    18 & Placa (TG-511) sobre a célula & 1 & 1 & 1,8 & 2,5 & 4,3 \\
+    19 & Subconjunto do mecanismo na base & 0 & 1 & 1,8 & 2,5 & 4,3 \\
+    20 & Conectores da bobina, da célula, da chave da base e do microatuador na placa & 0 & 4 & -- & 4,0 & 16,0 \\
+    21 & Conectores dos LEDs e da chave da garra, com a tampa segura na mão & 0 & 2 & -- & 4,0 & 8,0 \\
+    22 & Subconjunto da tampa sobre a base & 0 & 1 & 1,8 & 2,5 & 4,3 \\
+    23 & Parafusos da tampa (TG-121) & 4 & 4 & 2,5 & 6,0 & 34,0 \\
+    24 & Mola de abertura (TG-213) na articulação & 1 & 1 & 3,0 & 5,0 & 8,0 \\
+    25 & Subconjunto da garra na articulação, segurando a mola & 0 & 1 & 1,8 & 5,0 & 6,8 \\
+    26 & Eixo da articulação (TG-212) & 1 & 1 & 2,5 & 5,0 & 7,5 \\
+    & \textit{Subtotal} & 11 & & & & 107,4 \\
+    \midrule
+    & \textbf{Total} & \textbf{27} & & & & \textbf{199,3} \\
+\end{longtable}
+\endgroup
+\begin{center}
+    \footnotesize Fonte: Elaborado pelos autores (2026). Rep.: repetições. Man.: manuseio. Ins.: inserção. Total: repetições multiplicadas pela soma de manuseio e inserção.
+\end{center}
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c >{\RaggedRight\arraybackslash}p{5.9cm} >{\RaggedRight\arraybackslash}p{1.1cm} c c c c c@{}}
+    \caption{Operações e tempos estimados de montagem da versão aprimorada}\label{tab:dfma_tempos_aprimorado}\\
+    \toprule
+    \textbf{Nº} & \textbf{Operação} & \textbf{Mud.} & \textbf{Peças} & \textbf{Rep.} & \textbf{Man. (s)} & \textbf{Ins. (s)} & \textbf{Total (s)} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Nº} & \textbf{Operação} & \textbf{Mud.} & \textbf{Peças} & \textbf{Rep.} & \textbf{Man. (s)} & \textbf{Ins. (s)} & \textbf{Total (s)} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    \multicolumn{8}{@{}l}{\textit{Subconjunto do mecanismo}} \\
+    1 & Suporte (TG-113) no dispositivo de fixação & -- & 1 & 1 & 1,1 & 1,5 & 2,6 \\
+    2 & Embreagem (TG-222) no alojamento do suporte & -- & 1 & 1 & 1,5 & 2,0 & 3,5 \\
+    3 & Microatuador (TG-311) no suporte & -- & 1 & 1 & 1,8 & 2,0 & 3,8 \\
+    4 & Braço (TG-312) no eixo do microatuador, por pressão & M3 & 1 & 1 & 1,8 & 5,0 & 6,8 \\
+    5 & Adesivo no alojamento do braço & -- & 0 & 1 & -- & 6,0 & 6,0 \\
+    6 & Ímã único (TG-313) no braço & M1 & 1 & 1 & 3,0 & 2,5 & 5,5 \\
+    7 & Chave da garra (TG-512) no suporte & M8 & 1 & 1 & 1,9 & 2,0 & 3,9 \\
+    & \textit{Subtotal} & & 6 & & & & 32,1 \\
+    \midrule
+    \multicolumn{8}{@{}l}{\textit{Subconjunto da tampa}} \\
+    8 & Tampa (TG-112) no dispositivo, com a face externa para baixo & -- & 1 & 1 & 1,1 & 1,5 & 2,6 \\
+    9 & Guia de luz na tampa, por encaixe & M6 & 1 & 1 & 1,9 & 2,0 & 3,9 \\
+    & \textit{Subtotal} & & 2 & & & & 6,5 \\
+    \midrule
+    \multicolumn{8}{@{}l}{\textit{Montagem final}} \\
+    10 & Base (TG-111) no dispositivo & -- & 1 & 1 & 1,1 & 1,5 & 2,6 \\
+    11 & Bobina (TG-522) no fundo da base & -- & 1 & 1 & 1,9 & 2,5 & 4,4 \\
+    12 & Célula (TG-521) sobre a bobina & -- & 1 & 1 & 1,8 & 1,5 & 3,3 \\
+    13 & Placa (TG-511), já com o LED de três cores, sobre a célula & M6 & 1 & 1 & 1,8 & 2,5 & 4,3 \\
+    14 & Subconjunto do mecanismo na base & -- & 0 & 1 & 1,8 & 2,5 & 4,3 \\
+    15 & Conectores da bobina, da célula, do microatuador e da chave da garra na placa & M5, M6 e M8 & 0 & 4 & -- & 4,0 & 16,0 \\
+    16 & Subconjunto da tampa sobre a base, com as abas encaixadas & M4 & 0 & 1 & 1,8 & 2,5 & 4,3 \\
+    17 & Parafusos da tampa (TG-121) & M4 & 2 & 2 & 2,5 & 6,0 & 17,0 \\
+    18 & Mola de abertura (TG-213) no alojamento da garra & M7 & 1 & 1 & 3,0 & 1,5 & 4,5 \\
+    19 & Garra fundida (TG-211) nos mancais da tampa, por encaixe & M2 e M7 & 1 & 1 & 1,8 & 5,0 & 6,8 \\
+    & \textit{Subtotal} & & 8 & & & & 67,5 \\
+    \midrule
+    & \textbf{Total} & & \textbf{16} & & & & \textbf{106,1} \\
+\end{longtable}
+\endgroup
+\begin{center}
+    \footnotesize Fonte: Elaborado pelos autores (2026). Mud.: mudança. Rep.: repetições. Man.: manuseio. Ins.: inserção.
+\end{center}

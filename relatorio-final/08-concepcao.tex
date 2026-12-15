@@ -1,0 +1,501 @@
+\section{PROJETO CONCEITUAL}
+\label{sec:concepcao}
+
+Esta seção percorre o caminho entre os requisitos e a concepção do produto. Ela começa no primeiro esboço, passa pela descrição das funções, pela busca de princípios físicos e pela combinação deles em alternativas completas, e termina na escolha de uma concepção e no seu redesenho.
+
+\subsection{Representação inicial do produto}
+\label{subsec:desenho_inicial}
+\label{subsec:processo_uso}
+
+Com os requisitos definidos, a equipe fez um esquema à mão livre em três vistas (Figura~\ref{fig:esboco-mao-livre}).
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Esquema à mão livre da representação inicial do produto}
+    \includegraphics[width=\textwidth]{esboco/escaneado.pdf}
+    \label{fig:esboco-mao-livre}
+    \source{Elaborado pelos autores (2026).}
+\end{figure}
+
+O esboço mostra um dispositivo antifurto rígido, de 98~$\times$~82~$\times$~26~mm, preso à roupa da mesma maneira que as etiquetas usadas hoje. Na face superior ficam os três elementos com que o cliente interage: um código gráfico, um indicador luminoso e um botão. Ele já nasceu maior que uma etiqueta convencional porque precisa carregar bateria, controle e acionamento, ou seja, as funções que hoje cabem ao operador do caixa.
+
+A retenção funciona como uma embreagem de esferas, detalhada na Figura~\ref{fig:esboco-detalhe}. Três esferas de aço são comprimidas contra a haste por um copo cônico, e quanto maior a força aplicada para extraí-la, mais firme fica a retenção. Para liberar a haste, é preciso deslocar o carretel contra a mola que o sustenta. Nas etiquetas convencionais, quem faz isso é o destravador magnético do caixa; no dispositivo proposto, um atuador interno faria esse trabalho, movendo um cursor com rampa que empurra o carretel em 1,2\,mm.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Detalhe do mecanismo de liberação}
+    \includegraphics[width=0.8\textwidth]{esboco/escaneado-detalhe.pdf}
+    \label{fig:esboco-detalhe}
+    \source{Elaborado pelos autores (2026).}
+\end{figure}
+
+Esse desenho partiu de uma única solução, imaginada antes de a equipe descrever o que o produto precisa fazer. Para não ficar preso a ela, o grupo deixou o esboço de lado e recomeçou pelas funções.
+
+\subsection{Modelagem funcional}
+\label{subsec:funcional}
+\label{sec:modelagem_funcional}
+
+A modelagem descreve o produto sem mencionar princípios físicos. Cada função tem a forma de verbo e substantivo, e o modelo tem duas partes: a função total e o seu desdobramento em funções ligadas por fluxos de energia, material e sinal. Os sistemas que a Riachuelo já opera, como meio de pagamento, caixa, estoque e antifurto da saída, ficaram fora da fronteira e aparecem como origem ou destino de sinais.
+
+\subsubsection{Função total e fronteira do sistema}
+\label{sec:funcao_total}
+
+Para chegar à função total, a equipe listou as entradas e saídas do sistema, classificou cada uma por tipo de fluxo, definiu o estado em que entram e saem e destacou os fluxos principais. Dois fluxos principais atravessam o sistema. O de material leva a peça do estado livre ao estado liberado. O de sinal reúne a seleção da peça e a confirmação de pagamento em um vínculo entre ambas. A função total, \emph{conciliar peça e pagamento}, nomeia o ponto em que os dois fluxos se encontram: a peça só muda de estado quando o pagamento correspondente é confirmado (Figura~\ref{fig:funcao_total}).
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Diagrama de caixa preta do sistema, com as entradas e saídas de energia, material e sinal}
+    \includegraphics[width=\textwidth]{imagens/modelagem_funcional/modelagem_funcao_total.pdf}
+    \label{fig:funcao_total}
+    \source{Elaborado pelos autores (2026).}
+\end{figure}
+
+Antes de chegar a essa formulação, o grupo discutiu e descartou outras três, pelos motivos da Tabela~\ref{tab:funcoes_descartadas}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Formulações da função total consideradas pela equipe}
+    \label{tab:funcoes_descartadas}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{6.2cm}
+        >{\RaggedRight\arraybackslash}p{2.0cm}
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{Formulação} & \textbf{Decisão} & \textbf{Motivo} \\
+        \midrule
+        Transferir a posse da peça & Descartada & O termo posse tem conotação jurídica \\
+        Gerenciar a identidade, a proteção e a transferência de posse de uma peça de vestuário & Descartada & Enumera funções parciais em vez de resumi-las \\
+        Controlar a saída da peça & Descartada & Descreve o que o antifurto da loja já faz \\
+        Conciliar peça e pagamento & Adotada & Nomeia o ponto em que o fluxo de material e o de sinal se encontram \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+Também foi preciso decidir onde o sistema começa. Havia duas possibilidades: a decisão de compra, com a peça já retida, ou o início da retenção, com a peça livre. Adotou a segunda, para que a função total abrangesse identificar, reter e liberar a peça. Com essa escolha, a peça é o único material que cruza a fronteira, e o elemento que a retém pertence ao sistema, sem figurar como entrada.
+
+A energia de entrada ficou sem forma definida, porque sua natureza depende de princípios de solução ainda não escolhidos. A saída de energia corresponde à parcela dissipada. A equipe tratou os sinais como informação, sem referência ao meio de transmissão. A confirmação de pagamento pode vir do aplicativo ou do caixa, porque uma peça paga no caixa também precisa ser conciliada. O estorno ou cancelamento antes da saída e o comando da equipe cobrem três situações de exceção: pagamento negado, desistência depois do pagamento e falha do sistema.
+
+Duas decisões consideraram o que a loja já tem. A primeira é que o sistema não emite alarme, função que permanece com o antifurto já instalado na saída da loja; em contrapartida, precisa informar a esse antifurto o estado da peça conciliada, para que o alarme não dispare para quem pagou. A segunda é que a tentativa de remoção indevida ficou fora dos fluxos de entrada: a equipe a converteu em exigência sobre a manutenção da retenção, já quantificada na especificação E12 (Seção~\ref{sec:requisitos}).
+
+\subsubsection{Desdobramento em estrutura de funções}
+\label{sec:estrutura_funcoes}
+
+O desdobramento foi representado como estrutura de funções, que mostra os fluxos entre funções. Uma árvore de funções não representaria essas interações, e a conciliação depende delas. O desdobramento começou pelos processos que convertem os fluxos principais. O fluxo de material exigiu \emph{reter a peça} (F1) e \emph{liberar a peça} (F3); o fluxo de sinal exigiu \emph{vincular a peça ao pagamento} (F2), cuja saída controla F3. A Figura~\ref{fig:estrutura_funcoes} apresenta a estrutura resultante.
+
+\begin{landscape}
+\begin{figure}[p]
+    \centering
+    \caption{Estrutura de funções do sistema, com a classificação das funções em básicas, secundárias necessárias e acessórias}
+    \includegraphics[width=\linewidth]{imagens/modelagem_funcional/modelagem_estrutura_funcoes.pdf}
+    \label{fig:estrutura_funcoes}
+    \source{Elaborado pelos autores (2026).}
+\end{figure}
+\end{landscape}
+
+Em F1, a retenção começa sobre a peça livre (F1.1) e se mantém enquanto não houver autorização válida (F1.3). Resistir à remoção indevida e preservar a integridade da peça ficaram registrados como exigências de F1.3, sem formar funções próprias. F1.2 associa a retenção à identidade que a peça já traz, e F3.1 recebe essa associação para identificar qual retenção encerrar. A função F1.2 surgiu da escolha da fronteira, porque a peça entra no sistema sem vínculo com a retenção.
+
+Em F2, o sistema recebe a seleção da peça e a identidade do comprador (F2.1) e a confirmação de pagamento (F2.2), compara a peça com a transação (F2.3) e registra o vínculo (F2.4). F2.5 desfaz o vínculo quando há estorno ou cancelamento antes da saída, e a comparação volta a indicar peça não conciliada.
+
+Em F3, a autorização de liberação chega de F2.3 ou do comando da equipe (F3.1) e aciona três funções: encerrar a retenção (F3.2), indicar a liberação ao comprador (F3.3) e informar o estado da peça ao antifurto existente (F3.4). F3.4 permanece condicional: só será necessária se esse antifurto continuar a detectar a peça depois da liberação, ponto ainda a confirmar com a Riachuelo. A equipe já havia decidido indicar a liberação por sinal luminoso; registrou essa decisão como restrição para a busca de princípios de solução e manteve no modelo apenas a função F3.3. A função auxiliar F0 supre energia às funções que iniciam e encerram a retenção.
+
+A equipe conferiu ainda a compatibilidade entre funções vizinhas: a peça retida que sai de F1.3 é a entrada de F3.2, e o vínculo confirmado que sai de F2.3 é a entrada de F3.1.
+
+\subsubsection{Classificação das funções}
+\label{sec:classificacao_funcoes}
+
+As funções foram classificadas segundo a Análise do Valor, para orientar as etapas seguintes. As básicas justificam a existência do produto, as secundárias necessárias viabilizam as básicas, as acessórias agregam valor sem condicionar o funcionamento e as de estima dizem respeito à percepção de quem usa. A Tabela~\ref{tab:classificacao_funcoes} mostra o resultado.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Classificação das funções do sistema}
+    \label{tab:classificacao_funcoes}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{2.6cm}
+        >{\centering\arraybackslash}p{1.1cm}
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{Classe} & \textbf{Total} & \textbf{Funções} \\
+        \midrule
+        Básicas & 3 & F1 reter a peça; F2 vincular a peça ao pagamento; F3 liberar a peça \\
+        Secundárias necessárias & 13 & F0 suprir energia; F1.1 iniciar a retenção; F1.2 associar a retenção à identidade da peça; F1.3 manter a retenção; F2.1 receber a seleção e o comprador; F2.2 receber a confirmação de pagamento; F2.3 comparar a peça com a transação; F2.4 registrar o vínculo; F2.5 desfazer o vínculo; F3.1 receber a autorização de liberação; F3.2 encerrar a retenção; F3.3 indicar a liberação ao comprador; F3.4 informar o estado da peça ao antifurto existente \\
+        Acessórias & 5 & A1 registrar o manuseio da peça; A2 localizar a peça no salão; A3 indicar a pendência ao comprador; A4 atualizar o estado da peça no estoque; A5 informar exceções à equipe \\
+        De estima & 4 & Evitar o constrangimento na saída; legitimar a compra perante terceiros; transmitir autonomia ao comprador; preservar a aparência da peça durante a prova \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+As acessórias aproveitam estados que a estrutura já produz, e a conciliação acontece sem elas. As de estima não aparecem na estrutura, que representa apenas fluxos. Elas vieram da pesquisa: evitar o constrangimento e legitimar a compra respondem aos 76\% da amostra que não endossaram a saída sem checagem. Preservar a aparência da peça entrou depois como critério na escolha da concepção, e as demais orientaram o indicador luminoso.
+
+\subsection{Levantamento de princípios de solução}
+\label{subsec:principios}
+\label{sec:aproveitamento_tecnico}
+
+Com as funções definidas, a pergunta passou a ser de quantas maneiras cada uma poderia ser cumprida. Para respondê-la, cada proposta foi decomposta em dois níveis. O efeito físico explica por que a função pode ser cumprida, como o travamento por cunha, e o portador é o sistema concreto que aplica esse efeito, como um pino com embreagem de esferas. A cada portador foi associado um produto em que ele já funciona, na mesma função ou numa parecida.
+
+\subsubsection{Galeria de ideias}
+\label{subsec:aprov_galeria}
+
+A geração de ideias foi feita pela técnica da galeria, num quadro do Miro \cite{grupo42026galeria}. Cada integrante propôs soluções por conta própria, e depois a equipe analisou o conjunto. O quadro tem uma parede, aqui chamada de painel, para cada uma das 18 funções secundárias necessárias e acessórias da estrutura de funções. Os painéis seguem a estrutura: uma fileira para os desdobramentos de \emph{reter a peça} (F1.1 a F1.3), outra para os de \emph{vincular a peça ao pagamento} (F2.1 a F2.5), outra para os de \emph{liberar a peça} (F3.1 a F3.4), uma para as funções acessórias (A1 a A5) e um painel para a função auxiliar F0. Uma ferramenta de inteligência artificial também foi consultada para ampliar o repertório de princípios. O quadro faz o papel da parede da galeria: as propostas, em texto e com um pictograma, ficam fixadas por função, e a análise da equipe aparece nos rótulos de avaliação, nas revisões e nas notas assinadas.
+
+Cada painel abre com os fluxos de entrada e saída da função, coerentes com a estrutura de funções (em F1.1, ``Entra: peça livre. Sai: peça retida''), e as propostas respondem a essa transformação. Ao lado da função ficam os cartões de efeito físico, cada um com o nome do efeito, uma frase que explica o fenômeno e um pictograma. Abaixo de cada efeito ficam os cartões de portador. O cartão de portador tem campos fixos: \emph{Como}, que descreve os elementos do sistema e as relações entre eles; \emph{Ref.}, a referência de produto; \emph{Revisão}, o julgamento da equipe; e, quando o uso tem restrição, \emph{Condição}. A Figura~\ref{fig:aprov_painel} reproduz parte do painel F1.1.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Recorte do painel F1.1 (\emph{iniciar a retenção da peça}) do quadro da Galeria, com dois efeitos físicos, quatro portadores avaliados e duas notas da equipe}
+    \includegraphics[width=\textwidth]{imagens/aproveitamento_tecnico/painel_galeria.png}
+    \label{fig:aprov_painel}
+    \source{Elaborado pelos autores (2026), a partir do quadro da Galeria no Miro. Textos, cores e ligações reproduzidos do quadro; as notas foram aproximadas dos cartões.}
+\end{figure}
+
+No recorte, o efeito E1, travamento por cunha, recebeu dois portadores consistentes: o pino com embreagem de esferas, tirado das etiquetas rígidas antifurto, e a garra com came excêntrico, tirada do mordedor de cabo de veleiros. A garra retém sem perfurar o tecido, vantagem destacada numa das notas, e recebeu o rótulo explorar. Em E2, a pinça de mola ficou a aprofundar, com a proposta de combiná-la a uma trava de F1.3, e o clipe de lâmina terminou como problema, porque qualquer pessoa o solta. Em E3, fora do recorte, os dois arranjos de ímãs dependem de ensaio: o par de ímãs perde a segurança diante de um ímã externo mais forte.
+
+Na análise em grupo, a equipe julgou cada portador frente à função: \emph{consistente}, quando cumpre a função e tem referência conhecida; \emph{aprofundar}, quando é plausível, mas falta dado, teste ou confirmação; e \emph{problema}, quando apresenta falha técnica ou conceitual. Um quarto rótulo, \emph{explorar}, marcou as ideias que seguem para os princípios de solução e pode acompanhar um cartão consistente ou um cartão a aprofundar. Os cartões com problema permanecem no quadro, e o campo \emph{Revisão} guarda o motivo de cada descarte.
+
+Durante a análise, a equipe reformulou três portadores: a pinça de mola de F1.1 passou a depender de uma trava de F1.3; o atuador piezoelétrico de F3.2, de curso curto demais para soltar um trinco, virou candidato a gatilho da mola pré-tensionada; e o corpo de polímero rígido de F1.3 passou a valer como especificação-meta, porque a resistência do material se aplica a qualquer portador e, como anotou a equipe: ``vai para as especificações''. Revisões e notas apontam ainda dependências entre funções que a combinação na matriz morfológica terá de respeitar. O pino de dentes flexíveis de F1.1 só funciona com um par definido em F3.2, e os registros irreversíveis de F2.4, a marcação a laser e o papel térmico, não têm par em F2.5, que precisa desfazer o vínculo no estorno. Por fim, a equipe conferiu as propostas contra a decisão, registrada na modelagem funcional, de indicar a liberação por luz: nas revisões da tinta eletrônica e do filme eletrocrômico de F3.3, a equipe registrou o conflito, porque esses portadores não emitem luz.
+
+O levantamento reuniu 101 efeitos físicos e 126 portadores nas 18 funções secundárias e acessórias (Tabela~\ref{tab:aprov_galeria}). Dos portadores, 49 foram considerados consistentes, 60 ficaram a aprofundar e 17 foram descartados. O painel que informa o estado da peça ao antifurto da saída foi o único sem nenhum portador consistente, porque quase todos dependem da tecnologia do portal, que a Riachuelo ainda não informou.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Efeitos físicos e portadores por painel da Galeria, com a avaliação dos portadores}
+    \label{tab:aprov_galeria}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{1.0cm}
+        >{\RaggedRight\arraybackslash}X
+        c c c c c c@{}}
+        \toprule
+        \textbf{Painel} & \textbf{Função} & \textbf{Efeitos} & \textbf{Portadores} & \textbf{Consist.} & \textbf{Aprof.} & \textbf{Probl.} & \textbf{Explorar} \\
+        \midrule
+        F1.1 & Iniciar a retenção da peça & 7 & 11 & 3 & 5 & 3 & 2 \\
+        F1.2 & Associar a retenção à identidade da peça & 4 & 8 & 4 & 3 & 1 & 0 \\
+        F1.3 & Manter a retenção & 7 & 10 & 5 & 4 & 1 & 2 \\
+        F2.1 & Receber a seleção e o comprador & 9 & 10 & 2 & 5 & 3 & 3 \\
+        F2.2 & Receber a confirmação de pagamento & 4 & 6 & 3 & 3 & 0 & 2 \\
+        F2.3 & Comparar a peça com a transação & 2 & 4 & 2 & 2 & 0 & 1 \\
+        F2.4 & Registrar o vínculo & 6 & 7 & 4 & 2 & 1 & 1 \\
+        F2.5 & Desfazer o vínculo & 3 & 5 & 2 & 3 & 0 & 0 \\
+        F3.1 & Receber a autorização de liberação & 6 & 6 & 3 & 3 & 0 & 2 \\
+        F3.2 & Encerrar a retenção & 10 & 11 & 4 & 3 & 4 & 3 \\
+        F3.3 & Indicar a liberação ao comprador & 8 & 10 & 3 & 5 & 2 & 2 \\
+        F3.4 & Informar o estado da peça ao antifurto existente & 5 & 5 & 0 & 4 & 1 & 2 \\
+        F0 & Suprir energia & 9 & 10 & 3 & 6 & 1 & 3 \\
+        \midrule
+        A1 & Registrar o manuseio da peça & 5 & 5 & 2 & 3 & 0 & 2 \\
+        A2 & Localizar a peça no salão & 5 & 6 & 1 & 5 & 0 & 0 \\
+        A3 & Indicar a pendência ao comprador & 4 & 4 & 3 & 1 & 0 & 1 \\
+        A4 & Atualizar o estado da peça no estoque & 3 & 3 & 2 & 1 & 0 & 1 \\
+        A5 & Informar exceções à equipe & 4 & 5 & 3 & 2 & 0 & 0 \\
+        \midrule
+        \multicolumn{2}{@{}l}{\textbf{Total}} & \textbf{101} & \textbf{126} & \textbf{49} & \textbf{60} & \textbf{17} & \textbf{27} \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026), a partir do quadro da Galeria no Miro.}
+\end{table}
+
+As 27 ideias marcadas para explorar são o principal resultado da galeria (Tabela~\ref{tab:aprov_explorar}). Dez entraram na matriz morfológica, dez pertencem a funções que ficaram fora dela e sete, baseadas em princípios ainda distantes do mercado, foram guardadas para estudo futuro.
+
+\begin{table}[p]
+    \centering
+    \caption{Ideias marcadas para explorar, com o efeito físico e a referência de origem}
+    \label{tab:aprov_explorar}
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{0.9cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}p{3.5cm}
+        >{\RaggedRight\arraybackslash}p{4.0cm}
+        >{\RaggedRight\arraybackslash}p{1.5cm}@{}}
+        \toprule
+        \textbf{Painel} & \textbf{Portador} & \textbf{Efeito físico} & \textbf{Referência} & \textbf{Avaliação} \\
+        \midrule
+        F1.1 & Garra com came excêntrico & Travamento por cunha & Mordedor de cabo de veleiros & consistente \\
+        F1.1 & Par de ímãs com o tecido entre as faces & Atração magnética & Fecho magnético de bolsa & aprofundar \\
+        F1.3 & Placa eletroadesiva com eletrodos intercalados & Eletroadesão & Garras eletroadesivas de robótica & aprofundar \\
+        F1.3 & Trava com fluido magnetorreológico & Variação de viscosidade em fluido magnetorreológico & Embreagens e amortecedores magnetorreológicos & aprofundar \\
+        F2.1 & Código 2D gravado no dispositivo & Reflexão difusa e absorção de luz & Pagamento por QR; autoatendimento por leitura no celular & consistente \\
+        F2.1 & LED que pisca um código lido pela câmera & Eletroluminescência modulada & Pareamento de dispositivos por luz piscante & aprofundar \\
+        F2.1 & Toque físico do celular no dispositivo & Correlação de aceleração & Troca de contatos por toque entre celulares & aprofundar \\
+        F2.2 & \textit{Smartphone} do comprador como retransmissor & Propagação de radiofrequência em rede sem fio & Fechaduras inteligentes que recebem a chave pelo celular & consistente \\
+        F2.2 & \textit{Token} assinado entregue por toque ao dispositivo & Acoplamento indutivo (NFC) & Chaves digitais de quarto de hotel & aprofundar \\
+        F2.3 & Trava de combinação com discos numerados & Interferência geométrica seletiva & Cadeado de mala; cofre de hotel & aprofundar \\
+        F2.4 & Chave biestável no dispositivo & Biestabilidade mecânica & Indicador mecânico de estado em disjuntores & aprofundar \\
+        F3.1 & Bobina receptora no dispositivo & Acoplamento indutivo & Pagamento por aproximação & consistente \\
+        F3.1 & Comunicação intracorporal da mão ao dispositivo & Acoplamento capacitivo pelo corpo & Pesquisa em redes de área corporal & aprofundar \\
+        F3.2 & Ímã eletropermanente & Comutação de fluxo magnético em ímã eletropermanente & Garras magnéticas de robótica & aprofundar \\
+        F3.2 & Mola de torção com gatilho & Energia potencial elástica liberada & Fechadura de cofre com mola armada & consistente \\
+        F3.2 & Botão de desengate com pino de segurança & Energia muscular com movimento bloqueado & Fivela de cinto de segurança com trava & consistente \\
+        F3.3 & Conjunto de LEDs em anel & Eletroluminescência em junção semicondutora & Anel luminoso de assistentes de voz & consistente \\
+        F3.3 & Guia de luz de polímero transparente & Reflexão interna total & Indicadores de painel automotivo & consistente \\
+        F3.4 & Interface de rede com o controlador do portal & Propagação guiada em rede & Integração de portais RFID com sistemas de venda & aprofundar \\
+        F3.4 & Chip RFID da peça com campo de estado regravável & Retroespalhamento com estado regravável & Bit de vigilância em etiquetas RFID de varejo & aprofundar \\
+        F0 & Bobina receptora com estação transmissora & Indução mútua & Carregadores sem fio de celular & consistente \\
+        F0 & Gerador eletromagnético acionado pelo gesto & Indução de Faraday por movimento & Interruptores sem fio e sem bateria & aprofundar \\
+        F0 & Arara com trilho energizado & Condução elétrica por contato com a arara & Trilhos eletrificados de iluminação & aprofundar \\
+        A1 & Antenas fixas no salão registram as leituras & Atenuação e reflexão de radiofrequência & Inventário RFID contínuo & consistente \\
+        A1 & Arara com célula de carga & Deformação elástica medida por extensômetro & Prateleiras com balança no varejo & aprofundar \\
+        A3 & Notificação na tela do celular do comprador & Emissão de luz pela tela do celular & Notificações de \textit{apps} de pagamento & consistente \\
+        A4 & Leitores na saída da loja & Retroespalhamento de radiofrequência & Portais RFID de saída & consistente \\
+        \bottomrule
+    \end{tabularx}
+    \footnotesize
+    \source{Elaborado pelos autores (2026), a partir do quadro da Galeria no Miro.}
+\end{table}
+
+\subsubsection{Linhas de similaridade e aproveitamento técnico}
+\label{subsec:aprov_linhas}
+
+A maior parte das referências dos portadores veio de seis linhas de similaridade, isto é, grupos de produtos que cumprem uma função parecida com alguma função do sistema (Tabela~\ref{tab:aprov_linhas}). A linha mais próxima é a do antifurto de varejo, de onde saíram o pino com embreagem de esferas e o destravador magnético. As demais contribuíram em funções específicas: as fechaduras e os cofres na liberação, o setor automotivo na retenção sob carga e na indicação luminosa, a robótica nos portadores que não perfuram o tecido, os sistemas de pagamento e de RFID no vínculo entre a peça e a transação, e os eletrônicos de consumo na energia.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Linhas de similaridade das referências da Galeria}
+    \label{tab:aprov_linhas}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{3.0cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{Linha de similaridade} & \textbf{Produtos de referência} & \textbf{Funções em que contribuiu} \\
+        \midrule
+        Antifurto de varejo & Etiqueta rígida de pino, laço de cabo, destravador magnético do caixa, desativadores de etiqueta & Iniciar e manter a retenção; receber a autorização de liberação; informar o estado ao antifurto existente \\
+        Fechaduras, cofres e cadeados & Fechadura de trinco, fechadura elétrica, armário inteligente, fechadura de hotel, cofre com mola armada, cadeado de combinação & Manter e encerrar a retenção; receber a confirmação de pagamento e a autorização \\
+        Automotivo e náutico & Retrator e fivela do cinto de segurança, rebite de painel, indicadores de painel, mordedor de cabo de veleiros & Iniciar, manter e encerrar a retenção; indicar a liberação \\
+        Robótica e atuadores & Garras eletroadesivas e magnéticas, embreagens magnetorreológicas, atuadores de liga com memória de forma & Manter e encerrar a retenção \\
+        Pagamento e RFID no varejo & Pagamento por QR e por aproximação, estações de codificação de etiquetas, inventário RFID por zona, portais de saída & Receber a seleção e o pagamento; associar a retenção à identidade; registrar o manuseio, localizar a peça e atualizar o estoque \\
+        Eletrônicos de consumo & Carregador sem fio, bateria de celular, luz de estado, anel luminoso de assistentes de voz, etiqueta eletrônica de preço & Suprir energia; indicar a liberação e a pendência \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026), a partir do quadro da Galeria no Miro.}
+\end{table}
+
+A equipe também olhou de novo para as soluções concorrentes da Seção~\ref{sec:concorrencia} e registrou o que aproveitar de cada uma (Tabela~\ref{tab:aprov_benchmark}). A lição mais útil veio da etiqueta oculta no rótulo, cuja proteção foi contornada nos testes por não ter retenção física.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Ideias e lições aproveitadas das soluções do benchmarking}
+    \label{tab:aprov_benchmark}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{3.6cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}p{3.6cm}@{}}
+        \toprule
+        \textbf{Solução do benchmarking} & \textbf{O que a equipe aproveita} & \textbf{Função atendida} \\
+        \midrule
+        a) Etiqueta rígida e caixa & O pino com embreagem de esferas e o destravador como via de liberação da equipe & Iniciar a retenção; receber a autorização de liberação \\
+        b) Self-checkout por código de barras & A remoção da etiqueta feita pelo próprio cliente, sem operador & Encerrar a retenção \\
+        c) Self-checkout por RFID & A desativação do alarme ligada ao pagamento, pela etiqueta RFID da peça & Informar o estado ao antifurto existente \\
+        d) RFID oculta no rótulo & A lição de que a proteção sem retenção física foi contornada nos testes & Manter a retenção \\
+        e) \textit{Scan \& go} & A leitura do código pelo celular e o pagamento no salão & Receber a seleção e o comprador \\
+        f) Etiqueta inteligente por Bluetooth & O comando de liberação entregue pelo celular aproximado da etiqueta & Receber a autorização de liberação \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026), a partir da Tabela~\ref{tab:comparativo-solucoes}.}
+\end{table}
+
+A solução f), da Zliide, é a que cumpre a função total mais próxima da proposta. Fora do quadro do estudo de diferenciação, a equipe encontrou outras duas soluções para a mesma função. A rapitag, da Alemanha, seguia o princípio da Zliide: enviava uma chave digital do celular à etiqueta por Bluetooth e fez um piloto em seis lojas em 2024 \cite{eurocis2024rapitag}; a empresa entrou em insolvência em 2025 \cite{insolvenzradar2025rapitag}. A Paytag, de Israel, adota outro princípio: o pagamento ocorre no aplicativo, e a peça é levada a uma estação que solta a etiqueta \cite{calcalist2026paytag}. Nenhuma das três descreve, nas fontes consultadas, o mecanismo interno de liberação, de modo que as referências para encerrar a retenção continuaram vindo das fechaduras e dos cofres.
+
+As patentes serviram de segunda fonte. A Sensormatic protege nos Estados Unidos, até 2035, uma etiqueta que se destaca sozinha ao receber um comando sem fio \cite{googlepatents2018us10121339}. A Samsung Eletrônica da Amazônia descreve um método em que o servidor entrega ao aplicativo, depois do pagamento, a chave que desativa o alarme da etiqueta \cite{googlepatents2020us10586228}. Uma patente mais antiga de etiqueta rígida, já expirada, informa força de arrancamento de 356 a 556\,N \cite{googlepatents2006us7148805}. Esse valor serve de dado para a especificação de força de retenção (E12), que prevê igualar a etiqueta comercial.  A consulta foi feita no Google Patents, e a busca na base do Instituto Nacional da Propriedade Industrial (INPI) ainda precisa ser feita.
+
+\subsubsection{Princípios preferidos e princípios descartados}
+\label{subsec:aprov_sintese}
+
+Ao fim da análise, a equipe reuniu o princípio mais promissor de cada função (Tabela~\ref{tab:aprov_sintese}). A tabela registra o ponto de partida da combinação e não uma escolha definitiva.
+
+\begin{table}[p]
+    \centering
+    \caption{Princípio preferido por função, com a referência de origem e o motivo}
+    \label{tab:aprov_sintese}
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{2.9cm}
+        >{\RaggedRight\arraybackslash}p{3.6cm}
+        >{\RaggedRight\arraybackslash}p{3.2cm}
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{Função} & \textbf{Princípio preferido} & \textbf{Referência de origem} & \textbf{Motivo} \\
+        \midrule
+        Iniciar a retenção da peça & Pino com embreagem de esferas; garra com came excêntrico como alternativa & Etiqueta rígida antifurto; mordedor de cabo de veleiros & O pino é o princípio consolidado. A garra retém sem perfurar e depende de ensaio de segurança \\
+        Associar a retenção à identidade da peça & Estação de pareamento com antena de campo próximo & Estações de codificação e antenas de bancada com RFID & Usa a etiqueta que a peça já tem. Acrescenta tempo ao recebimento \\
+        Manter a retenção & Trinco com lingueta e mola, ou came de bloqueio com batente & Fechadura de trinco; retrator do cinto de segurança & Bloqueia sob carga sem gastar energia \\
+        Receber a seleção e o comprador & Código 2D gravado no dispositivo & Pagamento por QR & Custo quase nulo na peça e hábito já difundido \\
+        Receber a confirmação de pagamento & Celular do comprador como retransmissor & Fechaduras inteligentes que recebem a chave pelo celular & Dispensa rede no dispositivo \\
+        Comparar a peça com a transação & Comparação no servidor & Autorização de pagamento em servidor & Padrão do mercado. Depende de conexão no momento da compra \\
+        Registrar o vínculo & Registro central no servidor, com cópia na memória do dispositivo & Banco de dados de vendas; fechaduras eletrônicas & Mantém o histórico e funciona sem rede até a sincronização \\
+        Desfazer o vínculo & Vínculo marcado como cancelado no registro central & Estorno em sistemas de pagamento & Preserva o histórico para auditoria \\
+        Receber a autorização de liberação & Bobina receptora acionada pelo toque do celular & Pagamento por aproximação & O toque prova que o comprador está junto da peça \\
+        Encerrar a retenção & Mola de torção com gatilho, ou botão de desengate com pino de segurança & Cofre com mola armada; fivela do cinto de segurança & A mola ou o gesto do comprador fornece a força, e o atuador só solta um gatilho \\
+        Indicar a liberação ao comprador & Conjunto de LEDs em anel com guia de luz & Anel luminoso de assistentes de voz; painel automotivo & Visível para terceiros, o que ajuda a legitimar a saída \\
+        Informar o estado da peça ao antifurto existente & Interface de rede com o portal, ou campo de estado no chip RFID da peça & Integração de portais RFID com sistemas de venda & Não exige peça nova no dispositivo. Depende do tipo de portal da loja \\
+        Suprir energia & Célula recarregável com recarga por indução & Bateria de celular; carregador sem fio & Recarga sem contato elétrico na rotina da loja \\
+        \midrule
+        Registrar o manuseio da peça & Leituras das antenas fixas do salão & Inventário RFID contínuo & Dispensa sensor no dispositivo \\
+        Localizar a peça no salão & Leitores fixos por zona & Inventário RFID por zona & A resolução de zona basta para a reposição \\
+        Indicar a pendência ao comprador & LED com padrão de pulso e aviso no celular & Luz de estado de roteadores; notificações de pagamento & O pulso não depende de cor, e o celular explica o motivo \\
+        Atualizar o estado da peça no estoque & Leitores na saída da loja & Portais RFID de saída & Usa a infraestrutura que a loja já tem \\
+        Informar exceções à equipe & LED no dispositivo e tela no terminal da equipe & Luz de estado; painéis de pedidos & A luz mostra a peça exata, e a tela mostra o motivo \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026), a partir do quadro da Galeria no Miro.}
+\end{table}
+
+Três resultados mudaram o desenho inicial da Seção~\ref{subsec:desenho_inicial}. Na retenção, o pino com embreagem de esferas permaneceu como base, e a garra com came excêntrico seguiu para a matriz morfológica como alternativa sem perfuração do tecido. Na liberação, a mola com gatilho e o botão com pino de segurança reduzem o trabalho do atuador, que no desenho inicial deslocava o carretel e passou a soltar apenas um gatilho. Na energia, a recarga por indução entrou como princípio preferido: o desenho inicial previa a bateria, mas não definia como ela seria recarregada.
+
+Os 17 portadores avaliados como problema foram descartados por cinco motivos. O elo fusível, o fio sacrificial, a cápsula química e a cinta dentada servem a um único uso e contrariam o reuso do dispositivo. O clipe de lâmina e o fecho de ganchos e laços podem ser abertos por qualquer pessoa. O botão, o eletrodo capacitivo e a busca visual não identificam o comprador ou a unidade da peça. O atuador de cera, o atuador piezoelétrico, a ventosa e o gerador termoelétrico não entregam o tempo de resposta, o curso, a vedação ou a potência que a função pede. Os demais conflitam com a operação da loja: os contatos de mola exigiriam trocar a etiqueta atual, a marcação a laser impede o estorno, a sacola blindada serviria também a quem furta e o foco de luz do teto expõe o cliente.
+
+\subsection{Matriz morfológica}
+\label{subsec:reform_matriz}
+
+A matriz morfológica organiza as funções nas linhas e os princípios de solução nas colunas, e cada combinação de um princípio por linha forma uma alternativa de concepção. Para manter a matriz legível, a equipe levou a ela as sete funções que definem a forma do dispositivo e para as quais a galeria apontou mais de um princípio viável (Figura~\ref{fig:reform_matriz}).
+
+\begin{figure}[p]
+    \centering
+    \caption{Matriz morfológica das sete funções com mais de um princípio de solução viável. Os números indicam as células usadas pelas alternativas 1, 2 e 3}
+    \includegraphics[width=0.88\textwidth]{imagens/reformulacao_desenhos/matriz_morfologica.png}
+    \label{fig:reform_matriz}
+    \source{Elaborado pelos autores (2026), a partir dos cartões da Galeria. Figura gerada com apoio de ferramenta de IA.}
+\end{figure}
+
+As outras onze funções ficaram fora por dois motivos. Algumas, como comparar a peça com a transação e registrar o vínculo, dependem de onde são executadas, se no dispositivo, na loja ou no servidor, e essa decisão não altera a forma do produto. Outras, como informar o estado da peça ao antifurto da saída, dependem de informações que a Riachuelo ainda não forneceu. Nelas, a equipe adotou em todas as alternativas o princípio da Tabela~\ref{tab:aprov_sintese}.
+
+Cada linha reúne quatro princípios, identificados pelo código do cartão de origem. Dos 28 princípios, 22 foram avaliados como consistentes na Galeria e seis ficaram a aprofundar, dois deles marcados para explorar. Nenhum portador avaliado como problema entrou na matriz. Os princípios de uma mesma linha estão no mesmo nível de generalidade, e nenhum deles fixa material ou dimensão.
+
+As dependências registradas na Galeria restringem as combinações. A mola com gatilho e o botão com pino de segurança pedem um atuador pequeno, o que os torna compatíveis com a célula de menor capacidade. O solenoide e o micromotor consomem mais em cada acionamento e pedem a célula recarregável ou o supercapacitor. O destravador magnético e a chave mecânica dependem de um funcionário, e por isso servem como via de liberação da equipe, combinada com um dos outros dois princípios da linha.
+
+\subsection{Alternativas de concepção}
+\label{subsec:reform_alternativas}
+
+A equipe formou três alternativas de concepção, cada uma com um princípio por linha da matriz (Tabela~\ref{tab:reform_alternativas}). Os números na Figura~\ref{fig:reform_matriz} indicam as células que cada alternativa usa. As três partiram de orientações diferentes, para que a comparação cobrisse soluções de fato distintas.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Alternativas de concepção formadas na matriz morfológica}
+    \label{tab:reform_alternativas}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{3.3cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{Função} & \textbf{Alternativa 1} & \textbf{Alternativa 2} & \textbf{Alternativa 3} \\
+        \midrule
+        Iniciar a retenção da peça & Pino com embreagem de esferas & Pino com embreagem de esferas & Garra com came excêntrico \\
+        Manter a retenção & Trinco com lingueta e mola & Came de bloqueio com batente & Mordentes de área ampla com face macia \\
+        Receber a seleção e o comprador & Código 2D gravado no dispositivo & Código 2D gravado no dispositivo & Etiqueta NFC passiva no dispositivo \\
+        Receber a autorização de liberação & Receptor de radiofrequência de baixo consumo & Bobina receptora no dispositivo & Bobina receptora no dispositivo \\
+        Encerrar a retenção & Solenoide que recolhe o trinco & Mola de torção com gatilho & Botão de desengate com pino de segurança \\
+        Indicar a liberação ao comprador & LED indicador com difusor & Conjunto de LEDs em anel & Guia de luz de polímero transparente \\
+        Suprir energia & Célula recarregável, com recarga por contato & Célula recarregada por bobina receptora, com estação transmissora & Célula primária \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+A alternativa 1 é a mais próxima do desenho inicial. O pino com embreagem de esferas prende a peça, um solenoide faz toda a força de liberação, e o dispositivo recebe a autorização por radiofrequência, sem que o comprador precise encostar o celular. Ela muda pouco em relação ao que a equipe já tinha desenhado. Em contrapartida, o solenoide consome mais em cada acionamento, e a escuta por rádio gasta energia também em espera, como as revisões da Galeria registraram.
+
+A alternativa 2 reúne os princípios que as notas da Galeria apontaram como de baixo consumo. A mola de torção guarda a energia de abertura, e o atuador só solta o gatilho. O dispositivo recebe a autorização pelo toque do celular, o que dispensa a escuta contínua e prova que o comprador está junto da peça. A recarga ocorre por indução, numa estação da loja. O anel de LEDs torna a liberação visível para terceiros. A mola precisa ser armada de novo a cada reuso, no momento em que o dispositivo é preso a outra peça.
+
+A alternativa 3 dispensa a perfuração do tecido. A garra com came excêntrico e os mordentes de face macia prendem a peça por aperto, e o comprador fornece a força de abertura ao apertar o botão, que só se move depois que um pino de segurança é retirado. A identificação e a autorização ocorrem pelo mesmo toque do celular, e a célula primária é trocada no fim da vida útil. É a alternativa de menor consumo e a de maior incerteza: a retenção por aperto ainda depende de ensaio de segurança, e a célula primária exige troca.
+
+Nas três alternativas, o destravador magnético ou a chave mecânica permanece como via de liberação da equipe, para os casos em que o celular do comprador falhar. As onze funções fora da matriz usam os mesmos princípios nas três.
+
+\subsection{Avaliação e seleção da concepção}
+\label{subsec:reform_escolha}
+
+As alternativas foram comparadas por seis critérios, cada um com um peso, e receberam notas de 1 (pior) a 5 (melhor). A nota final é a soma das notas multiplicadas pelos pesos (Tabela~\ref{tab:reform_decisao}).
+
+Os critérios vieram das etapas anteriores. A segurança da retenção, o tamanho e a massa e o reuso são qualificadores no estudo de diferenciação (Seção~\ref{sec:estudo_diferenciacao}). A facilidade de uso corresponde aos requisitos de clareza do fluxo e de conclusão da compra sem funcionário (Tabela~\ref{tab:requisitos}). O consumo de energia decorre das revisões da Galeria, e a preservação da peça é uma das funções de estima da modelagem funcional. A segurança da retenção recebeu o maior peso porque, sem ela, o dispositivo deixa de cumprir a função antifurto.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Matriz de decisão das alternativas de concepção}
+    \label{tab:reform_decisao}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{3.1cm}
+        c c c c
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{Critério} & \textbf{Peso} & \textbf{Alt. 1} & \textbf{Alt. 2} & \textbf{Alt. 3} & \textbf{Justificativa das notas} \\
+        \midrule
+        Segurança da retenção & 25\% & 5 & 5 & 2 & O pino com embreagem de esferas é o princípio consolidado. A garra por aperto depende de ensaio de segurança \\
+        Consumo de energia & 20\% & 2 & 4 & 5 & O solenoide e a escuta por rádio consomem mais. Na alternativa 2, a mola fornece a força. Na 3, o comprador a fornece \\
+        Tamanho e massa & 15\% & 2 & 3 & 3 & O solenoide pede célula maior. A alternativa 2 leva a bobina de recarga, e a 3, os mordentes de área ampla \\
+        Facilidade de uso pelo comprador & 15\% & 5 & 4 & 3 & Na alternativa 1, a peça é liberada sem novo gesto. Na 2, o comprador encosta o celular. Na 3, encosta o celular e aperta o botão \\
+        Facilidade de reuso na loja & 15\% & 3 & 4 & 2 & A indução recarrega sem contato, mas a mola precisa ser armada a cada reuso. A célula primária exige troca \\
+        Preservação da peça & 10\% & 3 & 3 & 5 & As alternativas 1 e 2 perfuram o tecido. A 3 prende sem furo e com face macia \\
+        \midrule
+        Nota final & 100\% & 3,45 & 4,00 & 3,20 & \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+A alternativa 2 obteve a maior nota, 4,00. Ela superou a alternativa 1 no consumo de energia, no tamanho e no reuso, e empatou com ela na segurança, porque as duas usam o pino com embreagem de esferas. A alternativa 1 teve a melhor nota em facilidade de uso, e a equipe aceitou a perda nesse critério: o toque do celular acrescenta um gesto, mas dispensa a escuta contínua por rádio e prova que o comprador está junto da peça. A alternativa 3 ficou em último lugar por causa da segurança da retenção, embora tenha as melhores notas em consumo e em preservação da peça.
+
+As notas são avaliações da equipe a partir das revisões da Galeria e das referências de cada princípio. Nenhuma alternativa foi construída ou ensaiada. O resultado se mantém quando o peso da preservação da peça é dobrado, caso em que a alternativa 2 continua à frente. Ele muda se a garra com came excêntrico alcançar, em ensaio, a mesma segurança do pino: nesse caso a alternativa 3 chegaria a 3,95 e praticamente empataria com a alternativa 2. Por isso, o ensaio de retenção da garra ficou registrado como verificação para a etapa do protótipo.
+
+\subsection{Arquitetura da concepção selecionada}
+\label{subsec:reform_desenho}
+\label{sec:reformulacao_desenhos}
+
+Com a alternativa escolhida, a equipe redesenhou o dispositivo (Figura~\ref{fig:reform_desenho}). Os doze elementos numerados formam cinco subsistemas: retenção (1 a 4), liberação (5 e 6), identificação e autorização (7 e 8), indicação (9) e controle e energia (10 a 12). O esquema está fora de escala, e as cotas indicam apenas o envelope máximo da especificação E10.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Esquema do dispositivo reformulado, em corte lateral e na face superior, sem escala. As cotas indicam o envelope máximo da especificação E10}
+    \includegraphics[width=\textwidth]{imagens/reformulacao_desenhos/desenho_reformulado.png}
+    \label{fig:reform_desenho}
+    \source{Elaborado pelos autores (2026).}
+\end{figure}
+
+A haste atravessa o tecido e entra no copo cônico, onde as esferas a prendem, como no desenho inicial. O carretel mantém as esferas na posição de travamento, e o came de bloqueio, apoiado no batente, impede que o carretel se desloque enquanto a peça está presa. A liberação deixou de depender de um atuador que faz toda a força. Uma mola de torção, armada quando o dispositivo é preso à peça, guarda a energia de abertura. Um microatuador retira o gatilho, a mola gira o came e desloca o carretel, e as esferas soltam a haste.
+
+Na face superior ficam o código 2D, que o comprador lê com o celular para identificar a peça, e o anel de LEDs, que indica a liberação. Sob a face fica a bobina receptora: depois do pagamento, o comprador encosta o celular no dispositivo, e a autorização passa por esse toque. Na face inferior, uma segunda bobina recarrega a célula por indução quando o dispositivo é colocado na estação de recarga da loja. A Tabela~\ref{tab:reform_mudancas} compara os dois desenhos.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mudanças do desenho inicial para o desenho reformulado}
+    \label{tab:reform_mudancas}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{2.6cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}p{3.4cm}@{}}
+        \toprule
+        \textbf{Elemento} & \textbf{Desenho inicial} & \textbf{Desenho reformulado} & \textbf{Origem da mudança} \\
+        \midrule
+        Retenção da haste & Embreagem de três esferas em copo cônico & Mantida & Princípio consolidado nas etiquetas rígidas \\
+        Bloqueio do carretel & Mola que sustenta o carretel & Came de bloqueio apoiado em batente & Retrator do cinto de segurança \\
+        Liberação & Atuador que move um cursor com rampa e desloca o carretel & Mola de torção armada, solta por um microatuador que retira o gatilho & Fechadura de cofre com mola armada \\
+        Autorização & Do celular direto ao dispositivo, sem meio definido & Bobina receptora sob a face, acionada pelo toque do celular & Pagamento por aproximação \\
+        Identificação da peça & Código gráfico impresso na face & Código 2D, mantido & Pagamento por QR \\
+        Indicação & Indicador luminoso e botão de liberação & Anel de LEDs, sem botão & Anel luminoso de assistentes de voz \\
+        Energia & Bateria, sem recarga definida & Célula recarregável com bobina de recarga por indução & Carregadores sem fio de celular \\
+        Preparo para o reuso & Não tratado & Mola armada no ato de prender o dispositivo à peça & Decorre da mola com gatilho \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+O esquema deixou três parâmetros sem cálculo, a força da mola, o curso do came e o consumo do microatuador. Esses três parâmetros levaram à revisão da concepção na etapa seguinte.

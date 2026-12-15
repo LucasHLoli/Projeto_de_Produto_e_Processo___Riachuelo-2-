@@ -1,0 +1,532 @@
+\section{PROJETO DETALHADO DO PRODUTO}
+\label{sec:detalhamento}
+
+O projeto detalhado transformou o esquema sem escala num conjunto com dimensões, materiais e tolerâncias. A ordem desta seção acompanha as decisões: a revisão da concepção, o primeiro arranjo do conjunto, as mudanças para facilitar a manufatura e a montagem e, por fim, a configuração a que o produto chegou.
+
+\subsection{Revisão do mecanismo de liberação}
+\label{subsec:conj_revisao}
+
+A alternativa vencedora retinha a peça com pino e embreagem de esferas, bloqueava o carretel com um came e liberava com uma mola de torção armada, solta por um gatilho e por um microatuador. Ao detalhar essa alternativa, a equipe encontrou três parâmetros que não conseguiu dimensionar: a força da mola, o curso do came e o consumo do microatuador para retirar o gatilho sob carga. Por isso a liberação foi revista, e a revisão levou a outros ajustes. A Tabela~\ref{tab:conj_revisao} compara as duas concepções.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Revisão da concepção selecionada}
+    \label{tab:conj_revisao}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{2.3cm}
+        >{\RaggedRight\arraybackslash}p{3.6cm}
+        >{\RaggedRight\arraybackslash}p{4.0cm}
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{Função} & \textbf{Concepção selecionada} & \textbf{Concepção revisada} & \textbf{Motivo} \\
+        \midrule
+        Prender na peça & Haste solta, colocada pelo funcionário & Garra articulada com dentes e revestimento de elastômero, que leva o pino & O pino deixa de ser uma peça solta, e a abertura da garra mostra a liberação ao comprador \\
+        Reter & Pino com embreagem de esferas & Mantida & Princípio consolidado nas etiquetas rígidas. Retém sem consumir energia \\
+        Bloquear & Came de bloqueio com batente & Dispensado & A embreagem só se abre com o ímã sob ela. O ímã fica afastado até a autorização \\
+        Liberar & Mola de torção com gatilho e microatuador & Microatuador rotativo que leva três ímãs até a posição sob a embreagem & Mesmo princípio dos destacadores de caixa. Elimina a mola armada, cujo dimensionamento ficou em aberto \\
+        Identificar & Código 2D gravado & Mantida & O endereço do código é fixo. O servidor escolhe a página pelo estado do dispositivo \\
+        Autorizar & Bobina receptora, pelo toque do celular & Placa de controle com rádio, que consulta o servidor & A ordem de liberação parte do servidor depois do pagamento. O celular não precisa encostar no dispositivo \\
+        Indicar & Anel de LEDs & Três LEDs: vermelho, amarelo e verde & Um LED por estado: travado, em recarga e liberado \\
+        Suprir energia & Célula recarregada por indução & Mantida, com chave que detecta a base de recarga & A chave informa a recarga à placa de controle \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+O resultado preserva a função total e a retenção por esferas, que eram a base da alternativa 2, e troca a forma de soltar o pino por um princípio que a própria galeria já trazia, o do destacador magnético das lojas. A mudança na autorização tem um custo: como a ordem agora vem do servidor por rádio, o dispositivo depende de cobertura no salão, o que não acontecia quando o celular a entregava pelo toque.
+
+Duas alternativas foram avaliadas e descartadas no modelo digital. A primeira exibia o código 2D em uma tela, com um botão para o funcionário iniciar o cadastro. Ela acrescentava dois componentes, dez ligações e consumo, e o código gravado cumpre a mesma função quando o servidor guarda o estado do dispositivo. A segunda travava a garra com uma lingueta de plástico puxada pelo microatuador. Ela dispensa os ímãs, mas trava em uma única posição e troca um componente consolidado por uma peça própria sujeita a desgaste. Ela permanece como alternativa caso o campo dos ímãs não seja suficiente.
+
+\subsection{Definição do conjunto e dos parâmetros críticos}
+\label{subsec:conj_criticos}
+
+Para dar corpo a cada subsistema, a equipe identificou primeiro o aspecto que mais condicionava o projeto de cada um e depois fixou forma, dimensão e capacidade (Tabela~\ref{tab:conj_criticos}). O arranjo foi conferido num modelo digital, com as medidas dos componentes de mercado.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Aspectos críticos e parâmetros principais de cada sistema}
+    \label{tab:conj_criticos}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{2.6cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{Sistema} & \textbf{Aspecto crítico} & \textbf{Parâmetros principais} \\
+        \midrule
+        Estrutura e fechamento (TG-100) & Montagem: a distância entre a embreagem e o eixo do microatuador não pode depender do fechamento da tampa & Suporte único para a embreagem e o microatuador. Parede de 2,0 mm e fundo de 1,5 mm sobre a bobina (estimativas) \\
+        Retenção (TG-200) & Funcionamento: a força para arrancar a peça (E12) depende da embreagem e do atrito dos dentes com o tecido & Embreagem de $\varnothing$~13~$\times$~11 mm e pino de $\varnothing$~1,2~$\times$~16 mm (modelo digital). Garra de 52~$\times$~32~$\times$~6 mm, com abertura de cerca de 30$^\circ$ \\
+        Liberação (TG-300) & Funcionamento: o campo sob a embreagem precisa recolher o carretel através da prateleira, e o microatuador precisa deslocar os ímãs, que são atraídos pela embreagem & Três ímãs de $\varnothing$~10~$\times$~4 mm, a 0,2 mm de uma prateleira de 0,8 mm. Braço de 16 mm e curso de 90$^\circ$ (modelo digital). Torque do microatuador a definir \\
+        Indicação (TG-400) & Custo e montagem: os LEDs atravessam a tampa e pedem vedação & Três LEDs de $\varnothing$~3 mm, afastados 12 mm entre si (estimativa) \\
+        Controle e energia (TG-500) & Funcionamento: os ímãs e a embreagem, perto da bobina, prejudicam a recarga. Descarte: a célula precisa sair sem destruir a carcaça & Afastamento mínimo de 30 mm entre ímã e bobina (estimativa). Célula de 50~$\times$~34~$\times$~6 mm e bobina de $\varnothing$~40 mm (estimativas de catálogo). Tampa presa por quatro parafusos \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+O parâmetro de maior risco é o campo magnético. Os destacadores de loja para etiquetas comuns são vendidos com campo de cerca de 4.500~G \cite{cablematic2026xy021}. Pelo cálculo da equipe, a pilha de três ímãs alcança cerca de 6.500~G na face e cerca de 5.200~G a 1 mm, que é a distância somada da folga e da prateleira. A margem é pequena, e o valor é uma estimativa de cálculo, ainda não verificada em ensaio. O torque do microatuador depende da força com que a embreagem atrai os ímãs e também só será fixado depois do ensaio.
+
+A Figura~\ref{fig:conj_desenho} mostra o primeiro desenho de conjunto.
+
+\begin{figure}[p]
+    \centering
+    \caption{Desenho de conjunto do Tag\&Go, em vista superior e em corte pelo eixo do pino. Cotas em mm}
+    \label{fig:conj_desenho}
+    \includegraphics[width=\textwidth]{imagens/conjunto_produto/conjunto_produto.png}
+    \source{Elaborado pelos autores (2026). Figura gerada com apoio de ferramenta de IA.}
+\end{figure}
+
+O dispositivo tem duas zonas. A zona do mecanismo ocupa os primeiros 41 mm do comprimento e reúne a embreagem, o braço com os ímãs e o microatuador, montados no suporte do mecanismo. A zona da eletrônica ocupa o restante e empilha, de baixo para cima, a bobina de indução, a célula e a placa de controle. Os LEDs ficam na extremidade oposta ao mecanismo, e o código 2D é gravado na face da tampa, sobre a zona da eletrônica. A garra fica sobre a tampa, do lado do mecanismo.
+
+A separação em zonas decorre do afastamento entre os ímãs e a bobina. No arranjo adotado, a borda do ímã na posição de soltar fica a 33 mm da borda da bobina, cota indicada na vista superior. Em repouso, os ímãs ficam ainda mais afastados da bobina e a cerca de 23 mm do eixo da embreagem, fora do alcance do carretel.
+
+A vista em camadas apresenta os mesmos itens na ordem em que entram na base (Figura~\ref{fig:conj_camadas}). Ela serviu de ponto de partida para a análise de montagem.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Vista em camadas do conjunto, na ordem de montagem}
+    \label{fig:conj_camadas}
+    \includegraphics[width=\textwidth]{imagens/conjunto_produto/conjunto_camadas.png}
+    \source{Elaborado pelos autores (2026). Figura gerada com apoio de ferramenta de IA.}
+\end{figure}
+
+A Tabela~\ref{tab:conj_interfaces} lista o que passa de um sistema a outro. A interface entre a liberação e a retenção é a única sem contato: o campo dos ímãs atravessa a prateleira do suporte e age sobre o carretel da embreagem.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Interfaces entre os sistemas do Tag\&Go}
+    \label{tab:conj_interfaces}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{3.0cm}
+        >{\RaggedRight\arraybackslash}p{3.0cm}
+        >{\RaggedRight\arraybackslash}p{1.5cm}
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{De} & \textbf{Para} & \textbf{Fluxo} & \textbf{Descrição} \\
+        \midrule
+        Ímãs (TG-313) & Embreagem (TG-222) & Força & O campo recolhe o carretel através da prateleira de 0,8 mm, e as esferas liberam o pino \\
+        Mola de abertura (TG-213) & Corpo da garra (TG-211) & Força & Com o pino livre, a mola abre a garra em cerca de 30$^\circ$ \\
+        Corpo da garra (TG-211) & Chave da garra (TG-512) & Força & A garra fechada pressiona a chave, através de um furo na tampa \\
+        Chave da garra (TG-512) & Placa de controle (TG-511) & Sinal & Informa se a garra está fechada \\
+        Chave da base (TG-513) & Placa de controle (TG-511) & Sinal & Informa se o dispositivo está na base de recarga \\
+        Placa de controle (TG-511) & Microatuador (TG-311) & Sinal e energia & Comanda o giro de 90$^\circ$ e o retorno \\
+        Placa de controle (TG-511) & LEDs (TG-411) & Sinal & Acende o LED do estado atual \\
+        Bobina (TG-522) & Célula (TG-521) & Energia & Recarrega a célula, através do fundo de 1,5 mm \\
+        Célula (TG-521) & Placa de controle (TG-511) & Energia & Alimenta a placa, que distribui a energia \\
+        Servidor (externo) & Placa de controle (TG-511) & Sinal & Recebe o estado das chaves e envia a ordem de liberação, por rádio \\
+        Código 2D (na TG-112) & Celular (externo) & Sinal & O celular lê o endereço do dispositivo e abre a página de cadastro ou de compra \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+\subsection{Projeto para manufatura e montagem}
+\label{sec:dfma}
+\label{subsec:dfma_regras}
+
+O primeiro conjunto tinha 20 componentes distintos, 27 peças, cinco parafusos e três subconjuntos. Antes de detalhar cada peça, a equipe aplicou a ele o DFMA em três passos: confrontou o projeto com 13 regras, determinou o número mínimo teórico de peças e estimou o tempo de montagem antes e depois das mudanças.
+
+\subsubsection{Aplicação das regras de projeto}
+
+Das 13 regras, o conjunto atendia três, atendia cinco em parte e não atendia quatro. A última, sobre montagem pelo cliente, não se aplica (Tabela~\ref{tab:dfma_regras}, no Apêndice~\ref{ap:dfma}). Os pontos mais fracos eram a quantidade de peças que não se movem em relação às vizinhas, a tampa com fios e sem guia de posição e os ímãs, que grudam entre si durante o manuseio. Dessa leitura saíram oito mudanças (Tabela~\ref{tab:dfma_mudancas}).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mudanças propostas pela aplicação das regras de projeto}
+    \label{tab:dfma_mudancas}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{1.1cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}p{2.3cm}
+        >{\RaggedRight\arraybackslash}p{1.3cm}
+        >{\RaggedRight\arraybackslash}p{2.6cm}@{}}
+        \toprule
+        \textbf{Código} & \textbf{Mudança} & \textbf{Itens afetados} & \textbf{Regras} & \textbf{Situação} \\
+        \midrule
+        M1 & Um ímã de $\varnothing$~10~$\times$~12 mm no lugar da pilha de três ímãs de $\varnothing$~10~$\times$~4 mm. O volume e o grau são os mesmos, e o campo na face praticamente não muda & TG-313 & 1, 8 e 9 & Proposta \\
+        M2 & Garra fundida em liga de alumínio de fundição, com o pino como inserto, e com o revestimento de elastômero sobreinjetado & TG-211, TG-214 e TG-221 & 1, 5 e 9 & Proposta \\
+        M3 & Braço montado por pressão no eixo do microatuador, sem parafuso. O furo do braço é usinado com o perfil do eixo, e a atração do ímã empurra o braço contra o eixo & TG-312 e TG-314 & 1, 2, 9 e 12 & Proposta \\
+        M4 & Tampa presa por duas abas de encaixe, no lado da eletrônica, e por dois parafusos, no lado do mecanismo & TG-112 e TG-121 & 1, 8 e 12 & Proposta \\
+        M5 & Eliminação da chave da base. A placa detecta a recarga pela tensão na saída da bobina & TG-511 e TG-513 & 1 e 2 & Proposta \\
+        M6 & Um LED de três cores, soldado na placa, no lugar dos três LEDs da tampa. A luz chega à face da tampa por uma guia de luz encaixada nela & TG-112, TG-411 e TG-511 & 1, 2, 8 e 11 & Proposta \\
+        M7 & Eixo da articulação substituído por munhões fundidos no corpo da garra, encaixados em mancais da tampa & TG-112, TG-211 e TG-212 & 1, 8 e 11 & A avaliar no ensaio de alavanca \\
+        M8 & Chave da garra fixada no suporte, e não na tampa. A tampa fica sem componente elétrico e fecha sem ligação de fios & TG-113 e TG-512 & 8 e 11 & A avaliar no protótipo \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+Três alternativas foram consideradas e descartadas. A primeira prendia a tampa só por encaixes e eliminava os quatro parafusos. Ela foi descartada porque a tampa poderia ser aberta sem ferramenta, o que expõe o mecanismo ao furto, e porque dificultaria o recondicionamento. Pelo mesmo motivo, os dois parafusos da M4 ficam do lado do mecanismo. A segunda integrava o suporte à base. Ela eliminava uma peça, mas obrigava a base e o suporte a usar o mesmo material, contra a escolha de poliacetal para o suporte e de PC/ABS para a base. Ela também impedia montar e testar o mecanismo como subconjunto antes de fechar a carcaça (regra 4), e a distância crítica entre os eixos já é garantida pelo suporte (regra 6). A terceira trocava a mola de abertura por uma lâmina flexível feita na própria garra. Enquanto a peça de roupa está exposta, a garra fica fechada e a lâmina fica sob carga constante. Uma lâmina de plástico sofreria fluência, e uma de alumínio fundido, frágil em seção fina, romperia por fadiga ao longo das aberturas. Nos dois casos a força de abertura se perderia ao longo da vida do dispositivo, e por isso a mola de aço é mantida.
+
+\subsubsection{Número mínimo teórico de peças}
+\label{subsec:dfma_minimo}
+
+Cada peça foi submetida a três perguntas: se ela precisa se mover em relação às demais, se precisa ser de outro material e se precisa ser desmontável para manutenção. Uma resposta positiva basta para justificar a peça. A terceira pergunta inclui o recondicionamento, já que o dispositivo volta ao fornecedor a cada ciclo.
+
+Das 27 peças, 14 são essenciais, cerca de 52\%. As 13 restantes formam quatro grupos: os cinco parafusos, que como fixadores nunca são essenciais na teoria; dois dos três ímãs, que repetem o primeiro; os três LEDs e as duas chaves, que podem ficar na placa; e o eixo da articulação, que pode ser feito no corpo da garra. As oito mudanças atacam os quatro grupos, e o detalhe por peça está na Tabela~\ref{tab:dfma_minimo}.
+
+\subsubsection{Tempo de montagem e índice DFA}
+\label{subsec:dfma_indice}
+\label{subsec:dfma_aprimorado}
+
+O índice DFA compara o tempo estimado de montagem com o de um projeto ideal, em que cada peça essencial leva 3~s \cite{boothroyd2011product}:
+\begin{equation}
+\mathrm{DFA}_i = \frac{N_{\min} \times 3\,\text{s}}{T_m},
+\label{eq:dfa_indice}
+\end{equation}
+em que $N_{\min}$ é o número mínimo teórico de peças e $T_m$ é o tempo total de montagem. Os tempos foram atribuídos por classe de dificuldade de manuseio e de inserção, e as operações estão no Apêndice~\ref{ap:dfma}. Para o primeiro conjunto e para o aprimorado, o índice vale, respectivamente:
+\begin{equation}
+\frac{14 \times 3\,\text{s}}{199{,}3\,\text{s}} \approx 0{,}21
+\qquad\text{e}\qquad
+\frac{13 \times 3\,\text{s}}{106{,}1\,\text{s}} \approx 0{,}37.
+\label{eq:dfa_valores}
+\end{equation}
+
+Na primeira versão, cinco pontos respondiam por 64\% do tempo: os parafusos, as ligações na placa, os três LEDs, a articulação da garra e a pilha de ímãs. A Tabela~\ref{tab:dfma_beneficios} mostra quanto cada mudança economiza, e a Tabela~\ref{tab:dfma_comparacao} compara as duas versões.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Conceito e benefício de cada mudança}
+    \label{tab:dfma_beneficios}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{1.1cm}
+        >{\RaggedRight\arraybackslash}p{4.4cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\centering\arraybackslash}p{1.2cm}
+        >{\centering\arraybackslash}p{1.7cm}@{}}
+        \toprule
+        \textbf{Código} & \textbf{Conceito} & \textbf{Benefício} & \textbf{Peças} & \textbf{Tempo (s)} \\
+        \midrule
+        M1 & Ímã único & Três ímãs viram um, e o manuseio de peças que grudam ocorre uma vez só & −2 & −11,0 \\
+        M2 & Garra fundida com o pino e o revestimento & Elimina o subconjunto da garra e o manuseio do pino de $\varnothing$~1,2 mm & −2 & −17,7 \\
+        M3 & Braço montado por pressão & Elimina o parafuso do braço e a chave de fenda nesse ponto & −1 & −6,0 \\
+        M4 & Tampa com abas de encaixe & Os parafusos da tampa caem de quatro para dois, e as abas posicionam a tampa & −2 & −17,0 \\
+        M5 & Recarga detectada pela placa & Elimina a chave da base e uma ligação & −1 & −7,9 \\
+        M6 & LED na placa com guia de luz & Três LEDs e sua vedação viram uma guia de luz, e uma ligação deixa de existir & −2 & −22,6 \\
+        M7 & Articulação na própria garra & Elimina o eixo, e a mola deixa de ser segurada durante a inserção & −1 & −11,0 \\
+        M8 & Chave da garra no suporte & A tampa fecha sem fios e com uma só mão & 0 & 0,0 \\
+        \midrule
+        \multicolumn{3}{@{}l}{\textbf{Total}} & \textbf{−11} & \textbf{−93,2} \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparação entre a primeira versão e a versão aprimorada}
+    \label{tab:dfma_comparacao}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}X
+        >{\centering\arraybackslash}p{2.4cm}
+        >{\centering\arraybackslash}p{2.4cm}
+        >{\centering\arraybackslash}p{2.0cm}@{}}
+        \toprule
+        \textbf{Indicador} & \textbf{Primeira versão} & \textbf{Versão aprimorada} & \textbf{Variação} \\
+        \midrule
+        Peças por dispositivo & 27 & 16 & −41\% \\
+        Componentes distintos na montagem final & 20 & 15 & −25\% \\
+        Parafusos & 5 & 2 & −3 \\
+        Ligações na placa durante a montagem & 6 & 4 & −2 \\
+        Subconjuntos & 3 & 2 & −1 \\
+        Número teórico mínimo de peças ($N_{\min}$) & 14 & 13 & −1 \\
+        Tempo estimado de montagem ($T_m$) & 199,3 s & 106,1 s & −47\% \\
+        Índice DFA & 0,21 & 0,37 & +0,16 \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+A versão aprimorada tem 41\% menos peças e leva cerca de metade do tempo de montagem. Os maiores ganhos de tempo vêm de três mudanças: a M6, que tira os LEDs da tampa, a M2, que faz da garra uma única peça, e a M4, que elimina dois parafusos. Elas respondem por 57,3~s, ou 61\% do ganho total. O índice DFA sobe de 0,21 para 0,37. Ele segue abaixo de 1 porque a versão aprimorada mantém peças não essenciais por decisão de projeto, como os dois parafusos, porque o ímã continua colado no braço e porque peças como o ímã e a mola continuam difíceis de manusear.
+
+Essa troca tem um preço. A garra fundida exige uma matriz com o pino como inserto e uma segunda etapa para o revestimento, e a tampa ganha abas e mancais que complicam o molde. O trabalho sai da montagem e vai para a fabricação, o que só compensa com a frota em escala. Há também um efeito sobre a segurança, discutido na análise de riscos (Seção~\ref{sec:fmea}), pois duas das mudanças mexem na retenção.
+
+\subsubsection{Conflitos entre as regras}
+\label{subsec:dfma_limitacoes}
+
+Nem todas as regras puderam ser atendidas ao mesmo tempo, e quatro conflitos foram resolvidos por compromisso (Tabela~\ref{tab:conflitos}).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Conflitos entre as regras de projeto e soluções de compromisso}
+    \label{tab:conflitos}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{4.8cm}
+        >{\RaggedRight\arraybackslash}p{4.8cm}
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{A regra pede} & \textbf{O produto exige} & \textbf{Compromisso adotado} \\
+        \midrule
+        Menos fixadores & Mecanismo protegido e carcaça que se abra para recondicionamento & Dois parafusos mantidos, no lado do mecanismo \\
+        Espessura mínima de moldagem & Campo do ímã chegando à embreagem & Prateleira de 0,8~mm, com preenchimento do molde a confirmar \\
+        Montagem sem ajustes & Folga pequena entre o ímã e a prateleira & Folga controlada por gabarito e conferida em todas as unidades \\
+        Acesso direto aos módulos & Altura reduzida do conjunto & Célula sob a placa, que precisa ser solta para a troca \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+\subsection{Configuração final do conjunto}
+\label{subsec:conjunto}
+\label{sec:estrutura_produto}
+
+A Figura~\ref{fig:dfma_conjunto} mostra a configuração final, já com as oito mudanças. As medidas do conjunto são 120~$\times$~60~$\times$~30~mm, ou 37~mm de altura com a garra fechada. As duas zonas do primeiro desenho foram mantidas.
+
+\begin{figure}[p]
+    \centering
+    \caption{Desenho de conjunto do Tag\&Go na configuração final, em vista superior e em corte pelo eixo do pino. Cotas em mm}
+    \label{fig:dfma_conjunto}
+    \includegraphics[width=\textwidth]{imagens/conjunto_produto/conjunto_dfma.png}
+    \source{Elaborado pelos autores (2026). Figura gerada com apoio de ferramenta de IA.}
+\end{figure}
+
+\subsubsection{Estrutura do produto}
+\label{subsec:estrutura}
+
+A decomposição tem quatro níveis: o produto, os sistemas, definidos pela função que cumprem, os subsistemas montados antes de entrar no conjunto e os componentes. Cada item tem um código TG-XYZ, em que X indica o sistema, Y o subsistema e Z o componente. A decomposição para no nível em que o item é comprado, de modo que a embreagem e a placa de controle contam como um item cada. A base de recarga, o servidor e as páginas de compra pertencem à solução, mas são produtos distintos e ficam fora da estrutura. A Figura~\ref{fig:estrut_arvore} mostra a árvore até os subsistemas.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Árvore do produto Tag\&Go até o nível dos subsistemas}
+    \label{fig:estrut_arvore}
+    \begin{tikzpicture}[
+        font=\scriptsize,
+        caixa/.style={draw, rounded corners=1.5pt, align=center, text width=2.5cm, minimum height=0.95cm, inner sep=2pt},
+        sub/.style={draw, align=center, text width=2.3cm, minimum height=0.8cm, inner sep=2pt}]
+        \node[caixa, text width=3.4cm, font=\footnotesize\bfseries] (p) at (6.4,0) {TG-000\\Tag\&Go};
+        \foreach \x/\cod/\nome in {
+            0/TG-100/Estrutura e fechamento,
+            3.2/TG-200/Retenção,
+            6.4/TG-300/Liberação,
+            9.6/TG-400/Indicação,
+            12.8/TG-500/Controle e energia}{
+            \node[caixa] (s\cod) at (\x,-1.9) {\textbf{\cod}\\\nome};
+            \draw (p.south) -- ++(0,-0.35) -| (s\cod.north);
+        }
+        \foreach \x/\y/\cod/\nome in {
+            0/-3.6/TG-110/Carcaça,
+            0/-4.7/TG-120/Fixação,
+            3.2/-3.6/TG-210/Garra,
+            3.2/-4.7/TG-220/Pino e embreagem,
+            6.4/-3.6/TG-310/Acionamento magnético,
+            9.6/-3.6/TG-410/Guia de luz,
+            12.8/-3.6/TG-510/Controle e sensores,
+            12.8/-4.7/TG-520/Energia}{
+            \node[sub] (c\cod) at (\x,\y) {\textbf{\cod}\\\nome};
+        }
+        \draw (sTG-100.south) -- (cTG-110.north);
+        \draw (cTG-110.south) -- (cTG-120.north);
+        \draw (sTG-200.south) -- (cTG-210.north);
+        \draw (cTG-210.south) -- (cTG-220.north);
+        \draw (sTG-300.south) -- (cTG-310.north);
+        \draw (sTG-400.south) -- (cTG-410.north);
+        \draw (sTG-500.south) -- (cTG-510.north);
+        \draw (cTG-510.south) -- (cTG-520.north);
+    \end{tikzpicture}
+    \source{Elaborado pelos autores (2026).}
+\end{figure}
+
+A Tabela~\ref{tab:estrutura} desce ao nível dos componentes, com o material e o motivo de cada escolha. São 16 componentes distintos e 17 peças. O pino já vem embutido na garra, e por isso 16 peças chegam à montagem.
+
+\begingroup
+\footnotesize\singlespacing
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}
+    >{\RaggedRight\arraybackslash}p{1.25cm}
+    >{\RaggedRight\arraybackslash}p{2.7cm}
+    c c
+    >{\RaggedRight\arraybackslash}p{3.8cm}
+    >{\RaggedRight\arraybackslash}p{4.9cm}@{}}
+    \caption{Estrutura do produto, com materiais e decisões}\label{tab:estrutura}\\
+    \toprule
+    \textbf{Código} & \textbf{Componente} & \textbf{Qtd.} & \textbf{Orig.} & \textbf{Material ou especificação} & \textbf{Motivo da escolha} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Código} & \textbf{Componente} & \textbf{Qtd.} & \textbf{Orig.} & \textbf{Material ou especificação} & \textbf{Motivo da escolha} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    \multicolumn{6}{@{}l}{\textit{TG-100 Estrutura e fechamento: abriga os sistemas e impede o acesso ao mecanismo}} \\
+    TG-111 & Base da carcaça & 1 & F & PC/ABS injetado & Deixa passar o campo da recarga e resiste a queda \\
+    TG-112 & Tampa & 1 & F & PC/ABS para marcação a laser & Aceita a gravação do código 2D e recebe a guia de luz e os mancais da garra \\
+    TG-113 & Suporte do mecanismo & 1 & F & Poliacetal copolímero injetado & Não é magnético, absorve pouca água e mantém plana a prateleira de 0,8~mm \\
+    TG-121 & Parafuso da tampa & 2 & C & Inox A2, fenda hexalobular & Dificulta a abertura por terceiros e permite retirar a célula \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textit{TG-200 Retenção: prende o dispositivo à roupa}} \\
+    TG-211 & Corpo da garra & 1 & F & Liga AlSi9Cu3 fundida, com revestimento de TPE & É a peça atacada num furto. A fundição junta garra, pino e revestimento \\
+    TG-213 & Mola de abertura & 1 & C & Inox 302, 15~N$\cdot$mm & Torque de duas vezes o necessário para erguer a garra \\
+    TG-221 & Pino & 1 & C & AISI 420 temperado, $\varnothing$~1,2~mm & Leva toda a força de arrancamento à embreagem \\
+    TG-222 & Embreagem de esferas & 1 & C & Copo de latão, esferas de AISI 440C & Item consolidado, fabricado em grande volume \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textit{TG-300 Liberação: solta o pino por ordem do servidor}} \\
+    TG-311 & Microatuador rotativo & 1 & C & Micro servo, curso de 90$^\circ$, 0,15~N$\cdot$m & Não consome em repouso \\
+    TG-312 & Braço do ímã & 1 & F & Alumínio 6061-T6 usinado & Rígido com 2~mm e não magnético \\
+    TG-313 & Ímã & 1 & C & NdFeB N52, $\varnothing$~10~$\times$~12~mm & Único material, entre os comparados, que supera 4.500~G a 1~mm \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textit{TG-400 Indicação: mostra o estado do dispositivo}} \\
+    TG-412 & Guia de luz & 1 & F & Policarbonato transparente & Leva a luz da placa à tampa sem fios \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textit{TG-500 Controle e energia: recebe a ordem, comanda e alimenta}} \\
+    TG-511 & Placa de controle & 1 & C & FR-4, com rádio, LED e carregador & Comprada montada e testada, com certificação do rádio \\
+    TG-512 & Chave da garra & 1 & C & Microchave com contatos de ouro & Detecta a garra fechada e não sofre com o campo do ímã \\
+    TG-521 & Célula recarregável & 1 & C & Lítio-polímero, 50~$\times$~34~$\times$~6~mm & Cabe na altura e fornece o pico do microatuador \\
+    TG-522 & Bobina de indução & 1 & C & Cobre sobre ferrite, $\varnothing$~40~mm & Recarrega através do fundo de 1,5~mm \\
+\end{longtable}
+\endgroup
+\vspace{-0.6\baselineskip}
+\begin{center}
+    \footnotesize Fonte: Elaborado pelos autores (2026). F: fabricado sob desenho do projeto. C: comprado.
+\end{center}
+
+\subsubsection{Ciclo de uso}
+\label{subsec:uso}
+\label{subsec:comerc_distribuicao}
+
+O mesmo dispositivo protege uma peça depois da outra, num ciclo fechado entre a loja e o centro de recondicionamento (Tabela~\ref{tab:ciclo}).
+
+\begin{table}[H]
+    \centering
+    \caption{Ciclo de uso do dispositivo}
+    \label{tab:ciclo}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        c
+        >{\RaggedRight\arraybackslash}p{2.3cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}p{2.6cm}@{}}
+        \toprule
+        \textbf{Passo} & \textbf{Quem} & \textbf{O que acontece} & \textbf{Indicador} \\
+        \midrule
+        1 & Funcionário & Vincula o dispositivo à peça no sistema e fecha a garra. O pino atravessa o tecido e entra na embreagem & Travado \\
+        2 & Cliente & Escolhe, prova e lê o código 2D com o celular. A página mostra a peça e o preço & Travado \\
+        3 & Cliente & Paga. O servidor confirma e envia a ordem ao dispositivo & Travado \\
+        4 & Dispositivo & O microatuador leva o ímã até a embreagem, o pino se solta e a mola abre a garra em cerca de 30$^\circ$ & Liberado \\
+        5 & Cliente & Deixa o dispositivo no ponto de coleta e sai com a peça & -- \\
+        6 & Fornecedor & Inspeciona, recarrega por indução e devolve ao estoque & Em recarga \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+Quando algo falha, o cliente conclui a compra com um funcionário, que comanda a liberação pelo sistema. A forma de abrir o dispositivo com a eletrônica parada ainda precisa ser definida. Se a garra abrir sem ordem, a chave TG-512 avisa o servidor, e a equipe da loja recebe um alerta.
+
+\subsection{Seleção de materiais}
+\label{subsec:materiais}
+
+Duas condições pesam em quase todas as escolhas. A primeira é magnética: os ímãs agem através da prateleira do suporte, e a bobina de recarga perde rendimento e aquece perto de metais. Por isso as peças próximas do mecanismo são não magnéticas, e as próximas da bobina também são isolantes. A segunda vem do modelo de negócio: o dispositivo é alugado, volta ao fornecedor para recondicionamento e precisa aguentar muitos ciclos de uso na loja (Seção~\ref{sec:comercializacao}).
+
+\textbf{Base e tampa (TG-111 e TG-112).} A bobina fica sob o fundo de 1,5~mm, e o código 2D é gravado na tampa. Essas duas exigências descartam os metais e pedem um polímero de engenharia tenaz que aceite marcação a laser. O PC/ABS atende às duas e permite usar o mesmo material nas duas peças, com o mesmo encolhimento de moldagem. O polipropileno, mais barato, segura mal os parafusos e marca pior a laser. A poliamida com fibra absorve umidade e varia de dimensão.
+
+\textbf{Suporte do mecanismo (TG-113).} A prateleira de 0,8~mm fica entre a embreagem e os ímãs, a 0,2~mm deles. Ela precisa ser não magnética, ficar plana sob a força de arrancamento e não inchar com a umidade, porque qualquer variação muda a folga. O POM copolímero tem boa resistência à fluência e absorve cerca de 0,2\% de água, contra mais de 1\% da poliamida. Seu ponto fraco é a contração de moldagem alta, que faz da planicidade da prateleira o principal risco desta peça (Seção~\ref{subsec:ctrl_dimensional}).
+
+\textbf{Garra e pino (TG-211 e TG-221).} A garra é a peça atacada numa tentativa de furto. A primeira versão era usinada em alumínio 6061-T6, com limite de escoamento de cerca de 276~MPa. Com a mudança M2, ela passou a ser fundida, o que exige uma liga de fundição, a AlSi9Cu3, e um novo ensaio de arrancamento. O pino de $\varnothing$~1,2~mm leva toda a força até a embreagem. O AISI 420 temperado chega a cerca de 50~HRC e resiste ao suor. Como esse aço é magnético, seu efeito sobre a liberação precisa ser verificado em ensaio, e o inox 304 encruado é a alternativa.
+
+\textbf{Ímã e embreagem (TG-313 e TG-222).} Sob a embreagem, o ímã precisa superar os cerca de 4.500~G dos destacadores de loja. A ferrite fica muito abaixo disso, e o samário-cobalto custa mais e tem remanência menor. O neodímio atende, e suas limitações, a oxidação e a perda de força acima de cerca de 80~$^\circ$C, são aceitáveis em uso interno com revestimento. Ao fornecedor da embreagem se pede copo de latão, que deixa o campo chegar ao carretel, e carretel de aço de baixo carbono, que responde ao ímã.
+
+Quanto ao fim de vida, as peças fabricadas usam PC/ABS, poliacetal, policarbonato e alumínio, todos recicláveis. O alumínio tem cadeia de reciclagem consolidada e pode vir de sucata. Para a base e a tampa existem graus comerciais de PC/ABS com conteúdo reciclado pós-consumo. Eles podem ser adotados se mantiverem a tenacidade e a resposta ao laser. Cada peça plástica leva em relevo a sigla do material, conforme a ISO 11469 \cite{iso11469}, para facilitar a triagem no fim da vida.
+
+O maior ganho ambiental vem do reuso, porque carcaça, garra e mecanismo passam por vários ciclos de locação antes do descarte. A célula, a placa e a bobina seguem a logística reversa prevista na Política Nacional de Resíduos Sólidos \cite{brasil2010pnrs}. O ponto desfavorável está na garra fundida, em que o aço, o alumínio e o elastômero só se separam por moagem. As propriedades de referência dos materiais estão no Apêndice~\ref{ap:componentes}.
+
+\subsection{Cadeia de tolerâncias do mecanismo}
+\label{subsec:des_cadeia}
+\label{sec:desenhos_execucao}
+
+Foram feitos sete desenhos de execução, um para cada peça fabricada e um para o subconjunto do mecanismo (Apêndice~\ref{ap:desenhos}). As cotas partem das superfícies que posicionam cada peça no conjunto, e as que condicionam a liberação receberam a marca CC, de característica crítica.
+
+A cota que mais pesou nos desenhos não pertence a nenhuma peça. É a folga de 0,20~mm entre o ímã e a prateleira do suporte, na posição de soltar, que resulta de uma cota do suporte e de duas definidas na montagem. A equipe calculou a variação pelo pior caso e pela soma estatística (Tabela~\ref{tab:des_cadeia}).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Cadeia de tolerâncias da folga entre o ímã e a prateleira}
+    \label{tab:des_cadeia}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}X
+        >{\centering\arraybackslash}p{2.2cm}
+        >{\centering\arraybackslash}p{2.0cm}
+        >{\RaggedRight\arraybackslash}p{4.6cm}@{}}
+        \toprule
+        \textbf{Cota} & \textbf{Nominal (mm)} & \textbf{Tolerância (mm)} & \textbf{Onde é garantida} \\
+        \midrule
+        Face inferior da prateleira ao plano dos pés & 14,50 & $\pm$0,05 & Molde do suporte (DE-03) \\
+        Face superior do braço ao plano dos pés & 2,50 & $\pm$0,03 & Batente da prensa, no Posto~1 (DE-07) \\
+        Face polar do ímã à face superior do braço & 11,80 & $\pm$0,03 & Gabarito de colagem FD-01, no Posto~0 \\
+        \midrule
+        \textbf{Folga, pelo pior caso} & \textbf{0,20} & \textbf{$\pm$0,11} & 14,50 $-$ 2,50 $-$ 11,80 \\
+        \textbf{Folga, pela soma estatística} & \textbf{0,20} & \textbf{$\pm$0,07} & Raiz da soma dos quadrados \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+Com 20 mil subconjuntos por mês, a soma estatística descreve melhor o lote do que o pior caso, e por isso o desenho DE-07 fixou a folga em 0,20~$\pm$0,10~mm. O pequeno excesso do pior caso fica coberto pelo teste funcional, que confere a folga em todas as unidades. A cadeia também explica a decisão de tirar a altura do ímã da peça e passá-la ao gabarito: se ela dependesse da altura do ímã comprado e da profundidade do alojamento, a variação somaria mais duas parcelas, e nenhuma delas poderia ser corrigida na montagem.
+
+\subsection{Avaliação do atendimento às especificações-meta}
+\label{subsec:atendimento}
+
+A Tabela~\ref{tab:situacao} confronta a configuração final com as metas da Seção~\ref{subsec:especificacoes_meta}. Como o produto ainda não passou por ensaio, a maior parte das metas continua em aberto, e o quadro separa o que já se sabe que não atende, o que está em risco e o que falta medir.
+
+\begingroup
+\footnotesize\singlespacing
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}
+    >{\RaggedRight\arraybackslash}p{0.8cm}
+    >{\RaggedRight\arraybackslash}p{4.1cm}
+    >{\RaggedRight\arraybackslash}p{3.6cm}
+    >{\RaggedRight\arraybackslash}p{6.3cm}@{}}
+    \caption{Situação das especificações-meta na configuração final}\label{tab:situacao}\\
+    \toprule
+    \textbf{Cód.} & \textbf{Especificação} & \textbf{Meta} & \textbf{Situação} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Cód.} & \textbf{Especificação} & \textbf{Meta} & \textbf{Situação} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    E01 & Setor da peça indicado corretamente & $\geq$~90\% & A medir no piloto. Depende do RFID da loja \\
+    E02 & Disponibilidade igual à contagem física & $\geq$~95\% & A medir no piloto. Depende do estoque atualizado em até 24~h \\
+    E03 & Tempo para pagar & Mediana $\leq$~45~s e percentil 80 $\leq$~60~s & A medir em teste de uso \\
+    E04 & Tempo entre a confirmação e a peça livre & $\leq$~3~s & A ensaiar no mecanismo \\
+    E05 & Compra concluída sem funcionário & $\geq$~80\% & A medir com 20 participantes \\
+    E06 & Fluxo concluído sem erro na primeira vez & $\geq$~85\% & A medir no mesmo teste \\
+    E07 & Liberação só com pagamento válido & 100\% & Em risco. A ordem vem só do servidor, mas um destacador comercial também pode abrir a embreagem \\
+    E08 & Falhas com alternativa humana & 100\% dos cenários & Prevista. A equipe da loja comanda a liberação pelo servidor. Falta definir a abertura com a eletrônica parada \\
+    E09 & Tempo da alternativa humana & $\leq$~60~s & A cronometrar na loja \\
+    \midrule
+    E10 & Envelope & $98\times82\times26$~mm & Não atendida. O conjunto tem $120\times60\times30$~mm \\
+    E11 & Massa & $\leq$~130~g & Em risco. Carcaça, garra, ímã e suporte somam cerca de 89~g, e sobram 41~g para o resto \\
+    E12 & Retenção & $\geq$~120~N e $\geq$~etiqueta comercial & Especificada na compra da embreagem. A ensaiar no conjunto \\
+    E13 & Autonomia em espera & $\geq$~168 dias & A medir. Depende da corrente de espera da placa \\
+    E14 & Vida útil e retorno por ciclo & $\geq$~5 anos e $\geq$~99\% & A medir no piloto. O mercado recircula de 80\% a 83\% \\
+    E15 & Integração com o antifurto da saída & Falha $<$~0,5\% e alarme indevido $\leq$~1\% & Em aberto. Falta a Riachuelo informar a tecnologia do portal \\
+    E16 & Estados distinguíveis & 4 estados, 2 canais cada & Atendida em parte. Há três estados luminosos, e a liberação também se vê pela garra aberta \\
+    E17 & Rádio certificado & 100\% & Exigida do fornecedor da placa \\
+    E18 & Tratamento de dados sem base legal & 0 & Depende do jurídico da Riachuelo \\
+\end{longtable}
+\endgroup
+\vspace{-0.6\baselineskip}
+\begin{center}
+    \footnotesize Fonte: Elaborado pelos autores (2026). A massa parcial foi calculada com as dimensões nominais e as densidades da Tabela~\ref{tab:const_especificacao}.
+\end{center}
+
+A única meta comprovadamente não atendida é o envelope. O conjunto cabe na largura, mas passa 22~mm no comprimento e 4~mm na altura. A altura vem da pilha do mecanismo, em que a embreagem, a prateleira, o ímã e o braço somam cerca de 26~mm antes de se contar o fundo e a tampa. O comprimento vem da distância que o ímã precisa manter da bobina de recarga e do tamanho da célula. Três caminhos podem reduzi-lo: um ímã mais baixo e de grau maior, a medição do afastamento mínimo real, hoje estimado em 30~mm, e uma célula mais curta.

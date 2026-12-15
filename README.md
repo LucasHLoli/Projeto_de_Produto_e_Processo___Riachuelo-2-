@@ -61,6 +61,14 @@ Dois scripts geram parte do conteúdo. Para mudar uma medida, uma tolerância ou
 
 **Premissa do R4:** a partir desta entrega, o produto é tratado como se fosse para produção em série, numa planta de 20 mil dispositivos por mês em dois turnos. A configuração adota as mudanças M1 a M8 do DFMA.
 
+### Relatório final (entrega 15/12)
+
+Arquivo principal: `relatorio_final.tex`; seções em `relatorio-final/` e apêndices em `relatorio-final/apendices/`. Para compilar no Overleaf: **Menu → Main document → `relatorio_final.tex`** (para voltar aos relatórios parciais, escolha `documento.tex`). Usa o mesmo preâmbulo e a mesma `bibliografia.bib`. O PDF compilado está em `relatorio-final/Relatorio_Final_TagAndGo.pdf`.
+
+**Falta preencher:** as lições aprendidas, em `relatorio-final/licoes-aprendidas.tex` (máximo de 5; aparecem em vermelho no PDF). O resumo executivo tem limite de 2 páginas.
+
+As figuras são as dos relatórios parciais. As fichas de processo, os desenhos, o FMEA e o plano de controle completos ficam nos Apêndices A a H. Se um número mudar nos relatórios parciais, atualize aqui também.
+
 ### Protótipo
 
 O protótipo físico (peças, fabricação, firmware e software) fica em [`prototipo/`](prototipo/README.md), organizado pela estrutura de produto do protótipo (códigos PT). Ele não entra no PDF.

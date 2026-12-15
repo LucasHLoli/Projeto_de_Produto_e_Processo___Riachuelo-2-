@@ -1,0 +1,308 @@
+\newpage
+\section{PROCESSO DE FABRICAÇÃO E DE MONTAGEM}
+\label{ap:processo}
+
+As fichas de fabricação consideram ordens de 5.000 peças, um quarto do volume mensal. Os parâmetros são de partida, tirados de catálogo, e serão ajustados no \textit{try-out} de cada molde.
+
+\subsection{Fichas de fabricação}
+
+\newcommand{\fichacab}{\textbf{Op.} & \textbf{Operação} & \textbf{Máquina} & \textbf{Ferramental e fixação} & \textbf{Parâmetros} & \textbf{Controle} \\}
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}c
+    >{\RaggedRight\arraybackslash}p{2.7cm}
+    >{\RaggedRight\arraybackslash}p{2.4cm}
+    >{\RaggedRight\arraybackslash}p{3.1cm}
+    >{\RaggedRight\arraybackslash}p{3.2cm}
+    >{\RaggedRight\arraybackslash}p{2.6cm}@{}}
+    \caption{Ficha de processo da base (TG-111) e da tampa (TG-112)}\label{tab:proc_carcaca}\\
+    \toprule
+    \multicolumn{6}{@{}p{15.4cm}@{}}{\textbf{Desenhos:} DE-01 e DE-02 \quad \textbf{Material:} PC/ABS, preto (base) e grau para marcação a laser (tampa) \quad \textbf{Bruto:} grânulos} \\
+    \midrule
+    \fichacab
+    \midrule
+    \endfirsthead
+    \toprule \fichacab \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    10 & Secar o material & Secador desumidificador & -- & 100~$^\circ$C por 3~h & Umidade residual por lote \\
+    20 & Injetar uma base e uma tampa por ciclo & Injetora de 150~t, com robô de retirada & Molde-família de duas placas e canal frio. Entrada na borda, fora da área do código na tampa & Massa a 250--270~$^\circ$C, molde a 60--80~$^\circ$C, ciclo de 45~s & Peso a cada hora. Visual em todas \\
+    30 & Separar o canal & Robô, com estação de corte & Faca aquecida & -- & Vestígio menor que 0,3~mm \\
+    40 & Inspecionar & Bancada de metrologia & Dispositivo de controle com pinos nas bordas de referência & Uma base e uma tampa a cada 2~h & Fundo de 1,50~mm, planicidade de 0,15~mm, posição do furo do pino \\
+    50 & Embalar & Manual & Caixa com separadores, tampa com a face externa para cima & 50 pares por caixa & Etiqueta de lote \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}c
+    >{\RaggedRight\arraybackslash}p{2.7cm}
+    >{\RaggedRight\arraybackslash}p{2.4cm}
+    >{\RaggedRight\arraybackslash}p{3.1cm}
+    >{\RaggedRight\arraybackslash}p{3.2cm}
+    >{\RaggedRight\arraybackslash}p{2.6cm}@{}}
+    \caption{Ficha de processo do suporte do mecanismo (TG-113)}\label{tab:proc_suporte}\\
+    \toprule
+    \multicolumn{6}{@{}p{15.4cm}@{}}{\textbf{Desenho:} DE-03 \quad \textbf{Material:} POM copolímero, natural \quad \textbf{Bruto:} grânulos \quad \textbf{Peso:} cerca de 4~g} \\
+    \midrule
+    \fichacab
+    \midrule
+    \endfirsthead
+    \toprule \fichacab \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    10 & Secar o material & Secador desumidificador & -- & 80~$^\circ$C por 2~h & Registro de lote \\
+    20 & Injetar duas peças por ciclo & Injetora de 50~t & Molde de duas cavidades, entrada na borda da prateleira, extratores nos pés e fora da prateleira & Massa a 190--210~$^\circ$C, molde a 80--100~$^\circ$C, recalque de 60--80~MPa por 8~s, ciclo de 25~s & Peso a cada hora. Visual em todas \\
+    30 & Separar o canal & Manual, na injetora & Alicate de corte rente & -- & Vestígio menor que 0,2~mm \\
+    40 & Estabilizar & Estante climatizada & Bandejas, peças apoiadas pelos pés & 24~h a 23~$^\circ$C & Data e hora no lote \\
+    50 & Inspecionar & Bancada de metrologia & Instrumentos do plano de controle (Tabela~\ref{tab:ctrl_plano}) & Amostragem do plano de controle & Características CC do DE-03 \\
+    60 & Embalar & Manual & Bandeja com divisórias, sem empilhar & 100 peças por caixa & Etiqueta de lote \\
+\end{longtable}
+\endgroup
+
+O poliacetal continua a contrair por horas depois da moldagem. Por isso a estabilização (operação 40) vem antes da inspeção.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}c
+    >{\RaggedRight\arraybackslash}p{2.7cm}
+    >{\RaggedRight\arraybackslash}p{2.4cm}
+    >{\RaggedRight\arraybackslash}p{3.1cm}
+    >{\RaggedRight\arraybackslash}p{3.2cm}
+    >{\RaggedRight\arraybackslash}p{2.6cm}@{}}
+    \caption{Ficha de processo da guia de luz (TG-412)}\label{tab:proc_guia}\\
+    \toprule
+    \multicolumn{6}{@{}p{15.4cm}@{}}{\textbf{Desenho:} DE-06 \quad \textbf{Material:} PC transparente, grau óptico, sem material moído \quad \textbf{Bruto:} grânulos} \\
+    \midrule
+    \fichacab
+    \midrule
+    \endfirsthead
+    \toprule \fichacab \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    10 & Secar o material & Secador desumidificador & -- & 120~$^\circ$C por 4~h & Umidade residual por lote \\
+    20 & Injetar oito peças por ciclo & Injetora de 50~t, em campanha após o suporte & Molde de oito cavidades com as faces ópticas polidas, entrada no colar & Massa a 290--310~$^\circ$C, molde a 90--110~$^\circ$C, ciclo de 20~s & Visual sob luz: bolhas e manchas \\
+    30 & Separar o canal & Manual & Alicate de corte rente & -- & Colar sem vestígio saliente \\
+    40 & Inspecionar & Bancada & Calibre anel passa-não-passa da janela da tampa & Cinco peças por cavidade a cada lote & Diâmetro do encaixe e transmissão da luz com LED-padrão \\
+    50 & Embalar & Manual & Saco plástico antiestático & 1.000 peças por saco & Etiqueta de lote \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}c
+    >{\RaggedRight\arraybackslash}p{2.7cm}
+    >{\RaggedRight\arraybackslash}p{2.4cm}
+    >{\RaggedRight\arraybackslash}p{3.1cm}
+    >{\RaggedRight\arraybackslash}p{3.2cm}
+    >{\RaggedRight\arraybackslash}p{2.6cm}@{}}
+    \caption{Ficha de processo do corpo da garra (TG-211)}\label{tab:proc_garra}\\
+    \toprule
+    \multicolumn{6}{@{}p{15.4cm}@{}}{\textbf{Desenho:} DE-04 \quad \textbf{Material:} liga AlSi9Cu3, pino de AISI 420 (TG-221) e TPE (SEBS) de 65~Shore~A \quad \textbf{Bruto:} lingotes da liga} \\
+    \midrule
+    \fichacab
+    \midrule
+    \endfirsthead
+    \toprule \fichacab \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    10 & Colocar os pinos no molde & Manual, com pinça & Bucha de posição na parte móvel & Dois pinos por ciclo & Presença do pino, sensor do molde \\
+    20 & Fundir sob pressão & Câmara fria de 125~t, com forno de espera & Matriz de aço para trabalho a quente, duas cavidades, gavetas nos munhões & Metal a 660--700~$^\circ$C, matriz a 180--220~$^\circ$C, ciclo de 45~s & Visual em todas: junta fria e porosidade \\
+    30 & Rebarbar & Prensa de rebarbar de 10~t & Estampo com o contorno da garra & -- & Visual \\
+    40 & Usinar os munhões e o alojamento da mola & Centro de usinagem vertical & Dispositivo de quatro peças, apoio na face do tecido e localização pelo pino. Fresa de metal duro de $\varnothing$~6~mm & 10.000~rpm, avanço de 600~mm/min, 2~min por fixação & Munhões com calibre passa-não-passa. Cota de 30,00~mm a cada 25 peças \\
+    50 & Acabar a superfície & Vibroacabadora. Conversão química em serviço contratado & Cestos, pino protegido por capa & 20~min de vibração & Certificado e aderência por lote \\
+    60 & Sobreinjetar o revestimento & Injetora vertical de 30~t & Molde de duas cavidades, com a garra como inserto & TPE a 190--220~$^\circ$C, molde a 40~$^\circ$C, ciclo de 30~s & Espessura de 1,0~mm. Arrancamento manual \\
+    70 & Inspecionar & Bancada, durômetro e dinamômetro & Dispositivo de perpendicularidade com relógio comparador & Uma peça a cada 50 & Pino com 48~HRC ou mais, perpendicularidade de 0,10~mm, extração acima de 180~N \\
+    80 & Embalar & Manual & Bandeja com alojamento, pino para cima & 50 peças por caixa & Etiqueta de lote \\
+\end{longtable}
+\endgroup
+
+O limite de 180~N na operação 70 é 1,5 vez a retenção da embreagem: numa tentativa de furto, a embreagem precisa ceder antes que o pino saia da garra.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}c
+    >{\RaggedRight\arraybackslash}p{2.7cm}
+    >{\RaggedRight\arraybackslash}p{2.4cm}
+    >{\RaggedRight\arraybackslash}p{3.1cm}
+    >{\RaggedRight\arraybackslash}p{3.2cm}
+    >{\RaggedRight\arraybackslash}p{2.6cm}@{}}
+    \caption{Ficha de processo do braço dos ímãs (TG-312)}\label{tab:proc_braco}\\
+    \toprule
+    \multicolumn{6}{@{}p{15.4cm}@{}}{\textbf{Desenho:} DE-05 \quad \textbf{Material:} alumínio 6061-T6 \quad \textbf{Bruto:} chapa de 2,5~mm, em placas de 150~$\times$~100~mm, 20 braços por placa} \\
+    \midrule
+    \fichacab
+    \midrule
+    \endfirsthead
+    \toprule \fichacab \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    10 & Cortar a chapa & Guilhotina & Batente de 150~mm & -- & Trena \\
+    20 & Facear a 2,00~mm & Centro de usinagem vertical & Mesa de vácuo. Fresa de facear de $\varnothing$~40~mm & 4.000~rpm, avanço de 1.000~mm/min & Espessura com micrômetro em quatro pontos \\
+    30 & Fresar os alojamentos & O mesmo, sem soltar a placa & Fresa de metal duro de $\varnothing$~6~mm, interpolação circular & 12.000~rpm, avanço de 600~mm/min & Profundidade de 0,50~mm na primeira peça da placa \\
+    40 & Fresar os furos duplo~D & O mesmo, sem soltar a placa & Fresa de metal duro de $\varnothing$~1,5~mm & 18.000~rpm, avanço de 150~mm/min & Calibre tampão com o perfil do eixo \\
+    50 & Fresar o contorno com pontes & O mesmo, sem soltar a placa & Fresa de metal duro de $\varnothing$~3~mm & 15.000~rpm, avanço de 500~mm/min & Visual \\
+    60 & Destacar e rebarbar & Bancada e tambor rotativo & Alicate & 10~min de tambor & Vestígio da ponte menor que 0,1~mm \\
+    70 & Anodizar & Serviço contratado & Gancheiras pelo furo & Anodização natural, 5 a 10~$\mu$m & Certificado e espessura da camada por lote \\
+    80 & Inspecionar & Projetor de perfil & Calibre de profundidade & Uma peça a cada 50 & Distância de 16,00~mm, profundidade e planicidade \\
+\end{longtable}
+\endgroup
+
+\subsection{Montagem}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}c >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{4.4cm} c c@{}}
+\caption{Plano macro do processo de montagem do Tag\&Go}
+\label{tab:plano_macro} \\
+\hline
+\textbf{Nº} & \textbf{Operação} & \textbf{Máquina, equipamento ou ferramenta} & \textbf{Origem} & \textbf{Tempo (s)} \\
+\hline
+\endfirsthead
+\multicolumn{5}{l}{\textit{Tabela~\thetable\ (continuação)}} \\
+\hline
+\textbf{Nº} & \textbf{Operação} & \textbf{Máquina, equipamento ou ferramenta} & \textbf{Origem} & \textbf{Tempo (s)} \\
+\hline
+\endhead
+\hline
+\multicolumn{5}{r}{\textit{continua na próxima página}} \\
+\endfoot
+\hline
+\endlastfoot
+\multicolumn{5}{l}{\textbf{Posto 0 -- Preparação (por lote)}} \\
+0.1 & Inspeção de recebimento por amostragem: campo dos ímãs, tensão das células e espessura e planicidade da prateleira do suporte & Gaussímetro, multímetro e paquímetro & Plano & Por lote \\
+0.2 & Gravação do código 2D na face da tampa & Máquina de marcação a laser, com gabarito de posicionamento da tampa & Plano & A cronometrar \\
+0.3 & Verificação da leitura do código e registro do endereço & Leitor de código 2D e computador & Plano & A cronometrar \\
+0.4 & Adesivo no alojamento do braço (TG-312) & Dosador de adesivo & 5 & 6,0 \\
+0.5 & Ímã único (TG-313) no braço, com a altura fixada pelo gabarito & Gabarito de colagem e pinça não magnética & 6 & 5,5 \\
+0.6 & Cura do adesivo & Estante de cura & Plano & Conforme o adesivo \\
+\multicolumn{3}{r}{\textit{Subtotal do Posto 0, sem gravação e cura}} & & \textit{11,5} \\
+\hline
+\multicolumn{5}{l}{\textbf{Posto 1 -- Subconjunto do mecanismo}} \\
+1.1 & Suporte (TG-113) no dispositivo de fixação & Dispositivo de fixação do suporte & 1 & 2,6 \\
+1.2 & Embreagem (TG-222) no alojamento do suporte & Manual & 2 & 3,5 \\
+1.3 & Microatuador (TG-311) no suporte, na posição de repouso & Manual & 3 & 3,8 \\
+1.4 & Braço com o ímã no eixo do microatuador, por pressão (M3) & Prensa manual de bancada, com batente de altura e ferramental não magnético & 4 & 6,8 \\
+1.5 & Chave da garra (TG-512) no suporte (M8) & Manual & 7 & 3,9 \\
+1.6 & Teste do subconjunto: folga entre o ímã e a prateleira, giro de 90$^\circ$ com retorno e liberação de um pino-padrão & Bancada de teste do mecanismo, com fonte, controlador de teste, pino-padrão e calibre de folga não magnético & Plano & A cronometrar \\
+\multicolumn{3}{r}{\textit{Subtotal do Posto 1, sem o teste}} & & \textit{20,6} \\
+\hline
+\multicolumn{5}{l}{\textbf{Posto 2 -- Subconjunto da tampa}} \\
+2.1 & Tampa (TG-112) no dispositivo, com a face gravada para baixo & Dispositivo de fixação da tampa, com apoio que protege a gravação & 8 & 2,6 \\
+2.2 & Guia de luz (TG-412) na tampa, por encaixe (M6) & Manual & 9 & 3,9 \\
+\multicolumn{3}{r}{\textit{Subtotal do Posto 2}} & & \textit{6,5} \\
+\hline
+\multicolumn{5}{l}{\textbf{Posto 3 -- Montagem final}} \\
+3.1 & Base (TG-111) no dispositivo de fixação & Dispositivo de fixação da base, em bancada antiestática & 10 & 2,6 \\
+3.2 & Bobina (TG-522) no fundo da base & Manual & 11 & 4,4 \\
+3.3 & Célula (TG-521) sobre a bobina & Manual, com procedimento de manuseio de célula de lítio & 12 & 3,3 \\
+3.4 & Placa (TG-511), já com o LED de três cores, sobre a célula & Manual, com pulseira antiestática & 13 & 4,3 \\
+3.5 & Subconjunto do mecanismo na base & Manual & 14 & 4,3 \\
+3.6 & Conectores da bobina, da célula, do microatuador e da chave da garra na placa & Manual, com pulseira antiestática & 15 & 16,0 \\
+3.7 & Subconjunto da tampa sobre a base, com as abas encaixadas (M4) & Manual & 16 & 4,3 \\
+3.8 & Dois parafusos da tampa (TG-121), no lado do mecanismo & Parafusadeira elétrica com controle de torque e ponta não imantada & 17 & 17,0 \\
+3.9 & Mola de abertura (TG-213) no alojamento da garra (M7) & Pinça; molas fornecidas separadas & 18 & 4,5 \\
+3.10 & Garra fundida (TG-211) nos mancais da tampa, por encaixe (M2 e M7) & Manual & 19 & 6,8 \\
+\multicolumn{3}{r}{\textit{Subtotal do Posto 3}} & & \textit{67,5} \\
+\hline
+\multicolumn{5}{l}{\textbf{Posto 4 -- Teste e cadastro}} \\
+4.1 & Dispositivo na base de recarga: detecção da recarga pela placa (M5) e indicação de recarga & Base de recarga & Plano & A cronometrar \\
+4.2 & Vínculo entre o código 2D e o identificador da placa no servidor & Leitor de código 2D e computador com o \textit{software} de cadastro & Plano & A cronometrar \\
+4.3 & Teste funcional: garra fechada sobre tecido-padrão, com indicação de travado; ordem de liberação, com abertura da garra e indicação de liberado & Computador com o \textit{software} de teste e tecido-padrão & Plano & A cronometrar \\
+4.4 & Ensaio de arrancamento (E12), por amostragem & Dinamômetro com dispositivo de tração & Plano & Por lote \\
+\hline
+\multicolumn{5}{l}{\textbf{Posto 5 -- Carga e embalagem}} \\
+5.1 & Carga da célula até o nível de armazenamento & Base de recarga & Plano & A cronometrar \\
+5.2 & Embalagem e identificação do lote & Caixas com divisórias & Plano & A cronometrar \\
+\hline
+\multicolumn{3}{r}{\textbf{Total das operações de montagem (Postos 0 a 3)}} & & \textbf{106,1} \\
+\end{longtable}
+}
+\begin{center}
+Fonte: Elaborado pelos autores (2026), com tempos da Tabela~\ref{tab:dfma_tempos_aprimorado}.
+\end{center}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.2cm} c >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{2.9cm}@{}}
+\caption{Máquinas, equipamentos e ferramentas da célula de montagem}
+\label{tab:plano_recursos} \\
+\hline
+\textbf{Recurso} & \textbf{Postos} & \textbf{Função} & \textbf{Tipo} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\textit{Tabela~\thetable\ (continuação)}} \\
+\hline
+\textbf{Recurso} & \textbf{Postos} & \textbf{Função} & \textbf{Tipo} \\
+\hline
+\endhead
+\hline
+\multicolumn{4}{r}{\textit{continua na próxima página}} \\
+\endfoot
+\hline
+\endlastfoot
+Máquina de marcação a laser & 0 & Gravar o código 2D na tampa & De mercado, ou serviço contratado \\
+Leitor de código 2D e computador & 0 e 4 & Verificar a gravação e vincular o código ao dispositivo & De mercado \\
+Dosador de adesivo & 0 & Aplicar dose constante no alojamento do ímã & De mercado \\
+Gabarito de colagem do ímã & 0 & Fixar a altura do ímã no braço & Específico \\
+Estante de cura & 0 & Manter os braços colados até o fim da cura & De mercado \\
+Dispositivos de fixação do suporte, da tampa e da base & 1, 2 e 3 & Posicionar a peça-base de cada subconjunto & Específicos \\
+Prensa manual de bancada com batente & 1 & Montar o braço no eixo por pressão, na altura de projeto & De mercado, com ferramental específico \\
+Pinças e calibre de folga não magnéticos & 0, 1 e 3 & Manusear o ímã e a mola e conferir a folga de 0,2~mm & De mercado \\
+Bancada de teste do mecanismo & 1 & Testar o giro, a folga e a liberação antes do fechamento & Específica \\
+Bancada antiestática com pulseira & 3 & Proteger a placa durante o manuseio e as ligações & De mercado \\
+Parafusadeira elétrica com controle de torque & 3 & Apertar os parafusos da tampa sem danificar as roscas no PC/ABS & De mercado, com ponta não imantada \\
+Base de recarga & 4 e 5 & Testar a recarga e carregar a célula para armazenamento & A mesma usada na loja \\
+\textit{Software} de cadastro e de teste & 4 & Registrar o dispositivo e comandar a liberação & Desenvolvido pela equipe \\
+Dinamômetro com dispositivo de tração & 4 & Ensaio de arrancamento por amostragem & De mercado, com dispositivo específico \\
+Gaussímetro, multímetro e paquímetro & 0 & Inspeção de recebimento & De mercado \\
+\end{longtable}
+}
+\begin{center}
+Fonte: Elaborado pelos autores (2026).
+\end{center}
+
+\subsection{Uso do gabarito de colagem}
+
+\begin{table}[H]
+    \centering
+    \caption{Sequência de uso do gabarito FD-01}
+    \label{tab:disp_uso}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        c
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}p{4.6cm}@{}}
+        \toprule
+        \textbf{Passo} & \textbf{Ação} & \textbf{Ferramenta} \\
+        \midrule
+        1 & Limpar os ninhos & Haste de latão \\
+        2 & Colocar um ímã em cada ninho e retirar o separador & Pinça não magnética \\
+        3 & Aplicar o epóxi no alojamento de cada braço desengraxado & Dosador volumétrico \\
+        4 & Encaixar os braços nos pinos, alojamento para baixo, e travar a tampa & Manual \\
+        5 & Curar em estufa por 30~min a 60~$^\circ$C & Estufa de bandejas \\
+        6 & Virar a placa sobre os pinos de extração e retirar os braços & Base de extração \\
+        7 & Medir a altura de um braço por placa: 13,80~$\pm$0,03~mm & Relógio comparador em desempeno \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}

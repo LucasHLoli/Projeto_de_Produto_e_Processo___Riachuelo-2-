@@ -1,0 +1,154 @@
+\newpage
+\section{FUNDAMENTAÇÃO DAS ESPECIFICAÇÕES-META}
+\label{ap:requisitos}
+
+A coluna de fundamentação separa os valores que têm fonte publicada dos que são metas da equipe.
+
+
+\begingroup
+\captionsetup{font=normalsize}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}
+    >{\RaggedRight\arraybackslash}p{0.9cm}
+    >{\RaggedRight\arraybackslash}p{3.2cm}
+    >{\RaggedRight\arraybackslash}p{3.2cm}
+    >{\RaggedRight\arraybackslash}p{2.4cm}
+    >{\RaggedRight\arraybackslash}p{4.4cm}@{}}
+    \caption{Especificações-meta associadas aos requisitos R01 a R07} \label{tab:especificacoes} \\
+    \toprule
+    \textbf{Código} & \textbf{Especificação} & \textbf{Unidade e forma de medição} & \textbf{Valor-meta ou faixa admissível} & \textbf{Fundamentação} \\
+    \midrule
+    \endfirsthead
+    \multicolumn{5}{c}{Tabela~\ref{tab:especificacoes} (continuação)} \\
+    \toprule
+    \textbf{Código} & \textbf{Especificação} & \textbf{Unidade e forma de medição} & \textbf{Valor-meta ou faixa admissível} & \textbf{Fundamentação} \\
+    \midrule
+    \endhead
+    \midrule
+    \multicolumn{5}{r}{\textit{continua na próxima página}} \\
+    \endfoot
+    \bottomrule
+    \multicolumn{5}{@{}p{14.1cm}@{}}{\footnotesize Fonte: Elaborado pelos autores (2026), com base em \citeonline{auburn2026acuracia} e \citeonline{consumidormoderno2025renner}.} \\
+    \endlastfoot
+    E01 & (R01; N03) Consultas em que o setor indicado pelo sistema coincide com o setor real da peça
+        & \%; 30 peças disponíveis sorteadas, em loja e em horário normal, com observador que confere o setor
+        & $\geq$~90 (aceito com $\geq$~27 setores corretos)
+        & O setor é o nível mínimo que resolve a dificuldade relatada (encontrar e confirmar a existência da peça) sem exigir localização precisa. N03 pesa 8,0\% no QFD, o que não justifica meta mais alta. Meta da equipe, sem referência publicada \\
+    \addlinespace
+    E02 & (R02; N05) Consultas em que a disponibilidade (existe ou não, por produto e tamanho) coincide com a contagem física
+        & \%; 50 combinações de produto e tamanho comparadas à contagem física
+        & $\geq$~95 (aceito com $\geq$~48 corretas), com estoque atualizado há no máximo 24\,h
+        & As entrevistas registraram perda de confiança após divergências entre site e loja, e a meta admite uma divergência em cada 20 consultas. Sem leitura automática do estoque, a acurácia por produto fica entre 55\% e 65\% \cite{auburn2026acuracia}, e por isso a meta depende do limite de 24\,h. Meta da equipe; validar com os registros de estoque da Riachuelo \\
+    \addlinespace
+    E03 & (R03; DE01, DE05) Tempo entre o toque em ``Pagar'' e a confirmação exibida ao cliente
+        & s; cronometragem por etapa em $\geq$~20 compras, com rede móvel em cobertura normal; exclui fila, liquidação assíncrona do meio de pagamento e atrasos de terceiros
+        & Mediana $\leq$~45 e percentil 80 $\leq$~60
+        & Não há referência publicada. Os valores são hipóteses de trabalho da equipe, e o percentil 80 impede que a cauda de tempos reproduza a fila. Substituir pelas medições das visitas às lojas \\
+    \addlinespace
+    E04 & (R03, complementar) Tempo entre a confirmação do pagamento e a etiqueta livre para retirada
+        & s; cronometragem em bancada e no teste de usabilidade, $\geq$~20 liberações
+        & $\leq$~3 (meta preliminar)
+        & Meta preliminar da equipe, a confirmar com o protótipo \\
+    \addlinespace
+    E05 & (R04; DE05) Participantes que identificam a peça, pagam e liberam a etiqueta sem ajuda de funcionário
+        & \%; teste de usabilidade com 20 participantes, compra padrão de uma peça, observação estruturada
+        & $\geq$~80 (aceito com $\geq$~16 conclusões autônomas)
+        & A Riachuelo tem 0\% de autonomia com o caixa tradicional. O único valor publicado é o da Renner, com 38\% dos pagamentos nos terminais de autoatendimento \cite{consumidormoderno2025renner}, que mede outra grandeza. A equipe não fixou 100\% porque as entrevistas mostraram clientes que preferem atendimento em compras mais complexas (DE05). Meta da equipe \\
+    \addlinespace
+    E06 & (R05; DE05) Participantes que concluem o fluxo principal sem erro na primeira tentativa e sem instruções adicionais
+        & \%; mesmo teste de E05, com registro de erros por observador
+        & $\geq$~85 (aceito com $\geq$~17 de 20 sem erro)
+        & Não há referência publicada. Difere de E05 porque conta apenas conclusões corretas na primeira tentativa, e E05 admite novas tentativas sem funcionário. Meta da equipe \\
+    \addlinespace
+    E07 & (R06; N06, D03, DE01) Tentativas em que a autorização de liberação, a confirmação exibida e o estado real da transação coincidem
+        & \%; ensaio em bancada com $\geq$~200 tentativas, válidas e inválidas (pagamento recusado, pendente ou expirado; reutilização de autorização; abertura com destacador magnético comercial)
+        & 100 (0 divergências)
+        & Liberar uma peça sem pagamento confirmado anula a função antifurto, e uma confirmação divergente reproduz a desconfiança relatada nas entrevistas. Com 0 falhas em 200 tentativas, a taxa real de falha é inferior a cerca de 1,5\% com 95\% de confiança (regra dos três, 3/$n$). Decisão de projeto \\
+    \addlinespace
+    E08 & (R07; N08) Cenários de falha catalogados que possuem alternativa humana capaz de concluir a compra
+        & \%; revisão do fluxo e teste de mesa de cada cenário do catálogo
+        & 100 dos cenários catalogados
+        & A automação não pode deixar o cliente sem saída. Decisão de projeto \\
+    \addlinespace
+    E09 & (R07, complementar) Tempo para concluir a compra pela alternativa humana, a partir da localização da compra pelo funcionário
+        & s; teste de mesa cronometrado, $\geq$~5 repetições por cenário do catálogo
+        & $\leq$~60 (meta preliminar)
+        & O limite evita que a via humana reproduza a fila (DE01). Estimativa preliminar da equipe \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\captionsetup{font=normalsize}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}
+    >{\RaggedRight\arraybackslash}p{0.9cm}
+    >{\RaggedRight\arraybackslash}p{3.2cm}
+    >{\RaggedRight\arraybackslash}p{3.2cm}
+    >{\RaggedRight\arraybackslash}p{2.4cm}
+    >{\RaggedRight\arraybackslash}p{4.4cm}@{}}
+    \caption{Especificações-meta associadas a outros critérios relevantes para o produto} \label{tab:especificacoes_outros} \\
+    \toprule
+    \textbf{Código} & \textbf{Especificação} & \textbf{Unidade e forma de medição} & \textbf{Valor-meta ou faixa admissível} & \textbf{Fundamentação} \\
+    \midrule
+    \endfirsthead
+    \multicolumn{5}{c}{Tabela~\ref{tab:especificacoes_outros} (continuação)} \\
+    \toprule
+    \textbf{Código} & \textbf{Especificação} & \textbf{Unidade e forma de medição} & \textbf{Valor-meta ou faixa admissível} & \textbf{Fundamentação} \\
+    \midrule
+    \endhead
+    \midrule
+    \multicolumn{5}{r}{\textit{continua na próxima página}} \\
+    \endfoot
+    \bottomrule
+    \multicolumn{5}{@{}p{14.1cm}@{}}{\footnotesize Fonte: Elaborado pelos autores (2026), com base em \citeonline{hexport2026pencil}, \citeonline{lojaautomacao2026minitag}, \citeonline{renner2026resultados}, \citeonline{sensormatic2024recirculacao}, \citeonline{pact2026etiquetas}, \citeonline{brasil2018lgpd}, \citeonline{anatel2017res680} e \citeonline{anatel2019res715}.} \\
+    \endlastfoot
+    E10 & Envelope externo do que fica preso à peça (comprimento, largura e altura)
+        & mm; paquímetro em cinco exemplares
+        & Máximo de $98 \times 82 \times 26$; se a identificação for por código gráfico, menor lado da face superior $\geq$~28
+        & O limite superior é o envelope do desenho inicial, de 7 a 13 vezes o volume das etiquetas comerciais: a \textit{pencil} mede $60 \times 18 \times 15$\,mm \cite{hexport2026pencil}, e a \textit{mini tag} mede 48 por 42\,mm em comprimento e largura \cite{lojaautomacao2026minitag}, com espessura a medir. Não vem de norma e deve ser reduzido se o conceito permitir. O limite inferior vem do código gráfico de 28\,mm adotado na representação inicial \\
+    \addlinespace
+    E11 & Massa do que fica preso à peça
+        & g; balança de precisão; teste de caimento em tecido leve, com deformação da peça não superior à causada pela etiqueta comercial de referência, após 24\,h
+        & $\leq$~130 (limite preliminar)
+        & A \textit{pencil} pesa 10\,g em 16,2\,cm$^3$, densidade efetiva de 0,62\,g/cm$^3$. Aplicada ao envelope de E10 (208,9\,cm$^3$), dá cerca de 129\,g. O valor é estimativa de engenharia, e o critério de caimento é comparativo porque a equipe não encontrou norma nem dado sobre o peso máximo aceitável \\
+    \addlinespace
+    E12 & Força de tração axial suportada no estado travado, sem liberar
+        & N; dinamômetro; cinco exemplares do dispositivo e cinco da etiqueta comercial, na mesma montagem de ensaio
+        & $\geq$ o maior entre 120\,N e o valor medido na etiqueta comercial de referência
+        & Decorre da proteção contra furto do enunciado do problema e de E07. O valor de 120\,N é meta preliminar da equipe. Não há ficha técnica de fabricante com a força das etiquetas atuais, e a única referência encontrada, uma patente expirada de etiqueta rígida, cita de 356 a 556\,N \cite{googlepatents2006us7148805}. A regra do maior valor evita aceitar um dispositivo mais fraco que o atual \\
+    \addlinespace
+    E13 & Tempo de espera em estado travado sem recarga nem troca de energia, se o dispositivo tiver fonte própria
+        & dias; medição da corrente de espera e ensaio acelerado
+        & $\geq$~168 (duas vezes o ciclo médio de 84\,dias)
+        & O ciclo médio de 84\,dias é premissa do projeto (60 dias na loja mais as etapas logísticas), com a permanência em loja ancorada no prazo médio de estoques de 95\,dias da Renner no quarto trimestre de 2025 \cite{renner2026resultados}. A permanência real na Riachuelo não foi verificada. Vale só se houver fonte de energia própria, o que a especificação não impõe \\
+    \addlinespace
+    E14 & Vida útil do dispositivo; taxa de retorno por ciclo de uso
+        & anos; \%; registro da frota por identificador do dispositivo e ensaio de ciclos em bancada
+        & $\geq$~5 anos (cerca de 22 ciclos de 84\,dias); retorno $\geq$~99\% por ciclo
+        & A recirculação de etiquetas rígidas no mercado fica entre 80\% e 83\% \cite{sensormatic2024recirculacao,pact2026etiquetas}, o que corresponde a uma perda média a cada 5 a 6 usos, calculada como $1/(1-\eta)$. A meta de 99\% é da equipe e supera a referência porque o dispositivo custa mais que uma etiqueta comum e o reuso é premissa do projeto \\
+    \addlinespace
+    E15 & Peças não liberadas que saem sem alarme; alarmes em compras pagas
+        & \% das passagens; passagens pelo sistema de saída da loja piloto: $\geq$~600 de peça não liberada e $\geq$~300 de peça paga
+        & Falha de detecção $<$~0,5; alarme indevido $\leq$~1 (metas preliminares)
+        & Decorre de N06 (peso de 22,3\% no QFD). As metas são do esboço de requisitos da equipe. Pela regra dos três, 600 passagens sem falha sustentam falha inferior a 0,5\%, e 300 sem alarme indevido, inferior a 1\%, com 95\% de confiança. O tipo de sistema de saída da Riachuelo precisa ser confirmado na loja piloto \\
+    \addlinespace
+    E16 & Estados do dispositivo (travada, autorizada, liberada e erro) distinguíveis por mais de um canal sensorial
+        & estados; canais; teste com cinco pessoas, incluindo simulação de daltonismo, que identificam cada estado
+        & 4 estados, cada um por $\geq$~2 canais
+        & Decorre de D03 e de E06. Dois canais evitam depender de um único sentido, e os quatro estados vêm do fluxo de uso. Meta da equipe \\
+    \addlinespace
+    E17 & Equipamentos de radiocomunicação certificados
+        & \%; conferência documental de certificados
+        & 100 antes do uso em loja
+        & Resoluções da Anatel 680/2017 e 715/2019 \cite{anatel2017res680,anatel2019res715}. Meta de conformidade, sem tolerância; aplicabilidade a confirmar com o organismo certificador \\
+    \addlinespace
+    E18 & Tratamentos de dados pessoais sem base legal
+        & tratamentos; conferência do registro de tratamento de dados
+        & 0
+        & LGPD, Lei 13.709/2018 \cite{brasil2018lgpd}, e voz D07, sobre privacidade de dados de comportamento. Meta de conformidade, sem tolerância; aplicabilidade a confirmar com o jurídico da Riachuelo \\
+\end{longtable}
+\endgroup

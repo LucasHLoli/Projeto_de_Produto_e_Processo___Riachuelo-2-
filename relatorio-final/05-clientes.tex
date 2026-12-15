@@ -1,0 +1,262 @@
+\section{CLIENTES E LEVANTAMENTO DE NECESSIDADES}
+\label{sec:clientes}
+
+\subsection{Identificação dos clientes e usuários}
+\label{subsec:atores}
+
+O projeto tem dois níveis de cliente, e boa parte das decisões deste relatório depende de saber de qual deles se fala. No primeiro, o dispositivo e o sistema são vendidos ao varejista, que decide a compra e paga por ela. No segundo, dentro da loja, o mesmo produto serve ao consumidor, que escolhe, paga e leva a roupa. Entre os dois estão as pessoas da própria Riachuelo que vão conviver com a solução todos os dias. A Tabela~\ref{tab:atores} reúne esses papéis.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Clientes e usuários do projeto}
+    \label{tab:atores}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{3.0cm}
+        >{\RaggedRight\arraybackslash}p{3.6cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}p{2.9cm}@{}}
+        \toprule
+        \textbf{Papel} & \textbf{Quem é} & \textbf{O que espera do produto} & \textbf{Como foi estudado} \\
+        \midrule
+        Cliente externo (B2B) & O varejista. A Riachuelo é a referência do projeto & Menos fila sem aumento das perdas, com custo que caiba na operação & Visita e clínica de preços \\
+        Usuário externo & O consumidor da loja & Pagar rápido, sair sem constrangimento e ter ajuda quando precisar & Survey e entrevistas \\
+        Cliente interno, operação & Vendas, estoque, reposição, caixa e segurança & Aplicar, recolher e destravar sem atrapalhar a rotina & Não investigado \\
+        Cliente interno, gestão & Média e alta gerência & Retorno econômico, indicadores e risco controlado & Não investigado \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+A equipe não teve acesso estruturado à operação e à gestão da Riachuelo para conduzir entrevistas com esses grupos. Eles continuam registrados como atores relevantes, e essa é uma lacuna do trabalho, já que é a operação quem vai prender, recolher e destravar os dispositivos.
+
+\subsection{Planejamento da pesquisa}
+\label{sec:pesquisa_clientes_usuarios}
+\label{subsec:clientes_lacunas}
+
+A observação inicial nas lojas sugeriu que o consumidor do formato premium e o do formato popular se relacionam de maneira diferente com o vendedor e com o autoatendimento. A equipe partiu dessa divisão para formular quatro hipóteses:
+
+\begin{itemize}
+    \item H1: no Cliente Premium, a dependência do vendedor para decidir a compra está diminuindo;
+    \item H2: o mesmo movimento pode ocorrer no Cliente Popular, em outro ritmo;
+    \item H3: além da fila e do pagamento, a fricção da compra pode vir da falta de produto, da dificuldade de achar itens e da integração entre loja e canal digital;
+    \item H4: os dois grupos valorizam o atendimento humano em momentos diferentes da jornada.
+\end{itemize}
+
+Para testá-las, foram combinados dois instrumentos. As entrevistas individuais semiestruturadas serviram para reconstruir compras recentes e entender o motivo de cada comportamento. A equipe preferiu a conversa individual ao grupo focal porque temas como orçamento apertado e insegurança na escolha tendem a ser suavizados diante de outras pessoas. Foram onze entrevistas de 20 a 30 minutos, com participantes que haviam comprado roupa em loja física nos três meses anteriores (Figura~\ref{fig:entrevista_thiago}). A conversa partia da experiência do entrevistado, e o conceito da etiqueta só era apresentado no fim, para que necessidades não previstas pudessem aparecer. O roteiro está no Apêndice~\ref{ap:pesquisa}.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Registro de uma das entrevistas individuais}
+    \includegraphics[width=0.5\textwidth]{imagens/análise_clientes/EntrevistaThiago.png}
+    \label{fig:entrevista_thiago}
+    \source{Acervo dos autores (2026).}
+\end{figure}
+
+O survey mediu, numa amostra maior, a frequência e a importância de cada fricção. O questionário tinha 25 campos, com afirmações em escala de concordância de 1 a 5 e perguntas de frequência, distribuídos em cinco blocos: disponibilidade de produtos, atendimento e autonomia, filas e pagamento, confiança em tecnologia e segurança na compra (Figuras~\ref{fig:survey_likert} e~\ref{fig:survey_frequencia}). Nenhuma afirmação perguntava diretamente se a pessoa gostaria da etiqueta, para não induzir a resposta. Foram obtidas 142 respostas.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \caption{Exemplo de bloco em escala de concordância}
+        \label{fig:survey_likert}
+        \includegraphics[width=\linewidth]{imagens/pesquisa/likert.png}
+        \source{Elaborado pelos autores (2026).}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \caption{Exemplo de pergunta de frequência}
+        \label{fig:survey_frequencia}
+        \includegraphics[width=\linewidth]{imagens/pesquisa/desistencia.png}
+        \source{Elaborado pelos autores (2026).}
+    \end{minipage}
+\end{figure}
+
+\subsection{Caracterização da amostra}
+\label{sec:caracterizacao}
+
+A amostra do survey concentrou-se na faixa de 25 a 34 anos (32\% dos respondentes), seguida pelas faixas de 35 a 44 e de 45 a 54 anos (17\% cada). O gênero predominante foi o feminino (53\%), seguido do masculino (42\%), e uma pequena parcela se declarou não binária ou preferiu não informar. Quanto à frequência de compra em loja física, as respostas dividiram-se entre \emph{mensalmente} (44\%) e \emph{algumas vezes ao ano} (43\%), com uma minoria comprando mais de uma vez por mês (13\%). Os respondentes distribuíram-se por vinte shoppings e regiões de São Paulo e Campinas, sem concentração forte em nenhum deles, o que limita qualquer leitura por loja específica. Esses dados estão representados na Figura~\ref{fig:perfil_demografico}.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Perfil demográfico (faixa etária) e frequência de compra em loja física da amostra do survey (n = 142)}
+    \includegraphics[width=0.8\textwidth]{imagens/análise_clientes/08_perfil_demografico.png}
+    \label{fig:perfil_demografico}
+    \source{Elaborado pelos autores (2026).}
+\end{figure}
+
+A frequência de compra praticamente não se relacionou com o comportamento na loja, e a idade teve associação fraca. A orientação para autonomia e tecnologia cai de uma média de 62, numa escala de 0 a 100, entre 18 e 24 anos, para valores entre 40 e 45 depois dos 45 anos, mas a variação dentro de cada faixa é grande (Figura~\ref{fig:idade}). Há respondente de 60 anos com pontuação maior do que a de outro de 25. Por isso a equipe não usou a idade para separar os clientes e procurou os grupos no próprio comportamento.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Orientação autonomia-tecnologia-eficiência por faixa etária}
+    \includegraphics[width=0.8\textwidth]{imagens/análise_clientes/07_autonomia_por_idade.png}
+    \label{fig:idade}
+    \source{Elaborado pelos autores (2026).}
+\end{figure}
+
+\subsection{Segmentação dos consumidores por comportamento}
+\label{sec:clusters}
+
+Os grupos de clientes foram identificados a partir dos padrões de resposta do survey. O primeiro passo foi agrupar os itens do questionário em cinco dimensões comportamentais: autonomia (preferência por resolver e pagar sozinho, com os itens de dependência do vendedor invertidos), confiança em tecnologia, pré-pesquisa digital (consulta a site ou aplicativo antes de ir à loja), sensibilidade à fila e dor de disponibilidade (dificuldade de encontrar tamanho ou cor, desconhecimento prévio do estoque e saídas sem comprar).
+
+Em seguida, a equipe examinou a correlação entre essas dimensões, representada na Figura~\ref{fig:correlacao}. Quatro delas, autonomia, confiança em tecnologia, pré-pesquisa digital e sensibilidade à fila, apresentaram correlação forte entre si (de 0,77 a 0,92): nesta amostra, quem se mostrou mais autônomo também confiou mais em tecnologia, pesquisou mais antes de ir à loja e se incomodou mais com fila. A dor de disponibilidade, em contraste, mostrou-se quase independente das outras quatro, com correlações entre $-0,22$ e $0,15$.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Correlação entre as cinco dimensões comportamentais construídas a partir do survey (n = 142)}
+    \includegraphics[width=0.8\textwidth]{imagens/análise_clientes/02_correlacao_dimensoes.png}
+    \label{fig:correlacao}
+    \source{Elaborado pelos autores (2026).}
+\end{figure}
+
+Na prática, isso reduziu as diferenças entre os respondentes a dois eixos. O primeiro combina as quatro dimensões correlacionadas e foi chamado de orientação para autonomia, tecnologia e eficiência. O segundo é a dor de disponibilidade. A correlação alta entre as quatro primeiras pode refletir um perfil coerente, de quem tem rotina apertada e usa tecnologia para ganhar tempo, mas também pode vir do hábito de responder da mesma forma a afirmações parecidas. Os dados não permitem separar as duas explicações, e o padrão foi lido como próprio desta amostra.
+
+Com os dois eixos definidos, a equipe testou \emph{k-means} e clusterização hierárquica (Ward) para números de grupos entre 2 e 7 e comparou o coeficiente de silhueta de cada solução. Os dois métodos convergiram para os mesmos números e tamanhos de grupo, e o melhor equilíbrio entre coesão e interpretabilidade apareceu com quatro grupos (silhueta de 0,55). A solução com cinco grupos melhorou marginalmente a silhueta, mas isolou um grupo de apenas nove respondentes, que a equipe tratou como ruído estatístico. A distribuição dos respondentes nos dois eixos e o tamanho de cada grupo estão representados nas Figuras~\ref{fig:clusters_scatter} e \ref{fig:tamanho_clusters}.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Distribuição dos respondentes nos dois eixos usados para a clusterização exploratória: orientação autonomia-tecnologia-eficiência e dor de disponibilidade (n = 142)}
+    \includegraphics[width=0.6\textwidth]{imagens/análise_clientes/03_clusters_scatter.png}
+    \label{fig:clusters_scatter}
+    \source{Elaborado pelos autores (2026).}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Tamanho dos quatro agrupamentos exploratórios identificados (n = 142)}
+    \includegraphics[width=0.8\textwidth]{imagens/análise_clientes/04_tamanho_clusters.png}
+    \label{fig:tamanho_clusters}
+    \source{Elaborado pelos autores (2026).}
+\end{figure}
+
+A Tabela~\ref{tab:grupos} descreve os quatro grupos e a consequência de cada um para o produto.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Grupos de consumidores identificados e implicações para o produto}
+    \label{tab:grupos}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{2.7cm}
+        >{\centering\arraybackslash}p{1.6cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{Grupo} & \textbf{Amostra} & \textbf{Características} & \textbf{Implicação para o produto} \\
+        \midrule
+        Dependentes de atendimento & 55 (39\%) & Todos consideram o vendedor importante na prova, e 73\% não confiam em pagar pelo celular. Entre eles, 96\% rejeitam a saída sem checagem & O atendimento humano precisa continuar disponível. O ganho é indireto, com mais vendedores no salão \\
+        Pragmáticos equilibrados & 44 (31\%) & Posição intermediária nos dois eixos. Diante da saída sem checagem, 91\% ficaram neutros & Via rápida e opcional para compras simples \\
+        Autônomos digitais & 30 (21\%) & Todos já desistiram de alguma compra por causa de fila e todos aceitam a saída sem checagem & Público primário, para o qual o fluxo foi desenhado \\
+        Frustrados com disponibilidade & 13 (9\%) & Saem com frequência sem comprar porque não encontram tamanho ou cor & O encaixe está na consulta de disponibilidade, que depende da integração com o estoque \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+\subsection{Aceitação da compra sem checagem manual}
+\label{sec:quantitativa}
+
+A pergunta mais importante para o projeto era se a pessoa confiaria numa compra sem checagem na saída, desde que o pagamento já estivesse confirmado. No conjunto da amostra, 24\% concordaram, 39\% ficaram neutros e 37\% discordaram (Figura~\ref{fig:confianca_geral}). Lido sozinho, esse número sugeriria uma ideia pouco atraente para quase todo mundo.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Distribuição de respostas ao item de confiança em processo de compra sem checagem manual na saída, desde que o pagamento já esteja confirmado (n = 142)}
+    \includegraphics[width=0.8\textwidth]{imagens/análise_clientes/01_confianca_sem_checagem.png}
+    \label{fig:confianca_geral}
+    \source{Elaborado pelos autores (2026).}
+\end{figure}
+
+Separadas por grupo, as respostas contam outra história (Figura~\ref{fig:confianca_cluster}). A aceitação é total entre os autônomos digitais e nula entre os dependentes de atendimento. A desistência por causa da fila segue o mesmo desenho, pois todos os autônomos digitais já abandonaram uma compra por esse motivo, e 17\% fazem isso com frequência, a maior proporção entre os grupos (Figura~\ref{fig:desistencia_cluster}). O incômodo com a fila, portanto, é forte, mas se concentra numa parte identificável dos clientes.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Distribuição de respostas ao item de confiança em processo de compra sem checagem manual na saída, por agrupamento (n = 142)}
+    \includegraphics[width=0.8\textwidth]{imagens/análise_clientes/05_confianca_por_cluster.png}
+    \label{fig:confianca_cluster}
+    \source{Elaborado pelos autores (2026).}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Frequência com que os respondentes já desistiram de uma compra por causa da fila, por agrupamento (n = 142)}
+    \includegraphics[width=0.8\textwidth]{imagens/análise_clientes/06_desistencia_fila_por_cluster.png}
+    \label{fig:desistencia_cluster}
+    \source{Elaborado pelos autores (2026).}
+\end{figure}
+
+Esses resultados levaram a uma decisão que acompanha o restante do projeto. O Tag\&Go foi concebido como uma opção ao lado do caixa, e nunca como substituto dele.
+
+\subsection{Resultados das entrevistas}
+\label{sec:qualitativa}
+\label{sec:integracao}
+
+As entrevistas ajudaram a entender o que o questionário não explica. Três achados influenciaram o produto.
+
+O primeiro é que a vontade de resolver sozinho muda ao longo da mesma compra. Ela aparece com força na escolha e na prova e desaparece quando a peça não está na arara, situação em que até os entrevistados mais independentes procuram um vendedor. O segundo diz respeito ao receio com a tecnologia. Para quem depende de ajuda, perder o contato com um funcionário preocupa mais do que uma falha do sistema, e por isso toda falha do produto precisa ter uma saída com atendimento humano. O terceiro é o medo de ser visto como alguém que não pagou, citado por uma entrevistada ao imaginar a etiqueta abrindo errado na saída. Embora pouco frequente, esse risco de constrangimento é diferente de um erro técnico ou de cobrança, e motivou o indicador luminoso que mostra a qualquer pessoa que a peça foi liberada.
+
+Quanto às hipóteses, H3 foi sustentada, com a disponibilidade aparecendo como fricção relevante em parte da amostra, e H4 foi sustentada em parte. H1 e H2 tratam de uma mudança ao longo do tempo, que uma pesquisa feita num único momento não consegue verificar. A divisão inicial entre premium e popular explicou pouco do comportamento e foi substituída pelos quatro grupos.
+
+\subsection{Necessidades, desejos e demandas}
+\label{sec:ndd}
+
+Os achados foram traduzidos em vinte vozes do cliente, classificadas em três tipos. Necessidade é uma condição para que a compra aconteça de forma adequada. Desejo é uma preferência cuja falta não impede a compra. Demanda é uma necessidade ou um desejo ligado a um comportamento recorrente, como desistir na fila. Cada voz foi escrita do ponto de vista do resultado que o cliente busca, sem mencionar a solução (Tabela~\ref{tab:vozes}). A rastreabilidade de cada item às evidências está no Apêndice~\ref{ap:pesquisa}.
+
+\begingroup
+\footnotesize\singlespacing
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}
+    >{\RaggedRight\arraybackslash}p{1.1cm}
+    >{\RaggedRight\arraybackslash}p{9.3cm}
+    >{\RaggedRight\arraybackslash}p{2.6cm}
+    >{\centering\arraybackslash}p{1.5cm}@{}}
+    \caption{Vozes do cliente e seleção para a casa da qualidade}\label{tab:vozes}\\
+    \toprule
+    \textbf{Código} & \textbf{Voz do cliente} & \textbf{Grupo mais ligado} & \textbf{QFD} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Código} & \textbf{Voz do cliente} & \textbf{Grupo mais ligado} & \textbf{QFD} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    \multicolumn{4}{@{}l}{\textit{Necessidades}} \\
+    N01 & Ter apoio humano para confirmar a escolha e ajudar na prova & Dependentes & \\
+    N02 & Ter a quem recorrer se algo der errado numa compra menos assistida & Dependentes & \\
+    N03 & Encontrar o tamanho, a cor ou o modelo com esforço razoável & Frustrados & Sim \\
+    N04 & Obter ajuda para localizar uma peça que não está na arara & Todos & \\
+    N05 & Confiar que o estoque informado no canal digital é o da loja & Todos & Sim \\
+    N06 & Concluir a compra sem constrangimento na saída & Todos & Sim \\
+    N07 & Comprar para outra pessoa sem poder verificar o caimento & Caso específico & \\
+    N08 & Manter a opção de atendimento humano mesmo com autoatendimento & Dependentes & Sim \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Desejos}} \\
+    D01 & Escolher e experimentar sem abordagem insistente & Autônomos & \\
+    D02 & Ter uma segunda opinião em peças formais ou de maior valor & Caso específico & \\
+    D03 & Receber confirmação clara e imediata do pagamento & Todos & Sim \\
+    D04 & Ser atendido por um vendedor que conhece o próprio estilo & Dependentes & \\
+    D05 & Ter orientação para acertar o tamanho de outra pessoa & Caso específico & \\
+    D06 & Passear pela loja sem pressão de tempo & Pragmáticos & \\
+    D07 & Ter privacidade sobre os dados de uso de produtos conectados & Caso isolado & \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Demandas}} \\
+    DE01 & Reduzir a espera no caixa nos períodos de maior movimento & Autônomos & Sim \\
+    DE02 & Ampliar os provadores em dias de alta demanda & Dependentes & \\
+    DE03 & Ter mais vendedores em promoções e fins de semana & Dependentes & \\
+    DE04 & Saber se o produto está na loja antes de ir até ela & Frustrados & \\
+    DE05 & Pagar rápido em compras simples, sem perder o atendimento nas demais & Pragmáticos & Sim \\
+\end{longtable}
+\endgroup
+\vspace{-0.6\baselineskip}
+\begin{center}
+    \footnotesize Fonte: Elaborado pelos autores (2026).
+\end{center}
+
+\subsection{Limitações da pesquisa}
+\label{subsec:limitacoes_pesquisa}
+
+A amostra descreve os padrões observados neste estudo e não permite estimar proporções para o conjunto de clientes da Riachuelo. Os entrevistados foram escolhidos entre pessoas próximas à equipe, o recrutamento do survey não foi documentado e os horários registrados no arquivo exportado se concentram em poucos minutos, de modo que não servem como data de coleta. Alguns itens do questionário variaram pouco e ajudaram pouco a distinguir respondentes. Os resultados orientaram o projeto como hipóteses e precisam ser confirmados no piloto em loja.

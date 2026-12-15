@@ -1,0 +1,119 @@
+\section{PROCESSO DE FABRICAÇÃO E MONTAGEM}
+\label{sec:processo}
+
+\subsection{Decisão de fazer ou comprar}
+\label{sec:componentes_externos}
+\label{subsec:fornecedores}
+
+A partir do projeto detalhado, o Tag\&Go passou a ser tratado como produto de série, com uma planta dimensionada para 20 mil dispositivos por mês em dois turnos, volume compatível com a frota de uma grande rede. A equipe separou os itens que guardam o diferencial do produto dos que qualquer fornecedor consegue atender (Tabela~\ref{tab:ext_decisao}).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Decisão de fazer ou comprar}
+    \label{tab:ext_decisao}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{2.3cm}
+        >{\RaggedRight\arraybackslash}p{4.4cm}
+        >{\RaggedRight\arraybackslash}p{2.7cm}
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{Classe} & \textbf{Itens} & \textbf{Decisão} & \textbf{Motivo} \\
+        \midrule
+        Estratégicos & Base (TG-111), tampa (TG-112), suporte (TG-113), garra (TG-211), braço (TG-312) e guia de luz (TG-412) & Fabricar na planta & Definem a geometria da liberação e a forma que prende a roupa. Com 20 mil peças por mês, cada processo ocupa uma máquina por boa parte dos dois turnos (Seção~\ref{subsec:ocupacao}) \\
+        Estratégicos comprados & Embreagem de esferas (TG-222) e placa de controle (TG-511) & Comprar sob especificação & A embreagem já é fabricada em grande volume para as etiquetas rígidas. A placa é montada por um fornecedor de eletrônica, com o esquema e o \textit{firmware} da empresa \\
+        Comuns & Pino (TG-221), mola (TG-213), ímã (TG-313) e bobina (TG-522) & Comprar sob medida, com cotação & Itens simples, com vários fornecedores capazes \\
+        \textit{Commodities} & Parafusos (TG-121), microatuador (TG-311), chave (TG-512) e célula (TG-521) & Comprar por catálogo & Componentes padronizados, escolhidos por norma ou ficha técnica \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+A embreagem e a placa são desenvolvidas em conjunto com o fornecedor, porque o campo que abre uma e o consumo da outra definem o restante do mecanismo. Para os três itens que mais pesam no funcionamento, a embreagem, a placa e o ímã, foram identificados fornecedores candidatos, ainda sem contato nem cotação. A lista, as especificações de compra e os critérios de recebimento estão no Apêndice~\ref{ap:componentes}.
+
+\subsection{Processos de fabricação e ocupação das máquinas}
+\label{subsec:plano_processos}
+\label{subsec:ocupacao}
+
+O processo de cada peça foi escolhido pelo volume, pela complexidade da forma, pela precisão e pelo custo. A Tabela~\ref{tab:proc_ocupacao} reúne os processos e confere se uma máquina de cada tipo é suficiente.
+
+\begin{table}[H]
+    \centering
+    \caption{Processos de fabricação e ocupação das máquinas}
+    \label{tab:proc_ocupacao}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}p{4.1cm}
+        >{\centering\arraybackslash}p{1.4cm}
+        >{\centering\arraybackslash}p{1.4cm}
+        >{\centering\arraybackslash}p{1.7cm}@{}}
+        \toprule
+        \textbf{Peça e processo} & \textbf{Máquina} & \textbf{Ciclo (s)} & \textbf{h/mês} & \textbf{Ocupação} \\
+        \midrule
+        Base e tampa, injeção em molde-família & Injetora de 150~t & 45 & 250 & 89\% \\
+        Braço, usinagem em placas de 20 & Centro de usinagem & 720 & 200 & 71\% \\
+        Garra, usinagem em grupos de quatro & Centro de usinagem & 120 & 167 & 60\% \\
+        Garra, fundição em duas cavidades & Câmara fria de 125~t & 45 & 125 & 45\% \\
+        Garra, sobreinjeção em duas cavidades & Injetora vertical de 30~t & 30 & 83 & 30\% \\
+        Suporte e guia de luz, injeção & Injetora de 50~t & 25 e 20 & 83 & 30\% \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026). Ciclos de partida, a medir no \textit{try-out}. A usinagem da garra e a do braço usam um centro cada.}
+\end{table}
+
+Com cerca de 280~h úteis por mês, uma máquina por processo atende ao volume. A mais carregada é a injetora da carcaça, com 89\% do tempo, e é ela que limita um crescimento acima de 12\%. Na primeira implantação, restrita a uma loja, o volume não paga os moldes. Até a frota crescer, as peças plásticas podem ser usinadas ou impressas em material de engenharia, com as mesmas cotas.
+
+O detalhamento das fichas de processo trouxe três decisões que voltaram para o desenho das peças. A base e a tampa são injetadas no mesmo molde, para encolherem da mesma forma. O suporte descansa 24~h antes da inspeção, porque o poliacetal continua a contrair depois da moldagem e uma peça aprovada na saída da injetora poderia estar fora da tolerância dias depois. E a anodização da garra foi trocada por vibroacabamento e conversão química, já que o banho atacaria o pino de aço embutido. As fichas completas estão no Apêndice~\ref{ap:processo}.
+
+\subsection{Plano macro de montagem}
+\label{sec:plano_macro}
+
+A montagem foi dividida em seis postos (Figura~\ref{fig:plano_fluxo}). O Posto 0 prepara as peças por lote, fora do fluxo unitário. Os Postos 1 e 2 montam os subconjuntos do mecanismo e da tampa, que podem ser feitos em paralelo. O Posto 3 faz a montagem final, o Posto 4 testa e cadastra o dispositivo, e o Posto 5 o prepara para a expedição.
+
+\begin{figure}[htbp]
+\centering
+\caption{Fluxo da montagem do Tag\&Go por posto}
+\label{fig:plano_fluxo}
+\begin{tikzpicture}[
+  posto/.style={draw, rounded corners=3pt, align=center, font=\footnotesize,
+                minimum width=3.4cm, minimum height=1.2cm, inner sep=3pt},
+  seta/.style={-latex, thick}]
+  \node[posto] (p0) at (0,0)    {\textbf{Posto 0}\\Preparação por lote\\11,5 s + laser e cura};
+  \node[posto] (p1) at (5.6,1.3)  {\textbf{Posto 1}\\Subconjunto do mecanismo\\20,6 s + teste};
+  \node[posto] (p2) at (5.6,-1.3) {\textbf{Posto 2}\\Subconjunto da tampa\\6,5 s};
+  \node[posto] (p3) at (10.6,0)  {\textbf{Posto 3}\\Montagem final\\67,5 s};
+  \node[posto] (p4) at (10.6,-2.8) {\textbf{Posto 4}\\Teste e cadastro\\a cronometrar};
+  \node[posto] (p5) at (5.6,-4.4) {\textbf{Posto 5}\\Carga e embalagem\\a cronometrar};
+  \draw[seta] (p0.east) -- node[midway, above, sloped, font=\scriptsize] {braço com ímã} (p1.west);
+  \draw[seta] (p0.east) -- node[midway, below, sloped, font=\scriptsize] {tampa gravada} (p2.west);
+  \draw[seta] (p1.east) -- (p3.west);
+  \draw[seta] (p2.east) -- (p3.west);
+  \draw[seta] (p3.south) -- (p4.north);
+  \draw[seta] (p4.south) |- (p5.east);
+\end{tikzpicture}
+\begin{center}
+Fonte: Elaborado pelos autores (2026).
+\end{center}
+\end{figure}
+
+A sequência mantém a da Tabela~\ref{tab:dfma_tempos_aprimorado}, com uma exceção. Na análise DFA, o adesivo e o ímã eram aplicados com o braço já preso ao microatuador, e a cura ocorria com o subconjunto do mecanismo parado. No plano, o ímã é colado no braço no Posto 0, por lote e com um gabarito que fixa a altura do ímã no alojamento. A mudança traz três vantagens. A cura sai do fluxo unitário, a folga de 0,2~mm até a prateleira passa a ser controlada por um gabarito, e não pela mão do operador, e o Posto 1 recebe o braço pronto para a prensa. Os tempos das duas operações não mudam, apenas passam de posto. Em contrapartida, o braço chega ao Posto 1 já com o ímã, que atrai ferramentas e peças de aço. Por isso o Posto 1 usa ferramentas não magnéticas, e o tempo de manuseio do braço deve ser conferido na cronometragem.
+
+O Posto 1 termina com um teste do subconjunto, antes que ele entre na base. É a vantagem que justificou manter o suporte separado da base na análise DFMA (Subseção~\ref{subsec:dfma_regras}): uma falha do mecanismo é encontrada antes de a carcaça ser fechada, sem desmontar a eletrônica.
+
+O total continua em 106,1~s, porque o plano só redistribui as operações entre os postos (Tabela~\ref{tab:plano_macro}, no Apêndice~\ref{ap:processo}). O Posto 3 concentra 67,5~s, ou 64\% do tempo de montagem, e dentro dele as ligações na placa e os dois parafusos somam 33,0~s. Esses dois grupos são os primeiros candidatos a melhoria quando a montagem for cronometrada.
+
+Para entregar 20 mil unidades em 280~h, um dispositivo precisa ficar pronto a cada 50~s. Como o Posto~3 leva mais do que isso, são necessários dois postos iguais de montagem final. Os Postos 0, 1 e 2 somam 38,6~s de operações cronometráveis e cabem num operador. O volume pede, portanto, pelo menos três montadores por turno, sem contar a gravação do código, os testes e a embalagem, que ainda precisam ser cronometrados.
+
+\subsection{Projeto do gabarito de colagem do ímã}
+\label{subsec:gabarito}
+
+Entre os recursos específicos da montagem, a equipe escolheu projetar o gabarito que cola o ímã no braço. Ele é o único que fixa uma cota funcional do produto sem ter equivalente no mercado: a altura de 11,80~mm entre a face do ímã e a face do braço, uma das três parcelas da folga (Tabela~\ref{tab:des_cadeia}).
+
+O gabarito inverte a montagem (Figura~\ref{fig:fd01}, no Apêndice~\ref{ap:desenhos}). No produto, o ímã fica sobre o braço. No gabarito, ele entra primeiro, com a face polar para baixo, num ninho de 11,80~mm de profundidade, e o braço é colocado por cima, com o alojamento voltado para o ímã. O fundo do ninho e a face da placa viram as duas referências da cota. Como o ímã tem 12~mm, ele sobressai 0,20~mm e entra no alojamento de 0,50~mm do braço, e os 0,30~mm restantes ficam para o adesivo. Se o ímã vier um pouco mais alto ou mais baixo, a linha de adesivo absorve a diferença e a cota não muda.
+
+Faltava resolver como manter o ímã no fundo durante a cura sem um grampo, que impediria a entrada do braço. A saída foi embutir uma pastilha de aço de baixo carbono sob cada ninho: ela atrai o ímã através de 1,5~mm de alumínio, força suficiente para assentá-lo e pequena o bastante para soltá-lo depois. Um pino com o perfil duplo~D do furo do braço posiciona o braço a 16,00~mm do eixo do ninho e impede que ele gire. A tampa de pressão desce por quatro colunas, e dois êmbolos de mola de 5~N por braço o mantêm apoiado na placa. Depois da cura, a placa é virada sobre uma base com dez pinos de latão, que passam pelos furos de $\varnothing$~3~mm do fundo e empurram os dez conjuntos de uma vez.
+
+Cada gabarito leva cerca de 40~min por ciclo, contando carga, cura e extração, e produz 15 braços por hora. Para 20 mil braços por mês em 280~h úteis, o posto precisa de 72 por hora, ou cinco gabaritos em giro. A equipe previu seis, para que um fique sempre em aferição: a profundidade dos dez ninhos é conferida com calibre de profundidade a cada 500 ciclos, e a planicidade da face, em desempeno, com limite de 0,02~mm.
