@@ -1,0 +1,95 @@
+\newpage
+\section{COMPONENTES COMPRADOS E FORNECEDORES}
+\label{ap:componentes}
+
+A equipe separou os itens comprados em três grupos. A embreagem e a placa de controle guardam parte do diferencial e são compradas sob especificação. O pino, a mola, o ímã e a bobina são itens simples, comprados sob medida. Os parafusos, o microatuador, a chave e a célula vêm de catálogo.
+
+A Tabela~\ref{tab:fornecedores} traz um candidato para cada um dos três itens que mais pesam no funcionamento. Nenhum foi contatado nem homologado. A escolha depende de cotação e da aprovação de amostras pelos critérios de recebimento da Tabela~\ref{tab:ext_lista}.
+
+\begin{table}[H]
+    \centering
+    \caption{Fornecedores candidatos para os itens principais}
+    \label{tab:fornecedores}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{3.4cm}
+        >{\RaggedRight\arraybackslash}p{4.3cm}
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{Item} & \textbf{Candidato} & \textbf{Por que foi considerado} \\
+        \midrule
+        Embreagem de esferas (TG-222) & Qingdao Wise Security Technology (China) & Fabrica etiquetas rígidas, pinos e destacadores e declara aceitar projeto sob especificação \cite{madeinchina2026wise} \\
+        Placa de controle (TG-511) & Sanmina, unidade de Campinas (SP) & Monta placas eletrônicas no Brasil \cite{sanmina2019campinas} \\
+        Ímã de neodímio (TG-313) & Polo Magnético (Brasil) & Vende ímãs de neodímio N52 no mercado nacional \cite{polomagnetico2026} \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026), com base em \citeonline{madeinchina2026wise}, \citeonline{sanmina2019campinas} e \citeonline{polomagnetico2026}.}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Propriedades de referência dos materiais especificados}
+    \label{tab:const_especificacao}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{2.6cm}
+        >{\RaggedRight\arraybackslash}p{2.6cm}
+        >{\centering\arraybackslash}p{1.6cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}p{3.0cm}@{}}
+        \toprule
+        \textbf{Material} & \textbf{Componentes} & \textbf{Densidade (g/cm$^3$)} & \textbf{Propriedades de referência} & \textbf{Fim de vida} \\
+        \midrule
+        PC/ABS & TG-111, TG-112 & 1,15 & Resistência à tração de cerca de 50 MPa. Deflexão térmica de cerca de 100~$^\circ$C (1,8 MPa) & Reciclável. Marcação $>$PC+ABS$<$ \\
+        POM copolímero & TG-113 & 1,41 & Módulo de elasticidade de cerca de 2,8 GPa. Absorção de água de cerca de 0,2\% em 24 h & Reciclável. Marcação $>$POM$<$ \\
+        Alumínio 6061-T6 & TG-211, TG-312 & 2,70 & Escoamento de 276 MPa e ruptura de 310 MPa. Não magnético & Reciclável, com cadeia consolidada \\
+        AISI 420 temperado & TG-221 & 7,7 & Dureza de até cerca de 50 HRC. Magnético & Reciclável com a sucata de inox \\
+        Inox 302 e 304 & TG-121, TG-212, TG-213, TG-314 & 7,9 & Austenítico, resistente ao suor & Reciclável com a sucata de inox \\
+        TPE (SEBS) & TG-214 & 0,9 a 1,2 & Dureza Shore A de 60 a 70 & Reciclável, se separado da garra \\
+        NdFeB N48 a N52 & TG-313 & 7,5 & Remanência de 1,37 a 1,47 T. Uso até cerca de 80~$^\circ$C & Reaproveitado no recondicionamento \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026), com valores típicos de catálogo \cite{matweb}.}
+\end{table}
+
+\begin{landscape}
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{longtable}{@{}
+    >{\RaggedRight\arraybackslash}p{1.3cm}
+    >{\RaggedRight\arraybackslash}p{2.6cm}
+    c
+    >{\RaggedRight\arraybackslash}p{9.4cm}
+    >{\RaggedRight\arraybackslash}p{2.6cm}
+    >{\RaggedRight\arraybackslash}p{5.0cm}@{}}
+    \caption{Lista de componentes externos e especificações}\label{tab:ext_lista}\\
+    \toprule
+    \textbf{Código} & \textbf{Componente} & \textbf{Qtd.} & \textbf{Especificação} & \textbf{Fornecimento} & \textbf{Recebimento} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Código} & \textbf{Componente} & \textbf{Qtd.} & \textbf{Especificação} & \textbf{Fornecimento} & \textbf{Recebimento} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    TG-121 & Parafuso da tampa & 2 & Autoatarraxante, cabeça escareada, fenda hexalobular, ST2,2~$\times$~8~mm, ISO 14586 \cite{iso14586}. Inox A2 & Catálogo & Certificado do lote \\
+    TG-213 & Mola de abertura & 1 & Torção, arame de inox 302 de $\varnothing$~0,5~mm, três espiras, pernas de 8~mm. Torque de 15~N$\cdot$mm com a garra fechada. Vida de 10.000 aberturas & Sob medida & Torque com dinamômetro, por amostragem \\
+    TG-221 & Pino & 1 & $\varnothing$~1,2~h9~$\times$~16~mm, AISI 420 temperado, 48 a 52~HRC, ponta com raio de 0,3~mm, recartilhado nos 5~mm embutidos & Sob medida & Diâmetro e dureza, por amostragem \\
+    TG-222 & Embreagem de esferas & 1 & $\varnothing$~13~$\times$~11~mm, para pino de $\varnothing$~1,2~mm. Copo de latão, três esferas de AISI 440C, mola de inox 302. Retenção axial mínima de 120~N (E12). Abre com campo axial de 4.500~G na base & Sob especificação & Diâmetro com calibre passa-não-passa. Retenção e abertura em bancada, por amostragem \\
+    TG-311 & Microatuador rotativo & 1 & Micro servo de 20~$\times$~8,5~$\times$~17~mm, engrenagens metálicas, eixo duplo~D ($\varnothing$~4,0 com faces a 3,0~mm), curso de 90$^\circ$, 3,0 a 4,2~V, torque mínimo de 0,15~N$\cdot$m & Catálogo & Giro com retorno e corrente de pico, por amostragem \\
+    TG-313 & Ímã & 1 & NdFeB sinterizado N52, $\varnothing$~10~$\times$~12~mm, magnetização axial, revestimento Ni-Cu-Ni, uso até 80~$^\circ$C. Campo mínimo de 4.500~G a 1~mm da face. Fornecido com separadores & Sob medida & Campo com gaussímetro e altura com micrômetro, por amostragem \\
+    TG-511 & Placa de controle & 1 & FR-4 de 1,6~mm, 45~$\times$~30~mm, ENIG. Microcontrolador com rádio, acionamento do microatuador com corte em repouso, LED de três cores, entrada da chave, carregador da célula com sensor de temperatura. Conectores polarizados e de tamanhos diferentes. \textit{Firmware} gravado & Sob especificação & Teste funcional de todas as placas pelo fornecedor. Homologação Anatel do rádio (E17) \\
+    TG-512 & Chave da garra & 1 & Microchave subminiatura NA, contatos de ouro, força máxima de 0,5~N, vida de 100.000 ciclos & Catálogo & Continuidade, por amostragem \\
+    TG-521 & Célula recarregável & 1 & Lítio-polímero, 3,7~V, 50~$\times$~34~$\times$~6~mm, com proteção e conector. Certificada pela IEC 62133-2 \cite{iec62133} & Catálogo & Tensão e dimensões, por amostragem. Laudo do lote \\
+    TG-522 & Bobina de indução & 1 & $\varnothing$~40~$\times$~1~mm, cobre esmaltado sobre ferrite NiZn, com conector. Compatível com a base de recarga da loja & Catálogo & Indutância e resistência com medidor LCR, por amostragem \\
+    -- & Adesivo do ímã & -- & Epóxi bicomponente para metal, cisalhamento mínimo de 15~MPa, cura de 30~min a 60~$^\circ$C & Catálogo & Validade e lote. Cisalhamento por lote de colagem \\
+\end{longtable}
+\endgroup
+\begin{center}
+    \footnotesize Fonte: Elaborado pelos autores (2026). Quantidades por dispositivo.
+\end{center}
+\end{landscape}

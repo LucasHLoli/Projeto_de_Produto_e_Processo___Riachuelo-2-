@@ -1,0 +1,44 @@
+\section{CONSIDERAÇÕES FINAIS}
+\label{sec:conclusao}
+
+O projeto partiu de uma peça de roupa que chega às mãos do cliente anônima e travada e terminou num produto definido em desenho, estrutura, materiais, processo e controle. O Tag\&Go mantém a trava física e muda quem a abre, pois no lugar do operador do caixa está a confirmação do pagamento.
+
+O caminho até esse resultado mostrou por que o método importa. Se a equipe tivesse seguido com o primeiro esboço, não teria percebido que a recarga estava sem solução nem teria considerado princípios vindos de cofres, de cintos de segurança e de veleiros. A modelagem funcional abriu essas possibilidades, a galeria as organizou e a matriz morfológica permitiu compará-las em conjunto. A matriz de decisão, por sua vez, apontou uma alternativa cujo mecanismo de liberação não resistiu ao dimensionamento. A equipe voltou aos princípios já levantados e encontrou neles a saída.
+
+A solução não atende igualmente a todos. Ela faz mais sentido para quem já compra sozinho e se incomoda com a fila, e funciona como via rápida opcional para os demais. Seu alcance depende de o atendimento humano continuar disponível ao lado dela.
+
+\subsection{Principais dificuldades}
+\label{subsec:dificuldades}
+
+A principal dificuldade técnica foi dimensionar a liberação. A mola armada da concepção escolhida dependia de três parâmetros que a equipe não conseguiu calcular, e o mecanismo precisou ser refeito. A segunda foi o tamanho. O ímã precisa ficar longe da bobina de recarga, e essa distância levou o comprimento para além do especificado.
+
+A redução de peças também trouxe um conflito, porque as mudanças que mais simplificaram a montagem enfraqueceram a retenção e criaram três dos maiores riscos do FMEA. No campo econômico, o custo estimado ficou uma ordem de grandeza acima do valor percebido, o que mudou o modelo de negócio. Por fim, faltaram dados da operação da Riachuelo, como o custo de uma compra no caixa e o tipo de antifurto instalado na saída das lojas, e várias metas ficaram como hipóteses por causa disso.
+
+\subsection{Limitações e próximos passos}
+\label{subsec:proximos}
+
+O campo do ímã, os tempos de montagem e os ciclos de máquina são estimativas, e os índices do FMEA são julgamento da equipe. A pesquisa com consumidores tem amostra pequena, e o valor mercadológico veio de três respostas. A Tabela~\ref{tab:proximos} organiza os próximos passos, começando pelos que podem inviabilizar o projeto.
+
+\begin{table}[H]
+    \centering
+    \caption{Próximos passos e decisões associadas}
+    \label{tab:proximos}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        c
+        >{\RaggedRight\arraybackslash}p{5.2cm}
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{Ordem} & \textbf{Ação} & \textbf{O que o resultado decide} \\
+        \midrule
+        1 & Ensaiar se o ímã abre a embreagem através da prateleira & Se o princípio de liberação fica ou dá lugar à lingueta do protótipo \\
+        2 & Ensaiar a retenção, a alavanca nos mancais e o ataque com ímã externo & As mudanças M2 e M7 e a blindagem da embreagem \\
+        3 & Pedir à Riachuelo o custo de uma compra no caixa e o tipo de antifurto da saída & O preço da locação e a integração com o portal \\
+        4 & Cotar os componentes e medir o consumo em espera & O custo real e a autonomia de 168 dias \\
+        5 & Buscar anterioridade de patentes & A liberdade para fabricar \\
+        6 & Testar o uso com 20 pessoas e abrir o piloto no Shopping Eldorado & As metas de tempo, autonomia e retorno \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}

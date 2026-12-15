@@ -1,0 +1,55 @@
+\section{PROTÓTIPO}
+\label{sec:prototipo}
+\label{subsec:conj_prototipo}
+
+O protótipo é uma versão simplificada do produto, feita para demonstrar a sua lógica: prender a peça, mantê-la travada, pagar e liberar. Ele usa componentes de mercado, sem solda, e por isso é maior que o produto, com 206,5~$\times$~76~$\times$~58,4~mm. O modelo digital da primeira montagem, na Figura~\ref{fig:conj_modelo}, reproduzia a embreagem e os ímãs e serviu para conferir o percurso do ímã, as folgas e a ordem de montagem.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Primeiro modelo digital do protótipo, com a garra aberta. A carcaça está transparente para mostrar o mecanismo}
+    \label{fig:conj_modelo}
+    \includegraphics[width=0.92\textwidth]{imagens/conjunto_produto/modelo_digital_prototipo.png}
+    \source{Elaborado pelos autores (2026). Modelo gerado com apoio de ferramenta de IA.}
+\end{figure}
+
+Na versão construída, a equipe trocou a embreagem e os ímãs por uma lingueta movida por um servo, que não depende do campo magnético ainda não ensaiado. Essa é a maior diferença em relação ao produto (Tabela~\ref{tab:prototipo}).
+
+\begin{table}[H]
+    \centering
+    \caption{Correspondência entre o produto e o protótipo}
+    \label{tab:prototipo}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{2.3cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{Item} & \textbf{Produto} & \textbf{Protótipo} \\
+        \midrule
+        Carcaça & PC/ABS injetado & PLA impresso em 3D, com encaixes e sem parafuso \\
+        Retenção & Pino e embreagem de esferas & Garra com dentes e gancho, travado por uma lingueta \\
+        Liberação & Microatuador leva um ímã à embreagem & Micro servo MG90S recua a lingueta \\
+        Controle & Placa dedicada com rádio & ESP32 com placa expansora e jumpers \\
+        Indicação & LED de três cores com guia de luz & Módulo com três LEDs \\
+        Energia & Célula de lítio e bobina própria & \textit{Power bank} de 10.200~mAh e receptor Qi comercial \\
+        Sistema & Servidor da Riachuelo & Servidor próprio, com painel de cadastro e página de pagamento \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+A carcaça passou por quatro gerações. A terceira tinha 49 peças impressas, e a equipe a redesenhou para a impressão 3D até chegar a sete, sem cola e sem suporte de impressão (Figura~\ref{fig:prototipo}). O volume da caixa caiu de cerca de 1.690 para 917~cm$^3$, e o que impede uma redução maior é o tamanho do \textit{power bank}. A carcaça dessa versão foi impressa e montada.
+
+\begin{figure}[H]
+    \centering
+    \caption{Quarta geração da carcaça, com a garra aberta e em vista explodida}
+    \label{fig:prototipo}
+    \includegraphics[height=5.6cm]{imagens/relatorio_final/prototipo_garra_aberta.png}\hspace{0.3cm}%
+    \includegraphics[height=5.6cm]{imagens/relatorio_final/prototipo_explodido.png}
+    \source{Elaborado pelos autores (2026). Modelo gerado com apoio de ferramenta de IA.}
+\end{figure}
+
+A trava só fecha quando duas condições são atendidas, a chave indicando a garra fechada e o produto cadastrado no painel para aquela etiqueta. Assim, fechar a garra por engano não prende uma peça sem registro. Até o fechamento deste relatório, os ensaios do ciclo completo, da recarga e da força de retenção não tinham resultado registrado.
+
+O que se pode aprender com esse protótipo é o fluxo de compra e a experiência de uso. A embreagem, a folga do ímã, o envelope, a massa e os tempos de montagem só podem ser verificados numa versão construída com os componentes do produto.

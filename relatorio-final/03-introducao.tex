@@ -1,0 +1,84 @@
+\section{INTRODUÇÃO}
+\label{sec:introducao}
+
+\subsection{Definição do problema}
+\label{sec:def_problema}
+
+Este relatório apresenta o desenvolvimento do Tag\&Go, uma etiqueta antifurto que o próprio cliente libera pelo celular depois de pagar. O projeto foi feito em parceria com a Riachuelo, rede brasileira de varejo de moda, e partiu do seguinte problema: \emph{a Riachuelo coloca a peça nas mãos do cliente no melhor momento da jornada e a mantém anônima e travada, obrigando-o a passar pelo caixa para levá-la embora}.
+
+Quem está no provador, com a roupa no corpo, já sabe se ela serve e se gostou do acabamento. Esse é o instante de maior intenção de compra de toda a jornada, e o comércio eletrônico não consegue reproduzi-lo. Mesmo assim, a compra só termina no caixa, porque apenas o operador consegue soltar a etiqueta antifurto. O cliente perde tempo numa fila que o próprio celular poderia dispensar. A loja também perde, pois a peça circula pelo salão sem que ninguém acompanhe onde ela está, e o sistema só volta a registrá-la quando o operador a escaneia.
+
+O primeiro recorte do grupo foi a fila de pagamento. A ideia era trocar a etiqueta rígida por um dispositivo com identificação própria, que o cliente pudesse ler, pagar e abrir. A visita à Riachuelo mudou esse plano, porque as etiquetas das peças já têm RFID, usado pela empresa no controle de inventário. Em vez de criar outra forma de identificação, o grupo decidiu aproveitar a que existe e integrá-la ao produto. A partir daí, o projeto deixou de tratar só do tempo de pagamento e passou a considerar também a informação sobre as peças disponíveis na loja.
+
+\subsection{Objetivo e delimitação do escopo}
+\label{subsec:escopo}
+
+O objetivo do projeto é desenvolver um produto físico que permita ao cliente concluir a compra no salão de vendas, sem que a loja abra mão da proteção contra furto. O escopo vai do momento em que o cliente decide comprar até a saída da loja com a peça. Dificuldades que apareceram no contato com a empresa ou na pesquisa, como o prazo de desenvolvimento das coleções, o recebimento de grandes volumes e a fila do provador, ficaram fora desse intervalo e foram tratadas apenas como contexto.
+
+A Tabela~\ref{tab:problema} relaciona os três elementos do problema com a resposta que o produto procura dar a cada um.
+
+\begin{table}[H]
+    \centering
+    \caption{Elementos do problema e resposta proposta pelo produto}
+    \label{tab:problema}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{2.9cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}X@{}}
+        \toprule
+        \textbf{Parte do problema} & \textbf{O que acontece hoje} & \textbf{Resposta do Tag\&Go} \\
+        \midrule
+        Momento desperdiçado & O cliente decide no salão e conclui no caixa & O pagamento e a liberação acontecem no salão, com a peça na mão \\
+        Peça anônima & A loja só volta a registrar o item quando o operador o lê & Cada dispositivo tem endereço próprio e é vinculado à peça, com estado conhecido pelo servidor \\
+        Segurança contra autonomia & Quem protege a peça é quem impede a compra autônoma & A trava física continua, e quem a abre é a confirmação do pagamento \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+\subsection{Percurso metodológico do desenvolvimento}
+\label{subsec:percurso}
+
+O desenvolvimento seguiu três fases. Na primeira, de projeto informacional, a equipe estudou o mercado e os clientes e transformou o que ouviu em requisitos mensuráveis. Na segunda, de projeto conceitual, descreveu o produto pelas funções que ele precisa cumprir, buscou princípios físicos para cada uma e comparou combinações desses princípios até escolher uma concepção. Na terceira, de projeto detalhado, dimensionou o conjunto, adequou as peças à manufatura, especificou materiais e processos e analisou os riscos.
+
+Cada etapa usou o resultado da anterior, e em alguns pontos a equipe precisou voltar atrás. O caso mais importante foi o da concepção escolhida na matriz de decisão, que teve o mecanismo de liberação refeito quando se tentou dimensioná-lo. A Tabela~\ref{tab:percurso} resume o caminho e a decisão que cada etapa deixou para a seguinte.
+
+\begingroup
+\footnotesize\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}
+    >{\RaggedRight\arraybackslash}p{3.0cm}
+    >{\RaggedRight\arraybackslash}p{4.3cm}
+    >{\RaggedRight\arraybackslash}p{6.1cm}
+    >{\centering\arraybackslash}p{1.3cm}@{}}
+    \caption{Etapas do desenvolvimento, métodos aplicados e decisões resultantes}\label{tab:percurso}\\
+    \toprule
+    \textbf{Etapa} & \textbf{Método aplicado} & \textbf{Resultado e decisão} & \textbf{Seção} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Etapa} & \textbf{Método aplicado} & \textbf{Resultado e decisão} & \textbf{Seção} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    Definição do mercado & Segmentação por quatro critérios; estimativa TAM, SAM e SOM & Redes \textit{mass market} que já usam self-checkout, começando pelas lojas conceito da Riachuelo & \ref{sec:mercado} \\
+    Necessidades dos clientes & Survey, entrevistas semiestruturadas e análise de agrupamentos & Vinte vozes do cliente e quatro grupos de consumidores & \ref{sec:clientes} \\
+    Requisitos do produto & Casa da qualidade e \textit{benchmarking} técnico & Sete requisitos priorizados e dezoito especificações-meta & \ref{sec:requisitos} \\
+    Análise da concorrência & Quadro comparativo, critérios ganhadores e qualificadores, escala vertical de preços & Espaço de diferenciação e valor mercadológico de R\$~5 a R\$~8 & \ref{sec:concorrencia} \\
+    Modelagem funcional & Função total e estrutura de funções & Três funções básicas e dezoito de apoio & \ref{subsec:funcional} \\
+    Princípios de solução & Galeria de ideias e linhas de similaridade & 101 efeitos físicos e 126 portadores, com 27 ideias a explorar & \ref{subsec:principios} \\
+    Alternativas de concepção & Matriz morfológica & Três alternativas completas & \ref{subsec:reform_matriz} \\
+    Seleção da concepção & Matriz de decisão ponderada & Alternativa 2, com nota 4,00 de 5 & \ref{subsec:reform_escolha} \\
+    Detalhamento & Desenho de conjunto, DFMA e cadeia de tolerâncias & De 27 para 16 peças na montagem, com liberação por ímã móvel & \ref{sec:detalhamento} \\
+    Processo & Decisão de fazer ou comprar, plano macro, fichas de processo e projeto de gabarito & Montagem em seis postos, para 20 mil unidades por mês & \ref{sec:processo} \\
+    Riscos e qualidade & FMEA de produto e de processo; plano de controle & 19 modos de falha avaliados, um ainda acima do limite & \ref{sec:riscos} \\
+\end{longtable}
+\endgroup
+\vspace{-0.6\baselineskip}
+\begin{center}
+    \footnotesize Fonte: Elaborado pelos autores (2026).
+\end{center}

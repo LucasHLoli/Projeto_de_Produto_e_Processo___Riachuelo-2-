@@ -1,0 +1,50 @@
+% Limite da disciplina: 2 páginas. Conferir no PDF depois de qualquer mudança.
+\begingroup
+\singlespacing
+\setlength{\parskip}{3pt}
+\setlist[enumerate]{label=\arabic*., leftmargin=1.6em, itemsep=1pt, topsep=2pt, parsep=0pt}
+\begin{center}
+    \textbf{RESUMO EXECUTIVO}
+\end{center}
+
+\itemresumo{Problema.} Na loja da Riachuelo, o cliente decide a compra com a roupa no corpo, mas só consegue levá-la depois de passar pelo caixa, porque apenas o operador solta a etiqueta antifurto. O dispositivo que protege a peça acaba impedindo o cliente de concluir a compra sozinho, e a loja perde a visibilidade do item enquanto ele circula pelo salão.
+
+\itemresumo{Produto.} O Tag\&Go é uma etiqueta antifurto rígida e reutilizável que se abre quando o pagamento é confirmado. O cliente lê com o celular o código gravado na tampa, paga e recebe a liberação ali mesmo. Dentro do dispositivo, uma embreagem de esferas segura a peça sem gastar energia, e um microatuador leva um ímã até ela no momento de soltar. Um indicador luminoso mostra se a etiqueta está travada, em recarga ou liberada. Entre as soluções comparadas, é a única que reúne trava física, pagamento no salão, aproveitamento do RFID já presente nas peças e uma alternativa de atendimento humano para cada falha. O dispositivo mede 120~$\times$~60~$\times$~30~mm e foi especificado para reter 120~N, liberar em até 3~s e ficar 168 dias sem recarga, metas que ainda dependem de ensaio.
+
+\itemresumo{Benefícios.} O cliente termina a compra no lugar em que decidiu e evita a fila. A loja mantém a proteção física, não precisa instalar terminais, pode deslocar parte do tempo do caixa para o salão e passa a registrar cada abertura feita sem ordem.
+
+\itemresumo{Mercado.} O segmento-alvo são as redes de moda \textit{mass market} que já usam autoatendimento. As três principais, Renner, Riachuelo e C\&A, somam mais de R\$~40~bilhões em vendas brutas anuais. No curto prazo, o alvo são as 15 a 20 lojas conceito que a Riachuelo previu para 2026. Na clínica de preços, os profissionais das redes média e grande atribuíram ao produto um valor de R\$~5 a R\$~8 por etiqueta.
+
+\itemresumo{Produção.} A planta foi dimensionada para 20~mil dispositivos por mês, em dois turnos.
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{2.6cm}>{\RaggedRight\arraybackslash}X@{}}
+    \toprule
+    Fabricação & Injeção da base, da tampa, do suporte e da guia de luz; fundição sob pressão, usinagem e sobreinjeção da garra; usinagem do braço do ímã \\
+    Montagem & Manual, em seis postos, com 106~s por unidade e teste de todos os mecanismos antes do fechamento da carcaça \\
+    Fornecedores & Embreagem de esferas, placa de controle e ímã de neodímio. Candidatos a homologar: Qingdao Wise, Sanmina (Campinas) e Polo Magnético \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+\itemresumo{Pontos críticos para o sucesso.}
+\begin{enumerate}
+    \item Desempenho: para o pino soltar, o ímã precisa parar a 0,20~$\pm$0,10~mm da prateleira do suporte e produzir pelo menos 4.500~G a 1~mm de distância.
+    \item Segurança: um ímã externo forte pode abrir a embreagem. O dispositivo registra essa abertura, mas não a impede, e esse é o maior risco apontado no FMEA.
+    \item Custo: a estimativa com peças de prateleira, de cerca de R\$~60, está muito acima do valor percebido. A viabilidade depende de locação, de retorno de 99\% por ciclo e de vida útil de cinco anos.
+    \item Qualidade: a prateleira de 0,8~mm do suporte precisa ficar plana, num material que contrai bastante depois de moldado.
+\end{enumerate}
+
+\itemresumo{Principais dificuldades.}
+\begin{enumerate}
+    \item Dimensionar a liberação, já que a mola armada da concepção escolhida não pôde ser calculada e foi substituída pelo ímã móvel.
+    \item Manter o tamanho especificado, porque o ímã precisa ficar longe da bobina de recarga. O conjunto passou 22~mm no comprimento e 4~mm na altura.
+    \item Reduzir o número de peças sem enfraquecer a retenção.
+    \item Aproximar o custo do valor que o comprador atribui ao produto.
+    \item Obter dados da operação da loja, como o custo de uma compra no caixa e o tipo de antifurto instalado na saída.
+\end{enumerate}
+
+\input{relatorio-final/licoes-aprendidas}
+\endgroup

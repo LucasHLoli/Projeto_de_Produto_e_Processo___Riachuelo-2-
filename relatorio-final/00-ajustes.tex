@@ -1,0 +1,18 @@
+% Ajustes só do relatório final; o preâmbulo comum não muda.
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17, /pgf/number format/use comma}
+\definecolor{rfazul}{HTML}{1F4E79}
+\definecolor{rfclaro}{HTML}{9DC3E6}
+\setcounter{tocdepth}{3}
+\newcommand{\itemresumo}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+% Apêndices: letras no lugar de números, com tabelas e figuras A.1, A.2...
+\newcommand{\inicioapendices}{%
+    \appendix
+    \addtocontents{toc}{\protect\bigskip\protect\noindent\protect\textbf{APÊNDICES}\protect\par}
+    \titleformat{\section}{\normalfont\fontsize{16}{19.2}\bfseries\raggedright}{APÊNDICE \thesection}{12pt}{}
+    \counterwithin{table}{section}
+    \counterwithin{figure}{section}
+    \singlespacing
+}
+% Marca visível do que a equipe ainda precisa escrever.
+\newcommand{\pendente}[1]{\textcolor{red}{#1}}

@@ -1,0 +1,47 @@
+% =============================================================================
+% RELATÓRIO FINAL - Tag&Go (PRO3474, Grupo 4)
+% No Overleaf: Menu > Main document > relatorio_final.tex, compilador XeLaTeX.
+% Os relatórios parciais continuam em documento.tex. Este arquivo usa o mesmo
+% preâmbulo, a mesma bibliografia e seções próprias, na pasta relatorio-final/.
+% FALTA PREENCHER: relatorio-final/licoes-aprendidas.tex
+% =============================================================================
+\input{1-pre/1-preambulo}
+\input{relatorio-final/00-ajustes}
+\begin{document}
+\renewcommand*\contentsname{Sumário}
+\renewcommand{\listfigurename}{Lista de Ilustrações}
+\renewcommand{\listtablename}{Lista de Tabelas}
+\renewcommand{\refname}{}
+\onehalfspacing
+\justifying
+\graphicspath{{./imagens/}}
+\input{relatorio-final/01-capa}
+\clearpage\input{relatorio-final/02-resumo-executivo}
+{\singlespacing
+\newpage\listoffigures
+\newpage\listoftables
+\newpage\tableofcontents}
+\newpage\pagestyle{fancy}
+\input{relatorio-final/03-introducao}
+\clearpage\input{relatorio-final/04-mercado}
+\clearpage\input{relatorio-final/05-clientes}
+\clearpage\input{relatorio-final/06-requisitos}
+\clearpage\input{relatorio-final/07-concorrencia}
+\clearpage\input{relatorio-final/08-concepcao}
+\clearpage\input{relatorio-final/09-detalhamento}
+\clearpage\input{relatorio-final/10-processo}
+\clearpage\input{relatorio-final/11-riscos}
+\input{relatorio-final/12-comercializacao}
+\input{relatorio-final/13-prototipo}
+\clearpage\input{relatorio-final/14-consideracoes}
+\clearpage\input{3-pos/2-referencias}
+\inicioapendices
+\input{relatorio-final/apendices/a-pesquisa}
+\input{relatorio-final/apendices/b-especificacoes}
+\input{relatorio-final/apendices/c-dfma}
+\input{relatorio-final/apendices/d-desenhos}
+\input{relatorio-final/apendices/e-componentes}
+\input{relatorio-final/apendices/f-processo}
+\input{relatorio-final/apendices/g-fmea}
+\input{relatorio-final/apendices/h-controle}
+\end{document}

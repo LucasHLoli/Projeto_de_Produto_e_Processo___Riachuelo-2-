@@ -1,0 +1,93 @@
+\newpage
+\section{PLANO DE CONTROLE DA QUALIDADE}
+\label{ap:controle}
+
+O plano cobre o suporte do mecanismo (TG-113), que concentra cinco características críticas, e o teste funcional feito em todos os subconjuntos. As medições são feitas depois de 24~h a 23~$^\circ$C, a atmosfera padrão da ISO 291 \cite{iso291}. A amostragem segue a ABNT NBR 5426 \cite{abnt5426}.
+
+\begin{table}[H]
+    \centering
+    \caption{Controle funcional do subconjunto do mecanismo}
+    \label{tab:ctrl_funcional}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        c
+        >{\RaggedRight\arraybackslash}p{2.4cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}p{3.8cm}
+        >{\RaggedRight\arraybackslash}p{3.0cm}@{}}
+        \toprule
+        \textbf{Nº} & \textbf{Teste} & \textbf{Método} & \textbf{Aprovação} & \textbf{Reação} \\
+        \midrule
+        1 & Folga do ímã & Lâminas de latão entre o ímã e a prateleira, na posição de soltar & A de 0,10~mm entra e a de 0,30~mm não & Separar e medir o braço e o suporte \\
+        2 & Giro e retorno & Bancada comanda dez ciclos de 90$^\circ$ & Dez ciclos completos, com retorno ao batente & Trocar o microatuador \\
+        3 & Liberação & Pino-padrão na embreagem, liberação comandada & Pino preso antes e livre depois do giro, três vezes & Separar e medir o campo com gaussímetro \\
+        4 & Retenção após o retorno & Pino-padrão inserido com o ímã em repouso & Pino preso & Verificar o batente de repouso \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Instrumental de controle do suporte e do subconjunto}
+    \label{tab:ctrl_instrumentos}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{@{}
+        >{\RaggedRight\arraybackslash}p{5.2cm}
+        >{\RaggedRight\arraybackslash}X
+        >{\RaggedRight\arraybackslash}p{2.6cm}@{}}
+        \toprule
+        \textbf{Instrumento} & \textbf{Uso} & \textbf{Resolução} \\
+        \midrule
+        Micrômetro de pontas esféricas & Espessura da prateleira & 0,001~mm \\
+        Relógio comparador e desempeno de granito & Planicidade e altura do braço colado & 0,001~mm \\
+        Dispositivo de controle da altura (específico) & Altura de 14,50~mm & 0,001~mm \\
+        Máquina de medir por coordenadas & Distância de 16,00~mm e \textit{try-out} & 0,001~mm \\
+        Calibres tampão passa-não-passa & Alojamento de 13,05~mm & Limites do desenho \\
+        Balança & Peso da injetada & 0,01~g \\
+        Lâminas de latão de 0,10 e 0,30~mm & Folga do ímã, sem desviar o campo & Passa-não-passa \\
+        Bancada de teste do mecanismo (específica) & Giro, retorno e liberação & -- \\
+        Gaussímetro com sonda axial & Campo do ímã & 1~G \\
+        \bottomrule
+    \end{tabularx}
+    \source{Elaborado pelos autores (2026).}
+\end{table}
+
+\begin{landscape}
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}
+    c
+    >{\RaggedRight\arraybackslash}p{3.4cm}
+    >{\RaggedRight\arraybackslash}p{2.4cm}
+    >{\RaggedRight\arraybackslash}p{5.0cm}
+    >{\RaggedRight\arraybackslash}p{3.6cm}
+    >{\RaggedRight\arraybackslash}p{2.4cm}
+    >{\RaggedRight\arraybackslash}p{4.4cm}@{}}
+    \caption{Plano de controle do suporte do mecanismo (TG-113)}\label{tab:ctrl_plano}\\
+    \toprule
+    \textbf{Nº} & \textbf{Característica} & \textbf{Especificação} & \textbf{Instrumento e método} & \textbf{Amostra e frequência} & \textbf{Registro} & \textbf{Reação} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Nº} & \textbf{Característica} & \textbf{Especificação} & \textbf{Instrumento e método} & \textbf{Amostra e frequência} & \textbf{Registro} & \textbf{Reação} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    1 & Espessura da prateleira (CC) & 0,80~$\pm$0,05~mm & Micrômetro de pontas esféricas, três pontos sob o alojamento & Cinco peças por cavidade a cada 2~h & Carta $\bar{X}$-R & Segregar desde a última amostra boa. Ajustar recalque e temperatura do molde \\
+    2 & Planicidade da prateleira (CC) & 0,05~mm & Relógio comparador em desempeno, peça apoiada pelos pés, cinco pontos & A mesma do item 1 & Carta de individuais & Segregar. Verificar o resfriamento do molde \\
+    3 & Altura da prateleira ao plano dos pés (CC) & 14,50~$\pm$0,05~mm & Dispositivo de controle com relógio, zerado em bloco-padrão & A mesma do item 1 & Carta $\bar{X}$-R & Segregar. Corrigir o inserto se o desvio for constante \\
+    4 & Distância entre o alojamento e o assento do microatuador (CC) & 16,00~$\pm$0,05~mm & Máquina de medir por coordenadas & Cinco peças por cavidade no início de cada ordem & Relatório dimensional & Bloquear a ordem e chamar a ferramentaria \\
+    5 & Diâmetro do alojamento da embreagem (CC) & 13,05~mm, $+$0,05/0 & Calibre tampão passa-não-passa & Cinco peças por cavidade a cada 2~h & Folha de verificação & Segregar. Verificar o pino do molde \\
+    6 & Peso & Referência do \textit{try-out} $\pm$2\% & Balança de 0,01~g & Uma injetada por hora & Carta de individuais & Peso baixo: medir os itens 1 e 2 na mesma injetada \\
+    7 & Aparência & Sem rebarba, falha ou marca de extração na prateleira & Visual, com padrão de defeitos & Todas as peças & Refugo por turno & Parar a máquina se o refugo passar de 2\% \\
+\end{longtable}
+\endgroup
+\begin{center}
+    \footnotesize Fonte: Elaborado pelos autores (2026). CC: característica crítica. Medições após 24~h a 23~$^\circ$C.
+\end{center}
+\end{landscape}
